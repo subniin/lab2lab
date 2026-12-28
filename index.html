@@ -119,32 +119,32 @@ html:has(body.home) { scroll-snap-type: y proximity; }
 .hint::after { content: ''; width: 8px; height: 8px; margin-top: -4px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); animation: nudge 1.6s ease-in-out 1s 4; }
 @keyframes nudge { 50% { transform: translateY(5px) rotate(45deg); } }
 
-/* 두 번째 화면은 글자 크기 하나로 전체가 화면 폭과 높이에 비례해 커진다 */
-.night { position: relative; scroll-snap-align: start; font-size: clamp(13px, min(1.111vw, 1.778vh), 26px); gap: 1.75em; padding: max(100px, 6.6em) 0 1.1em; color: #f5f8fc; --sub: #b9c5d4;
+/* 두 번째 화면은 글자 크기 하나로 전체 비율을 맞춘다. 큰 모니터에서도 1180px에서 멈춘다 */
+.night { position: relative; scroll-snap-align: start; font-size: clamp(14px, min(1.042vw, 1.667vh), 16px); gap: 2em; padding: 100px 0 1.3em; color: #f5f8fc; --sub: #b9c5d4;
   background: radial-gradient(60vmax 44vmax at 12% 6%, rgb(38 98 190 / .55), transparent 70%), radial-gradient(52vmax 42vmax at 92% 78%, rgb(18 128 122 / .42), transparent 70%), radial-gradient(40vmax 30vmax at 52% 108%, rgb(70 104 160 / .4), transparent 70%), #0a101c; }
-.values { list-style: none; flex: 1; width: min(82.5em, 92vw); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25em; }
-.values li { display: flex; flex-direction: column; padding: 2.2em 2em 2em; border-radius: 2em; background: linear-gradient(180deg, rgb(255 255 255 / .13), rgb(255 255 255 / .05)); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 1px 0 rgb(255 255 255 / .34), inset 0 0 0 1px rgb(255 255 255 / .1), 0 24px 60px rgb(0 0 0 / .34); transform: translateY(36px); transition: transform .9s var(--ease); }
+.values { list-style: none; flex: none; margin-top: auto; min-height: 33.4em; width: min(1180px, 90vw); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25em; }
+.values li { display: flex; flex-direction: column; padding: 2em 1.9em 1.9em; border-radius: 1.8em; background: linear-gradient(180deg, rgb(255 255 255 / .13), rgb(255 255 255 / .05)); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 1px 0 rgb(255 255 255 / .34), inset 0 0 0 1px rgb(255 255 255 / .1), 0 24px 60px rgb(0 0 0 / .34); transform: translateY(36px); transition: transform .9s var(--ease); }
 .values li:nth-child(2) { transition-delay: .07s; }
 .values li:nth-child(3) { transition-delay: .14s; }
 .dark .values li { transform: none; }
-.values h2 { font-size: 2.35em; line-height: 1.2; letter-spacing: -.04em; color: #fff; }
-.values p { margin: .75em 0 1.4em; font-size: 1.16em; line-height: 1.55; color: var(--sub); }
+.values h2 { font-size: 2.14em; line-height: 1.2; letter-spacing: -.04em; color: #fff; }
+.values p { margin: .7em 0 1.4em; font-size: 1.1em; line-height: 1.55; color: var(--sub); }
 .peek { flex: 1; display: grid; align-content: space-evenly; gap: .8em; line-height: 1.35; }
 .peek > div { display: grid; }
-.peek b { font-size: 1.25em; font-weight: 600; letter-spacing: -.02em; }
-.peek span { font-size: 1.05em; color: var(--sub); }
-.peek i { height: .6em; margin-top: .6em; border-radius: 9px; background: linear-gradient(90deg, #6db4ff, #7fe3cf) 0 / var(--p) 100% no-repeat rgb(255 255 255 / .14); }
+.peek b { font-size: 1.07em; font-weight: 600; letter-spacing: -.02em; }
+.peek span { font-size: 1em; color: var(--sub); }
+.peek i { height: .5em; margin-top: .6em; border-radius: 9px; background: linear-gradient(90deg, #6db4ff, #7fe3cf) 0 / var(--p) 100% no-repeat rgb(255 255 255 / .14); }
 .offers { align-content: stretch; }
 .offers > div { grid-template-columns: 1fr auto; align-content: center; padding: .9em 1.25em; border-radius: 1.1em; background: rgb(255 255 255 / .07); }
 .offers .sel { background: rgb(255 255 255 / .13); box-shadow: inset 0 0 0 2px #6db4ff; }
 .offers span { grid-column: 1 / -1; }
 .paper { align-content: stretch; }
-.paper > div { align-content: space-between; padding: 1.4em 1.5em 1.1em; border-radius: .9em; background: #f7f9fc; color: #1d1d1f; --sub: #505056; box-shadow: 0 14px 34px rgb(0 0 0 / .35); }
-.paper strong { font-size: 2.5em; line-height: 1.15; letter-spacing: -.045em; margin: .15em 0 .25em; }
+.paper > div { align-content: space-between; padding: 1.2em 1.35em .8em; border-radius: .9em; background: #f7f9fc; color: #1d1d1f; --sub: #505056; box-shadow: 0 14px 34px rgb(0 0 0 / .35); }
+.paper strong { font-size: 2.1em; line-height: 1.15; letter-spacing: -.045em; margin: .15em 0 .25em; }
 .paper .ln { display: flex; justify-content: space-between; gap: 10px; padding: .5em 0; border-top: 1px solid #dde3ea; }
 .paper em { font-style: normal; }
-.night .btn { flex: none; min-height: max(52px, 3.6em); padding: 0 2.3em; font-size: max(16px, 1.16em); box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 10px 40px rgb(30 130 255 / .45); }
-.foot { width: min(82.5em, 92vw); text-align: center; font-size: max(12px, .82em); line-height: 1.5; color: var(--sub); }
+.night .btn { flex: none; min-height: 54px; padding: 0 34px; font-size: 17px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 10px 40px rgb(30 130 255 / .45); }
+.foot { margin-top: auto; width: min(1180px, 90vw); text-align: center; font-size: max(12px, .82em); line-height: 1.5; color: var(--sub); }
 
 /* 어두운 화면 위에서는 상단 바와 점도 어두운 유리로 바뀐다 */
 .home .bar .in { transition: background-color .4s, box-shadow .4s; background: rgb(255 255 255 / .74); }
@@ -345,28 +345,28 @@ input.input { height: 52px; }
 /* 아래 규칙은 screen에만 건다. A4 인쇄 폭도 760px보다 좁아서 인쇄에 섞이면 문서가 깨진다. */
 /* 두 번째 화면: 세로로 긴 태블릿은 가로로 넓은 카드 3단, 휴대폰은 위아래로 쌓는다 */
 @media screen and (max-width: 1024px) and (orientation: portrait) {
-  .night { font-size: clamp(14px, min(1.92vw, 1.42vh), 22px); gap: 1.4em; }
-  .values { grid-template-columns: minmax(0, 1fr); gap: 1em; }
-  .values li { display: grid; grid-template: auto 1fr / 1fr 1.12fr; gap: 0 1.9em; padding: 1.6em 1.8em; }
-  .values h2 { font-size: 1.75em; }
+  .night { font-size: clamp(14px, min(1.86vw, 1.4vh), 17px); gap: 1.6em; }
+  .values { grid-template-columns: minmax(0, 1fr); gap: 1em; min-height: 0; width: min(860px, 88vw); }
+  .values li { display: grid; grid-template: auto 1fr / 1fr 1.12fr; gap: 0 1.9em; padding: 1.5em 1.7em; }
+  .values h2 { font-size: 1.7em; }
   .values p { margin: .6em 0 0; }
   .values .peek { grid-area: 1 / 2 / span 2; gap: .6em; }
   .offers > div { padding: .5em 1.1em; }
   .paper > div { padding: 1em 1.3em .6em; }
-  .paper strong { font-size: 2em; }
+  .paper strong { font-size: 1.8em; }
   .paper .ln { padding: .3em 0; }
   .dots { right: 0; }
   .dots button { width: 28px; }
 }
 @media screen and (max-width: 760px) {
-  .night { font-size: clamp(15px, 4.1vw, 19px); padding-top: 88px; gap: 1.4em; }
-  .values { width: calc(100% - 44px); flex: none; }
-  .values li { display: flex; padding: 1.5em 1.4em; border-radius: 1.6em; }
-  .values h2 { font-size: 1.6em; }
-  .values p { font-size: 1em; margin: .5em 0 1.2em; }
-  .peek b { font-size: 1.1em; }
-  .peek span { font-size: .95em; }
-  .offers > div { padding: .7em 1.1em; }
+  .night { font-size: clamp(14px, 3.85vw, 17px); padding-top: 88px; gap: 1.4em; }
+  .values { width: calc(100% - 44px); }
+  .values li { display: flex; padding: 1.35em 1.35em; border-radius: 1.5em; }
+  .values h2 { font-size: 1.5em; }
+  .values p { font-size: 1.03em; margin: .45em 0 1em; }
+  .peek b { font-size: 1.05em; }
+  .peek span { font-size: .93em; }
+  .offers > div { padding: .5em 1em; }
   .night .btn { width: calc(100% - 44px); }
 }
 @media screen and (max-width: 1024px) {
