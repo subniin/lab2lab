@@ -31,7 +31,7 @@ button { background: none; border: 0; cursor: pointer; touch-action: manipulatio
 :focus-visible { outline: 3px solid rgb(0 113 227 / .6); outline-offset: 3px; }
 h1, h2, h3 { text-wrap: balance; font-weight: 700; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.wrap { width: min(1080px, 100% - 48px); margin-inline: auto; }
+.wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
 .sub { color: var(--sub); }
 .green { color: var(--green); }
 
@@ -45,13 +45,13 @@ h1, h2, h3 { text-wrap: balance; font-weight: 700; }
 @keyframes drift { to { transform: translate3d(var(--dx), var(--dy), 0) scale(1.08); } }
 
 /* 유리 면 (웹용 근사 표현이며 Apple 공식 소재가 아님) */
-.bar .in, .dock .in, .ask, .bom, .part, .unk, .panel, .facts > div, .supply > div, .a4 .stage, .view > .seg, .opts .seg, .tools .seg, .btn.quiet {
+.bar .in, .ask, .bom, .part, .unk, .panel, .facts > div, .supply > div, .a4 .stage, .view > .seg, .opts .seg, .tools .seg, .btn.quiet {
   background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--rim), var(--lift);
 }
 .ask, .bom, .part, .unk, .panel, .facts > div, .supply > div, .a4 .stage { border-radius: 24px; }
 
 .bar { position: sticky; top: calc(12px + env(safe-area-inset-top)); z-index: 10; padding-top: 12px; margin-bottom: -12px; pointer-events: none; }
-.bar .in { pointer-events: auto; width: min(1080px, 100% - 48px); margin: auto; height: 60px; padding: 0 24px; border-radius: 99px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+.bar .in { pointer-events: auto; width: min(1180px, 100% - 48px); margin: auto; height: 60px; padding: 0 24px; border-radius: 99px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
 .logo { font-size: 19px; font-weight: 700; letter-spacing: -.03em; justify-self: start; min-height: 44px; }
 .steps { display: flex; list-style: none; }
 .steps button { min-height: 44px; padding: 0 20px; border-radius: 99px; font-size: 15px; font-weight: 600; color: var(--sub); transition: color .25s; }
@@ -241,15 +241,44 @@ input.input { height: 52px; }
 .unk h2 { font-size: 21px; letter-spacing: -.02em; }
 .unk ul { list-style: none; margin-top: 10px; }
 .unk li { padding: 6px 0; }
+.bar .in { background: linear-gradient(180deg, rgb(255 255 255 / .84), rgb(255 255 255 / .7)); }
+
+/* 견적 요약: 좁은 화면은 하단의 어두운 유리 바, 1024px부터는 우측에 고정되는 카드(아래 미디어 규칙) */
 .dock { position: fixed; z-index: 9; inset: auto 0 calc(16px + env(safe-area-inset-bottom)); pointer-events: none; animation: rise .55s var(--ease); }
 @keyframes rise { from { transform: translateY(130px); } }
-.dock .in { pointer-events: auto; width: min(1080px, 100% - 48px); margin: auto; min-height: 84px; padding: 0 18px 0 30px; border-radius: 99px; display: flex; align-items: center; gap: 48px; }
-.bar .in, .dock .in { background: linear-gradient(180deg, rgb(255 255 255 / .84), rgb(255 255 255 / .7)); }
-.dock small { display: block; font-size: 13px; color: var(--sub); }
+.dock .in { pointer-events: auto; width: calc(100% - 48px); margin: auto; min-height: 88px; padding: 0 16px 0 32px; border-radius: 99px; display: flex; align-items: center; gap: 40px; color: #fff; --sub: #bcc8d7;
+  background: linear-gradient(160deg, rgb(38 52 78 / .9), rgb(11 17 29 / .9)); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .38), inset 0 0 0 1px rgb(255 255 255 / .12), 0 6px 16px rgb(8 16 32 / .28), 0 24px 60px rgb(8 16 32 / .46); }
+.dock small, .dock dt { display: block; font-size: 14px; color: var(--sub); }
 #dock-date { font-variant-numeric: normal; }
-.dock .m { display: none; }
-.dock b { font-size: clamp(21px, 1rem + .7vw, 26px); letter-spacing: -.035em; line-height: 1.2; white-space: nowrap; }
-.dock .btn { margin-left: auto; }
+.dock .m, .dock .ways { display: none; }
+.dock b { font-size: clamp(22px, 1rem + .8vw, 26px); letter-spacing: -.035em; line-height: 1.2; white-space: nowrap; }
+.dock .btn { margin-left: auto; min-height: 56px; background: #0a84ff; font-size: 19px; font-weight: 700; letter-spacing: -.02em; box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), 0 8px 26px rgb(10 132 255 / .5); }
+.dock .btn:hover { background: #2b94ff; }
+.dock :focus-visible { outline-color: #fff; }
+@media screen and (min-width: 1024px) {
+  .step { padding-bottom: 104px; }
+  .dock { position: static; animation: enter .6s var(--ease); }
+  /* 비교와 견적: 본문 옆에 카드가 따라온다. 본문을 가리지 않는다. */
+  :is([data-view=compare], [data-view=quote]) .shell { width: min(1180px, 100% - 48px); margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
+  :is([data-view=compare], [data-view=quote]) .wrap { width: 100%; }
+  :is([data-view=compare], [data-view=quote]) .dock { position: sticky; top: 104px; margin: clamp(48px, 6.6vw, 68px) 0 104px; }
+  :is([data-view=compare], [data-view=quote]) .dock .in { width: 100%; max-height: calc(100vh - 124px); overflow: auto; padding: 30px 28px 28px; border-radius: 28px; flex-direction: column; align-items: stretch; gap: 0; }
+  [data-view] .dock .sum b { display: block; margin-top: 2px; font-size: 38px; letter-spacing: -.05em; }
+  :is([data-view=compare], [data-view=quote]) .dock .late { margin-top: 22px; }
+  :is([data-view=compare], [data-view=quote]) .dock .ways { display: grid; gap: 14px; margin-top: 24px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / .18); }
+  .ways div { display: grid; grid-template-columns: 1fr auto; font-size: 16px; }
+  .ways dt { grid-column: 1; font-size: 16px; color: #fff; }
+  .ways dd { font-weight: 600; }
+  .ways dd + dd { grid-column: 1 / -1; font-size: 14px; font-weight: 400; color: var(--sub); }
+  :is([data-view=compare], [data-view=quote]) .dock .btn { width: 100%; flex: none; margin: 28px 0 0; min-height: 58px; padding: 0 12px; }
+  .total .big { font-size: clamp(76px, 8.4vw, 112px); }
+  /* 입력: 추천 목록이 끝난 자리에 놓인다 */
+  [data-view=input]:has(.dock:not([hidden])) .step { padding-bottom: 32px; }
+  [data-view=input] .dock { margin-bottom: 88px; }
+  [data-view=input] .dock .in { width: min(1180px, 100% - 48px); min-height: 104px; padding: 0 24px 0 36px; border-radius: 32px; }
+  [data-view=input] .dock .sum b { font-size: 30px; }
+}
 
 /* 견적 */
 .total h1 { font-size: clamp(18px, 1rem + .4vw, 21px); font-weight: 600; letter-spacing: -.02em; }
@@ -358,8 +387,10 @@ input.input { height: 52px; }
   .offers > div { padding: .5em 1em; }
   .night .btn { width: calc(100% - 44px); }
 }
-@media screen and (max-width: 1024px) {
+@media screen and (max-width: 1240px) {
   .tiles:has(> :nth-child(4)) { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+}
+@media screen and (max-width: 1024px) {
   .opts { gap: 20px 32px; }
   .demo { font-size: 12px; }
   .pair { grid-template-columns: minmax(0, 1fr); }
@@ -371,6 +402,7 @@ input.input { height: 52px; }
 @media screen and (max-width: 760px) {
   .wrap { width: calc(100% - 40px); }
   .bar .in, .dock .in { width: calc(100% - 24px); }
+  .dock .btn { padding: 0 22px; min-height: 52px; }
   .bar .in { height: 56px; padding: 0 6px 0 18px; grid-template-columns: auto 1fr; gap: 4px; }
   .home .bar .in { grid-template-columns: 1fr auto; }
   .steps { justify-self: end; }
@@ -426,7 +458,6 @@ input.input { height: 52px; }
   .dock .in { min-height: 76px; gap: 12px; padding: 0 12px 0 24px; }
   .dock .late, .dock .w { display: none; }
   .dock .m { display: block; }
-  .dock .btn { padding: 0 24px; min-height: 52px; }
   .facts { grid-auto-flow: row; gap: 12px; margin-top: 32px; }
   .shipway { padding: 18px 20px 20px; }
   .shipway .seg { width: 100%; }
@@ -479,7 +510,8 @@ input.input { height: 52px; }
   .sky { display: none; }
   .night { background: #0a101c; }
   .values li, .home.dark .bar .in { background: #1c283c; }
-  .bar .in, .dock .in, .tile, .qty, .input { background: #fff; }
+  .bar .in, .tile, .qty, .input { background: #fff; }
+  .dock .in { background: #141d2d; }
   .bar .in, .dock .in, .ask, .bom, .part, .unk, .panel, .facts > div, .supply > div { outline: 1px solid #7d848e; }
 }
 @page { size: A4; margin: 11mm 14mm; }
@@ -511,6 +543,7 @@ input.input { height: 52px; }
   </nav>
 </div>
 
+<div class="shell">
 <main>
   <section class="view on" id="v-home">
     <div class="hero screen" id="sec-1">
@@ -622,16 +655,18 @@ input.input { height: 52px; }
     <button class="link noprint" id="reset" style="margin-top:24px">새 견적 시작</button>
   </section>
 </main>
+<aside class="dock" id="dock" aria-label="견적 요약" hidden>
+  <div class="in">
+    <div class="sum"><small class="w">총액 (부가세 포함)</small><small class="m" id="dock-m"></small><b data-total aria-hidden="true"></b></div>
+    <div class="late"><small>모두 도착하는 날</small><b id="dock-date"></b></div>
+    <dl class="ways" id="dock-ways"></dl>
+    <button class="btn" id="dock-go"></button>
+  </div>
+</aside>
+</div>
 
 <nav class="dots" aria-label="소개 화면 이동"><button data-sec="1" aria-label="첫 화면" aria-current="true"></button><button data-sec="2" aria-label="핵심 기능"></button></nav>
 
-<div class="dock" id="dock" hidden>
-  <div class="in">
-    <div><small class="w">총액 (부가세 포함)</small><small class="m" id="dock-m"></small><b data-total aria-hidden="true"></b></div>
-    <div class="late"><small>모두 도착하는 날</small><b id="dock-date"></b></div>
-    <button class="btn" id="dock-go"></button>
-  </div>
-</div>
 <p class="sr" id="live" style="top:0" aria-live="polite"></p>
 
 <script>
@@ -1014,8 +1049,10 @@ function update() {
   $$('#steps button').forEach((b) => { b.disabled = b.dataset.go !== 'input' && (!q.lines.length || stale()); });
   const docked = view === 'compare' || view === 'quote' || (view === 'input' && S.tab === 'ai' && S.ai && !scan && !stale());
   $('#dock').hidden = !docked || !q.lines.length;
-  $('#dock-go').textContent = { input: '가격 비교', compare: '견적 보기' }[view] || '문서 만들기';
+  $('#dock-go').innerHTML = { input: '가격 비교', compare: '<span class="desk">통합 견적 보기</span><span class="pocket">견적 보기</span>' }[view] || '문서 만들기';
   if (q.last) { $('#dock-date').textContent = mdw(q.last); $('#dock-m').textContent = `${md(q.last)}까지 모두 도착`; }
+  const way = (list, name) => list.length ? `<div><dt>${name}</dt><dd>${list.length}종</dd><dd>${when(new Date(Math.max(...list.map((l) => arriveOf(l, q)))))}</dd></div>` : '';
+  $('#dock-ways').innerHTML = way(q.stock, 'Lab2Lab 재고') + way(q.buy, '구매 대행') + (q.unknown.length ? `<div><dt>따로 확인할 부품</dt><dd>${q.unknown.length}종</dd><dd>총액에 넣지 않음</dd></div>` : '');
   countTo(q.total); slide();
   if (q.lines.length && (view === 'compare' || view === 'quote')) $('#live').textContent = `총액 ${won(q.total)}, ${mdw(q.last)}까지 모두 도착`;
   return q;
@@ -1025,7 +1062,7 @@ function show(name, focus = true) {
   if (VIEWS.indexOf(name) > 1 && (!calc().lines.length || stale())) name = 'input';
   if (scan) { stopScan(); }
   view = name;
-  document.body.classList.toggle('home', name === 'home');
+  document.body.classList.toggle('home', name === 'home'); document.body.dataset.view = name;
   $('#steps').hidden = name === 'home';
   $$('.view').forEach((v) => v.classList.toggle('on', v.id === 'v-' + name));
   $$('#steps button').forEach((b) => (b.dataset.go === name ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
