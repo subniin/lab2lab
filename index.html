@@ -472,7 +472,7 @@ function renderResult(q) {
   $('#recommend').classList.toggle('quiet', on);
   $('#recommend').textContent = on ? '다시 추천받기' : 'AI 부품 추천 받기';
   $('#result').innerHTML = !on ? '' : `<div class="found"><h2 tabindex="-1">부품 ${S.rows.length}종을 추천합니다.</h2>
-    <p>${q.lines.length ? '필요 없는 부품은 체크를 풀어 주세요.' : '부품을 하나 이상 체크해 주세요.'}</p>
+    <p>${q.lines.length ? '필요 없는 부품은 체크를 풀어 주세요. 연구 기록과 가격은 시연용 예시입니다.' : '부품을 하나 이상 체크해 주세요.'}</p>
     <ul class="bom glass">${S.rows.map((r, i) => {
       const p = PARTS.find((x) => x.id === r.id);
       return `<li${r.on ? '' : ' class="off"'}><input type="checkbox" id="c${i}" data-on="${i}"${r.on ? ' checked' : ''}><label for="c${i}"><b>${p.name}</b><span>${p.use}</span><span>${evidence(r)}</span></label>
