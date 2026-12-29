@@ -74,7 +74,12 @@ summary{cursor:pointer;padding:20px 32px;font-weight:650;letter-spacing:-.01em;l
 summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%235b616c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.500 13l4.500 4.500 4.500-4.500'/%3E%3C/svg%3E");transition:transform .5s var(--ease)}details[open] summary::after{transform:rotate(180deg)}
 .list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;padding:0 32px 26px}
 .t{padding:13px 0 14px 18px;position:relative;font-size:14.5px;font-weight:550;border-top:1px solid var(--line)}
-.t>i{position:absolute;left:0;top:20px;width:9px;height:9px;border-radius:50%}.t small{display:block;color:var(--sub);font-size:13px;font-weight:400;margin-top:1px}.t small b{color:var(--ink);font-weight:650}.t a,.src a{color:var(--prog);text-underline-offset:3px}
+.t>i{position:absolute;left:0;top:20px;width:9px;height:9px;border-radius:50%}.t small{display:block;color:var(--sub);font-size:13px;font-weight:400;margin-top:1px}.t small b{color:var(--ink);font-weight:650}.t .goal{display:block;margin-top:5px;font-size:13px;line-height:1.45;color:var(--ink);font-weight:450}.t .goal b{color:var(--l2l);font-weight:650;margin-right:4px}.t a,.src a{color:var(--prog);text-underline-offset:3px}
+.subtasks{margin:7px 0 4px;padding:0 0 0 11px;border-left:2px solid #dfe3ea;display:grid;gap:6px}
+.subt{background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:8px 10px 9px 24px;position:relative;font-size:13.2px;font-weight:550;line-height:1.4}
+.subt>i{position:absolute;left:9px;top:13px;width:8px;height:8px;border-radius:50%}
+.subt small{display:block;color:var(--sub);font-size:12.2px;font-weight:400;margin-top:2px}.subt small b{color:var(--ink);font-weight:650}
+.subt .goal{display:block;margin-top:4px;font-size:12.3px;line-height:1.4;color:var(--ink);font-weight:450}.subt .goal b{color:var(--l2l);font-weight:650;margin-right:4px}
 .tag{border:0;border-radius:99px;background:var(--soft);font-size:12.5px;font-weight:500;padding:3px 11px;margin:7px 5px 0 0;transition:background-color .3s var(--ease)}.tag:hover{background:#dde1e8}
 .st{display:inline-block;font-size:13px;font-weight:650;border-radius:99px;padding:3px 11px;color:var(--ink);background:color-mix(in srgb,var(--c) 14%,#fff)}.st.unk{background:#fff;color:var(--sub);box-shadow:inset 0 0 0 1px #15171c26}
 .ev{font-size:13px;color:var(--sub);margin-left:8px}
@@ -173,48 +178,69 @@ const JOURNEY=[
  ['정산','필수 서류 6종','univ',d('증빙 · 정산','prog','확인','산학지원팀(과제에 따라 연구사업팀)에 서류를 냅니다.',[],['대행 업체 세금계산서 1장으로 정산되는가?'],['산학협력단 확인'])]
 ];
 
-// [상태, 할 일, 메모, 일정 칸(6은 날짜 미정), 연결된 노드, 담당·확인 방법]. 2차 멘토링 정리본(Notion) 기준
+// [상태, 할 일, 메모, 일정 칸(6은 날짜 미정), 연결된 노드, 담당·확인 방법, 얻을 정보(goal)]. 2차 멘토링 정리본(Notion) 기준
 const TASKS=[
- ['done','문제 정의 다시 쓰기','동기 → 거시 → 중간 → 미시 구조로 작성',0,['student']],
- ['done','비전 문장 정리','연구자가 부품 조달에 매이지 않는 환경·인프라',0,['l2l']],
- ['done','유사 서비스·사업모델 분석','국내·해외·타 산업. 계획서에 반영',0,['l2l']],
- ['done','동국대 구매규정 원문 대조','2023.8.30 개정본',0,['univ']],
- ['done','인터뷰 질문 준비','연구생용·교수용 질문 초안',0,['student','prof']],
- ['done','사업계획서 초안 v3','문제 정의·실현 가능성 중심. 인터뷰 반영 전',0,['l2l']],
- ['done','서비스 기능·프로세스 도식','HTML 1장',0,['l2l']],
- ['done','2차 멘토링 참석·정리','전사본과 정리본 저장',0,['l2l']],
- ['done','웹 목업 화면 제작','입력부터 승인 요청서까지',0,['l2l']],
- ['done','랩투랩 소개·모바일 화면·온라인 배포','<a href="https://subniin.github.io/lab2lab/" target="_blank" rel="noopener">subniin.github.io/lab2lab</a>',0,['l2l']],
- ['done','1/5 멘토링 공간 예약','3차 멘토링 준비 체크리스트에 예약 완료로 표시됨',2,['l2l']],
- ['done','정부 R&D 1차 출처·대학 연구재료비 조사','2026-12-30 완료. 1차 출처 7건, 신규 확인 7건',6,['gov','univ']],
- ['prog','사업계획서 전체 초안 (팀 구성까지)','멘토에게 전달. 최소한 PSST의 P·S 아웃라인은 확정',1,['l2l']],
- ['prog','고객 여정·페르소나','가설 초안 있음. 인터뷰 검증 남음',6,['student']],
- ['done','유통 경로 그리기','이 맵으로 정리 완료. 업스트림 내부 원가·마진은 현재 단계 비필수로 제외',6,['shop','dist','maker']],
- ['prog','수익 모델·수수료','시뮬레이션만 있음. 지불 의향 미검증',6,['l2l']],
- ['prog','부품 조달·물류 논문과 공급망 조사','요약해서 계획서에 반영. 관련 연구 1건 확인, 읽기 전',6,['maker','dist','logi','shop'],'담당 정민'],
- ['done','TAM·SAM·SOM 근거와 R&D 시장 규모','분야별 공식 통계와 2중 산출 완료. 가정값 검증은 별도 할 일',6,['gov','park'],'담당 수빈'],
- ['todo','부품 비중·연구실당 구매액 인터뷰 검증','재료비 중 부품 비율, 월 주문 건수, 건당 금액',6,['gov','student','prof'],'인터뷰로 확인'],
- ['prog','인터뷰 섭외','후보 교수 정리·메일 초안 있음. 발송·회신 기록 없음',6,['prof','student']],
- ['prog','인터뷰 스크립트 작성','질문 초안 있음. 알고 싶은 내용을 스크립트로 정리',6,['student','prof','univ']],
- ['done','카테고리별 수요·고객 범위 정리','1차: 전자·기계 계열 로봇·임베디드·센서 연구실 (구매 빈도는 가설)',6,['student','park'],'담당 수빈'],
- ['todo','고객 인터뷰 (목표 약 20명)','2~3명 그룹도 가능. 3차 멘토링 전에 시작. 실시 기록 없음',6,['student','prof','univ']],
- ['todo','실수요 확인하며 P·S 다듬기','인터뷰로 가설 확인',6,['student','prof','univ']],
- ['todo','설문 (보조 자료)','김박사넷·에브리타임',6,['student']],
- ['todo','녹취 동의·사전 동의서','인터뷰 전에 준비. 추후 논문 활용 대비',6,['student','prof','univ']],
- ['todo','인터뷰 2인 1조 진행','한 명은 질문, 한 명은 행동·비언어적 표현 관찰',6,['student','prof','univ']],
- ['todo','인터뷰 도입 5~10분 라포','인터뷰 목적을 먼저 설명',6,['student','prof','univ']],
- ['todo','연구비카드 증빙 자료·정리 방식 확인','어떤 서류를 실제로 쓰는지. 대행 세금계산서 1장 정산·신규 거래 요건도 함께 질문',6,['univ','prof'],'인터뷰로 확인'],
- ['todo','판매처 인지도·이용 정도 파악','디바이스마트·판다파츠·디지키',6,['shop','dist'],'인터뷰로 확인'],
- ['todo','판매처 거래 조건 확인','제휴 수수료, 후불 거래 조건',6,['shop']],
- ['todo','고객 가치 우선순위 확인','신속성·정확성·가격',6,['prof']],
- ['todo','목업에 관심 지점 버튼·접속 카운터 넣기','로그인·회원가입 불필요',6,['l2l']],
- ['todo','인터뷰 때 QR로 목업 보여주기','사용 의향과 반응 파악',6,['l2l']],
- ['todo','3년 마일스톤','성장 전략에 지원사업 참여 계획과 함께 추가',6,['park','l2l']],
- ['todo','지원사업 통합공고 체크','해당 사업을 표시해 3차 멘토링에 가져가기',2,['l2l']],
- ['todo','1/7 제출 양식 확인','예비창업패키지 양식이 맞는지',3,['l2l']],
- ['todo','IR 덱 (7분)','참고 자료를 찾아 공유하기로 함',4,['l2l']],
- ['todo','27년도 지원사업 약 10곳 선정·지원','공고를 추려 2월부터 지원',5,['l2l'],'나중에 AI로 선정']
+ ['done','문제 정의 다시 쓰기','동기 → 거시 → 중간 → 미시 구조로 작성',0,['student'],'','연구실 부품 조달 고통을 거시·중간·미시 근거로 연결한 사업계획서 P(문제) 논리'],
+ ['done','비전 문장 정리','연구자가 부품 조달에 매이지 않는 환경·인프라',0,['l2l'],'','사업계획서·IR 도입부에 쓸 Lab2Lab 핵심 정체성과 장기 목표 문장'],
+ ['done','유사 서비스·사업모델 분석','국내·해외·타 산업. 계획서에 반영',0,['l2l'],'','국내외 부품 유통·대행 경쟁사의 수수료 구조와 Lab2Lab 차별화 근거'],
+ ['done','동국대 구매규정 원문 대조','2023.8.30 개정본',0,['univ'],'','랩 자체 구매 한도(300만 원), 필수 증빙 서류 6종, 검수 선행 규정 원문'],
+ ['done','인터뷰 질문 준비','연구생용·교수용 질문 초안',0,['student','prof'],'','연구생·교수별 구매 고통, 승인 흐름, 지불 의향을 끌어낼 핵심 질문 목록'],
+ ['done','사업계획서 초안 v3','문제 정의·실현 가능성 중심. 인터뷰 반영 전',0,['l2l'],'','인터뷰 반영 전 기준 PSST 논리 구조와 부족한 근거·검증 공백 파악'],
+ ['done','서비스 기능·프로세스 도식','HTML 1장',0,['l2l'],'','입력·호환 체크·비교·구매대행까지 한눈에 보이는 서비스 작동 흐름'],
+ ['done','2차 멘토링 참석·정리','전사본과 정리본 저장',0,['l2l'],'','3차 멘토링·1/7 제출 전 반드시 보완해야 할 멘토 피드백과 우선 과제'],
+ ['done','웹 목업 화면 제작','입력부터 승인 요청서까지',0,['l2l'],'','인터뷰에서 연구생에게 직접 보여주고 반응을 확인할 프로토타입 화면'],
+ ['done','랩투랩 소개·모바일 화면·온라인 배포','<a href="https://subniin.github.io/lab2lab/" target="_blank" rel="noopener">subniin.github.io/lab2lab</a>',0,['l2l'],'','QR·링크로 즉시 공유해 초기 사용자 반응을 수집할 수 있는 배포 URL'],
+ ['done','1/5 멘토링 공간 예약','3차 멘토링 준비 체크리스트에 예약 완료로 표시됨',2,['l2l'],'','3차 대면 멘토링(사업계획서 초안 리뷰) 진행 확정 장소·일정'],
+ ['done','정부 R&D 1차 출처·대학 연구재료비 조사','2026-12-30 완료. 1차 출처 7건, 신규 확인 7건',6,['gov','univ'],'','정부 R&D 예산(39.4조)·대학 집행액(6.9조)·전국 대학 연구재료비(1조 597억) 공식 원문 수치'],
+ ['prog','사업계획서 전체 초안 (팀 구성까지)','멘토에게 전달. 최소한 PSST의 P·S 아웃라인은 확정',1,['l2l'],'','1/3 멘토 리뷰를 받을 PSST·팀 구성 완성본과 보완 필요 항목'],
+ ['prog','고객 여정·페르소나','가설 초안 있음. 인터뷰 검증 남음',6,['student'],'','1차 타깃 연구실의 구매 단계별 병목과 인터뷰로 검증할 핵심 가설'],
+ ['done','유통 경로 그리기','이 맵으로 정리 완료. 업스트림 내부 원가·마진은 현재 단계 비필수로 제외',6,['shop','dist','maker'],'','생산자~연구실 간 돈·물건·소요일 흐름과 Lab2Lab 개입 지점'],
+ ['prog','수익 모델·수수료','시뮬레이션만 있음. 지불 의향 미검증',6,['l2l'],'','수수료율(7.5%·3.5%)·결제수단별 건당 손익분기점과 수익성 구조'],
+ ['prog','부품 조달·물류 논문과 공급망 조사','요약해서 계획서에 반영. 관련 연구 1건 확인, 읽기 전',6,['maker','dist','logi','shop'],'담당 정민','부품 조달 지연·공급망 비효율을 뒷받침할 학술·산업 객관 근거'],
+ ['done','TAM·SAM·SOM 근거와 R&D 시장 규모','분야별 공식 통계와 2중 산출 완료. 가정값 검증은 별도 할 일',6,['gov','park'],'담당 수빈','공식 통계 기반 확정 시장 규모(TAM 4,991억·SAM 1,475억·SOM 42.1억)와 산출 근거'],
+ ['todo','부품 비중·연구실당 구매액 인터뷰 검증','재료비 중 부품 비율, 월 주문 건수, 건당 금액',6,['gov','student','prof'],'인터뷰로 확인','연구재료비 중 전자·로봇 부품 실제 비중과 연구실당 월·연간 구매액(SAM·SOM 정밀화)'],
+ ['prog','인터뷰 섭외','후보 교수 정리·메일 초안 있음. 발송·회신 기록 없음',6,['prof','student'],'','인터뷰에 응해 줄 전자·기계 계열 연구실(교수·연구생) 표본 확보'],
+ ['prog','인터뷰 스크립트 작성','질문 초안 있음. 알고 싶은 내용을 스크립트로 정리',6,['student','prof','univ'],'','실수요·증빙·지불 의향 데이터를 빠짐없이 일관되게 수집할 질문 흐름'],
+ ['done','카테고리별 수요·고객 범위 정리','1차: 전자·기계 계열 로봇·임베디드·센서 연구실 (구매 빈도는 가설)',6,['student','park'],'담당 수빈','초기 집중 타깃(로봇·임베디드·센서 하드웨어 랩)과 추후 확장 후보 경계'],
+ ['todo','고객 인터뷰 (목표 약 20명)','2~3명 그룹도 가능. 3차 멘토링 전에 시작. 실시 기록 없음',6,['student','prof','univ'],'','연구생·교수의 실제 조달 소요일, 고통 강도, 구매 빈도, 서비스 사용·지불 의향'],
+ ['todo','실수요 확인하며 P·S 다듬기','인터뷰로 가설 확인',6,['student','prof','univ'],'','인터뷰 실증 데이터로 검증·보강한 문제 정의(P)와 해결책(S) 근거'],
+ ['todo','설문 (보조 자료)','김박사넷·에브리타임',6,['student'],'','인터뷰 표본을 보완할 다수 연구생의 부품 탐색 불편 빈도·정량 응답'],
+ ['todo','녹취 동의·사전 동의서','인터뷰 전에 준비. 추후 논문 활용 대비',6,['student','prof','univ'],'','인터뷰 발언을 사업계획서·IR·논문 근거로 적법하게 인용할 동의 기록'],
+ ['todo','인터뷰 2인 1조 진행','한 명은 질문, 한 명은 행동·비언어적 표현 관찰',6,['student','prof','univ'],'','답변 외에 연구생의 망설임·행동 반응까지 놓치지 않은 정성 관찰 기록'],
+ ['todo','인터뷰 도입 5~10분 라포','인터뷰 목적을 먼저 설명',6,['student','prof','univ'],'','방어적 답변을 줄이고 실제 구매 관행과 솔직한 불편 사례 확보'],
+ ['todo','연구비카드 증빙 자료·정리 방식 확인','어떤 서류를 실제로 쓰는지. 대행 세금계산서 1장 정산·신규 거래 요건도 함께 질문',6,['univ','prof'],'인터뷰로 확인','실제 정산 서류 관행, 대행 세금계산서 1장 정산 가능 여부, 신규 거래처 등록 요건'],
+ ['todo','판매처 인지도·이용 정도 파악','디바이스마트·판다파츠·디지키',6,['shop','dist'],'인터뷰로 확인','연구실의 디바이스마트·판다파츠·디지키 이용 비중과 기존 대행을 안 쓰는 이유'],
+ ['todo','판매처 거래 조건 확인','제휴 수수료, 후불 거래 조건',6,['shop'],'','국내 판매처 제휴 수수료 가능 여부, 후불 거래 조건, 취소·반품 부담 구조'],
+ ['todo','고객 가치 우선순위 확인','신속성·정확성·가격',6,['prof'],'','지도교수가 비용을 낼 만큼 중시하는 1순위 가치(신속성·정확성·가격)'],
+ ['todo','목업에 관심 지점 버튼·접속 카운터 넣기','로그인·회원가입 불필요',6,['l2l'],'','예비 고객이 가장 많이 클릭하는 기능과 일괄 대행 관심도 정량 로그'],
+ ['todo','인터뷰 때 QR로 목업 보여주기','사용 의향과 반응 파악',6,['l2l'],'','목업 화면에서 연구생이 멈추는 지점, 입력 편의성, 실제 사용 의향 피드백'],
+ ['todo','3년 마일스톤','성장 전략에 지원사업 참여 계획과 함께 추가',6,['park','l2l'],'','대학 랩 검증→연구단지 확장 단계별 목표 고객 수·매출·지원사업 연계 로드맵'],
+ ['todo','지원사업 통합공고 체크','해당 사업을 표시해 3차 멘토링에 가져가기',2,['l2l'],'','1~2월 지원 가능한 창업지원사업 목록과 3차 멘토링에서 검토받을 후보군'],
+ ['todo','1/7 제출 양식 확인','예비창업패키지 양식이 맞는지',3,['l2l'],'','최종 제출용 예비창업패키지 양식 항목과 분량·평가 기준 요구사항'],
+ ['todo','IR 덱 (7분)','참고 자료를 찾아 공유하기로 함',4,['l2l'],'','1/9 7분 발표와 심사 질의응답을 방어할 핵심 스토리·수치 슬라이드'],
+ ['todo','27년도 지원사업 약 10곳 선정·지원','공고를 추려 2월부터 지원',5,['l2l'],'나중에 AI로 선정','초기 개발·파일럿 운영 자금을 확보할 2027년 지원사업 최종 지원 리스트']
 ];
+console.assert(TASKS.every(t=>t[6]&&t[6].trim()),'할 일 얻을 정보(goal) 누락');
+const REL={
+ fund:['정부 R&D 1차 출처·대학 연구재료비 조사','부품 비중·연구실당 구매액 인터뷰 검증'],
+ req:['고객 인터뷰 (목표 약 20명)','고객 가치 우선순위 확인'],
+ appr:['동국대 구매규정 원문 대조','연구비카드 증빙 자료·정리 방식 확인'],
+ pay:['동국대 구매규정 원문 대조','연구비카드 증빙 자료·정리 방식 확인'],
+ payB:['연구비카드 증빙 자료·정리 방식 확인','수익 모델·수수료'],
+ buy:['판매처 거래 조건 확인','수익 모델·수수료'],
+ link:['판매처 거래 조건 확인','목업에 관심 지점 버튼·접속 카운터 넣기'],
+ ask:['웹 목업 화면 제작','인터뷰 때 QR로 목업 보여주기'],
+ res:['목업에 관심 지점 버튼·접속 카운터 넣기','인터뷰 때 QR로 목업 보여주기'],
+ ship:['고객 인터뷰 (목표 약 20명)','판매처 거래 조건 확인'],
+ dpay:['판매처 인지도·이용 정도 파악','고객 인터뷰 (목표 약 20명)'],
+ grow:['3년 마일스톤','카테고리별 수요·고객 범위 정리'],
+ mk0:['정부 R&D 1차 출처·대학 연구재료비 조사','TAM·SAM·SOM 근거와 R&D 시장 규모'],
+ mk1:['정부 R&D 1차 출처·대학 연구재료비 조사','TAM·SAM·SOM 근거와 R&D 시장 규모'],
+ mk2:['정부 R&D 1차 출처·대학 연구재료비 조사','TAM·SAM·SOM 근거와 R&D 시장 규모'],
+ mk3:['정부 R&D 1차 출처·대학 연구재료비 조사','TAM·SAM·SOM 근거와 R&D 시장 규모'],
+ mk4:['TAM·SAM·SOM 근거와 R&D 시장 규모','부품 비중·연구실당 구매액 인터뷰 검증'],
+ mk5:['TAM·SAM·SOM 근거와 R&D 시장 규모','부품 비중·연구실당 구매액 인터뷰 검증','3년 마일스톤']
+};
 
 
 // 사실 목록 순서대로 o 확인, r 가정·참고·팀 경험, u 미확인
@@ -258,19 +284,57 @@ const amt=()=>+$('#amt').value,net=()=>Math.round(amt()*fee-amt()*pg-10000);
 
 const sec=(h,a,f)=>a.length?`<h4>${h}</h4><ul>${a.map((t,i)=>`<li><i class="i-${f(t,i)}"></i>${t}</li>`).join('')}</ul>`:'';
 const badge=st=>`<span class="st ${st}" style="--c:${SC[st]}">${ST[st]}</span>`,src=a=>`<h4>근거 자료</h4><ul class="src">${a.map(s=>`<li>${s}</li>`).join('')}</ul>`;
-const taskLi=t=>`<div class="t"><i class="i-${t[0]}"></i>${t[1]}<small>${[ST[t[0]],t[3]>0&&t[3]<6&&DATES[t[3]][0],t[5]&&`<b>${t[5]}</b>`].filter(Boolean).join(' · ')}<br>${t[2]}</small>${t[4].map(n=>`<button class="tag" data-go="${n}">${NAME[n]}</button>`).join('')}</div>`;
+const taskLi=t=>`<div class="t"><i class="i-${t[0]}"></i>${t[1]}<small>${[ST[t[0]],t[3]>0&&t[3]<6&&DATES[t[3]][0],t[5]&&`<b>${t[5]}</b>`].filter(Boolean).join(' · ')}<br>${t[2]}</small><span class="goal"><b>얻을 정보:</b>${t[6]}</span>${t[4].map(n=>`<button class="tag" data-go="${n}">${NAME[n]}</button>`).join('')}</div>`;
 function sheet(html,id=''){
   sel=id;$('#body').innerHTML=html;if(!panel.open)panel.showModal();panel.scrollTop=0;mark();
   if(id)document.querySelector(`#svg [data-id="${id}"]`)?.scrollIntoView({block:narrow.matches?'start':'nearest'});
 }
+const subTaskLi=t=>`<div class="subt"><i class="i-${t[0]}"></i>${t[1]}<small>${[ST[t[0]],t[3]>0&&t[3]<6&&DATES[t[3]][0],t[5]&&`<b>${t[5]}</b>`].filter(Boolean).join(' · ')}</small><span class="goal"><b>얻을 정보:</b>${t[6]}</span></div>`;
+const BIND=[
+ [/2027년 39조|전국 341교 산학협력단 연구재료비|1조 597억 원 \(간접비|4,991억 원|8조 8,080억|4조 1,528억/,['정부 R&D 1차 출처·대학 연구재료비 조사']],
+ [/전자·정보통신·기계공학 연구비|1,475억 원|11\.3조 원은 전국 출연연/,['TAM·SAM·SOM 근거와 R&D 시장 규모']],
+ [/전자·로봇 부품 비중|연간 부품 구매액|재료비 중 부품 구매액|전자·기구 부품 비중/,['부품 비중·연구실당 구매액 인터뷰 검증']],
+ [/랩 자체 구매 한도|서류: 지급신청서|300만 원 이하 랩 자체/,['동국대 구매규정 원문 대조']],
+ [/세금계산서 1장|처음 거래하는 업체|신규 업체에 연구비|사업자 등록|계좌이체와 연구비카드|서류는 실제로 누가/,['연구비카드 증빙 자료·정리 방식 확인']],
+ [/수수료 지불 의향|수수료를 낼 의향|승인에 며칠|다른 연구실의 소요일|탐색·검증에 실제로|증빙 서류는 누가|해외 직접 결제|불량·사양 오차/,['고객 인터뷰 (목표 약 20명)']],
+ [/속도·정확성·가격/,['고객 가치 우선순위 확인']],
+ [/1차 고객\(가설\)/,['카테고리별 수요·고객 범위 정리','고객 여정·페르소나']],
+ [/팀 경험: 판매처 17곳/,['문제 정의 다시 쓰기']],
+ [/탐색·검증에 실제로/,['설문 (보조 자료)']],
+ [/불편해도 그냥 할 만/,['실수요 확인하며 P·S 다듬기']],
+ [/B 일괄 대행: 수수료|선결제 자금|선결제와 대학 입금|대금이 먼저 나가면/,['수익 모델·수수료']],
+ [/벤치마크: Cofactr/,['유사 서비스·사업모델 분석']],
+ [/웹 목업 온라인 배포/,['웹 목업 화면 제작','랩투랩 소개·모바일 화면·온라인 배포']],
+ [/무료 비교만 쓰고|어디까지 맞으면|연구생이 입력할 만큼/,['목업에 관심 지점 버튼·접속 카운터 넣기','인터뷰 때 QR로 목업 보여주기']],
+ [/호환성 오추천/,['사업계획서 전체 초안 (팀 구성까지)']],
+ [/시장이 너무 작지|300곳을 어떻게|어느 시점에 넓히나/,['3년 마일스톤','IR 덱 (7분)']],
+ [/디바이스마트 해외 상품|Digi-Key: 미국 출발|반도체 리드타임/,['유통 경로 그리기','부품 조달·물류 논문과 공급망 조사']],
+ [/디바이스마트 해외 준비/,['부품 조달·물류 논문과 공급망 조사']],
+ [/판매처 인지도|얼마나 알고 쓰나|견적·대행을 안 쓴 이유/,['판매처 인지도·이용 정도 파악']],
+ [/제휴 수수료|후불 거래|후불은 학교|취소·반품 불가|직송이면 검수/,['판매처 거래 조건 확인']]
+];
 function open(x,id=''){
   const fk=(t,i)=>FACT[id]?FACT[id][i]:t.includes('미확인')?'u':t.includes('참고')||x.ev!=='확인'?'r':'o';
-  const facts=x.money.map((t,i)=>[t,fk(t,i)]),pick=k=>facts.filter(f=>f[1]===k).map(f=>f[0]),tasks=TASKS.filter(t=>t[4].includes(id)),s=SRC[id]||x.src;
+  const facts=x.money.map((t,i)=>[t,fk(t,i)]),pick=k=>facts.filter(f=>f[1]===k).map(f=>f[0]),tasks=NODES[id]?TASKS.filter(t=>t[4].includes(id)):REL[id]?TASKS.filter(t=>REL[id].includes(t[1])):[],s=SRC[id]||x.src;
   const near=ENDS[id]?ENDS[id].split(' ').map(n=>[n,NAME[n]]):NODES[id]?Object.keys(ENDS).filter(e=>ENDS[e].split(' ').includes(id)).map(e=>[e,EDGES[e][2].t]).concat(JOURNEY.flatMap((j,i)=>j[2]===id?[['step'+i,`구매 ${i+1}단계 ${j[0]}`]]:[])):[];
+  const shown=new Set(),doneShown=new Set();
+  const findT=(txt,dedupe)=>{
+    const names=new Set();
+    for(const [re,arr] of BIND)if(re.test(txt))arr.forEach(n=>names.add(n));
+    return tasks.filter(t=>names.has(t[1])&&(!dedupe||!doneShown.has(t[1]))).map(t=>{shown.add(t[1]);if(dedupe)doneShown.add(t[1]);return t});
+  };
+  const renderList=(items,dedupe)=>items.map(([txt,cls])=>{
+    const linked=findT(txt,dedupe);
+    return `<li><i class="i-${cls}"></i>${txt}${linked.length?`<div class="subtasks">${linked.map(subTaskLi).join('')}</div>`:''}</li>`;
+  }).join('');
+  const confirmed=[...pick('o').map(t=>[t,'o']),...pick('r').map(t=>[t,'r'])];
+  const remaining=[...pick('u').map(t=>[t,'u']),...x.q.map(t=>[t,'u'])];
+  const remHtml=remaining.length?`<h4>아직 남은 항목 (미확인 · 질문)</h4><ul>${renderList(remaining,false)}</ul>`:NODES[id]?'<h4>아직 남은 항목 (미확인 · 질문)</h4><p class="note">현재 단계 필수 확인 완료 (사업계획서·IR 덱 기준)</p>':'';
+  const confHtml=confirmed.length?`<h4>확인 완료된 항목</h4><ul>${renderList(confirmed,true)}</ul>`:'';
+  const restTasks=tasks.filter(t=>!shown.has(t[1]));
   sheet(`${badge(x.st)}<span class="ev">근거 수준: ${x.ev}</span><h3>${x.t}</h3><p>${x.role}</p><div id="slot"></div>`
-    +sec('확인한 수치',pick('o'),()=>'o')+sec('가정·참고·팀 경험',pick('r'),()=>'r')+sec('아직 미확인',pick('u'),()=>'u')
-    +(x.q.length?sec('남은 질문',x.q,()=>'u'):NODES[id]&&!pick('u').length?'<h4>남은 질문</h4><p class="note">현재 단계 필수 확인 완료 (사업계획서·IR 덱 기준)</p>':'')+sec('확인 방법',x.v,()=>'todo')
-    +(NODES[id]?tasks.length?'<h4>연결된 할 일</h4>'+tasks.map(taskLi).join(''):'<h4>연결된 할 일</h4><p class="note">미확인을 맡은 할 일이 아직 없습니다.</p>':'')
+    +confHtml+remHtml+sec('확인 방법',x.v,()=>'todo')
+    +(restTasks.length?`<h4>${shown.size?'기타 연결된 할 일':'연결된 할 일'}</h4>`+restTasks.map(taskLi).join(''):(!shown.size&&NODES[id]?'<h4>연결된 할 일</h4><p class="note">연결된 할 일이 없습니다.</p>':''))
     +(near.length?`<h4>이어진 곳</h4>${near.map(([k,t])=>`<button class="tag" data-go="${k}">${t}</button>`).join('')}`:'')
     +(s?src(s):'<h4>근거 자료</h4><p class="note">작업 폴더에 수치 근거가 없습니다.</p>'),id);
   if(id==='l2l'){$('#slot').append(calc);drawSplit()}
@@ -355,7 +419,7 @@ function openMarket(){
   const R=rows(),NT='TAM_SAM_SOM_시장규모_근거보고서.md';
   sheet(`<h3 id="mk">시장은 얼마나 큰가</h3><p>공식 통계로 산출한 값입니다. SOM만 사업 목표를 적용합니다. 넓이가 금액에 비례합니다.</p><svg viewBox="0 0 118 118" style="max-width:220px" role="img" aria-label="시장 크기를 넓이로 비교">${R.map(([,v,c])=>{const s=118*Math.sqrt(v/88080);return `<rect y="${118-s}" width="${s}" height="${s}" fill="${c}"/>`}).join('')}</svg><div id="mrows" style="margin-top:12px"></div>`);
   const S=[[NRF],[NRF],[KASFO],[KASFO,NRF,NT],[KASFO,NRF,NT],[KASFO,NRF,PLAN+' (목표 고객 수·이용률)',NT]];
-  R.forEach(([n,v,c,x],k)=>{x.src=S[k].map(a=>a===NRF?'<a href="https://www.nrf.re.kr/download/post/loading/147679" target="_blank" rel="noopener">한국연구재단 대학연구활동실태조사 2025년도판</a> (PDF 37·76쪽)':a);const b=document.createElement('button');b.className='kv';b.innerHTML=`<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:${c}"></i>${n}</span><b>${v===88080?'8.8조':eok(v)}</b>`;b.onclick=()=>open(x);$('#mrows').append(b)});
+  R.forEach(([n,v,c,x],k)=>{x.src=S[k].map(a=>a===NRF?'<a href="https://www.nrf.re.kr/download/post/loading/147679" target="_blank" rel="noopener">한국연구재단 대학연구활동실태조사 2025년도판</a> (PDF 37·76쪽)':a);const b=document.createElement('button');b.className='kv';b.innerHTML=`<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:${c}"></i>${n}</span><b>${v===88080?'8.8조':eok(v)}</b>`;b.onclick=()=>open(x,'mk'+k);$('#mrows').append(b)});
 }
 $('#kSom').onclick=openMarket;
 // 대학이 쓰는 연구비 (조 원). 막대는 같은 금액 눈금이고, 조사마다 범위가 달라 서로 더하거나 빼지 않음
