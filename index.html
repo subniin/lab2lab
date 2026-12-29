@@ -139,6 +139,21 @@ h1:focus, h2:focus { outline: none; }
 .total dt { color: var(--sub); }
 .total .btn { width: 100%; margin-top: 24px; background-color: #0a84ff; }
 .shops { display: grid; gap: 20px; }
+.parts { padding: 28px 30px 8px; }
+.parts h2 { font-size: 23px; letter-spacing: -.03em; }
+.parts > p { margin: 4px 0 14px; font-size: 14px; color: var(--sub); }
+.part { padding: 18px 0 20px; border-top: 1px solid rgb(40 70 110 / .14); }
+.part h3 { margin-bottom: 12px; font-size: 17px; letter-spacing: -.025em; line-height: 1.35; }
+.part h3 span { margin-left: 6px; font-size: 14px; font-weight: 400; color: var(--sub); }
+.picks { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+.pick { position: relative; display: grid; padding: 13px 16px; border-radius: 16px; background: rgb(255 255 255 / .56); box-shadow: 0 0 0 1px rgb(40 70 110 / .14); font-size: 14px; color: var(--sub); cursor: pointer; }
+.pick:hover { background: #fff; }
+.pick:has(:checked) { background: #fff; box-shadow: inset 0 0 0 2px var(--blue); }
+.pick:has(:focus-visible) { outline: 3px solid rgb(0 113 227 / .6); outline-offset: 3px; }
+.pick input { position: absolute; inset: 0; opacity: 0; cursor: inherit; }
+.pick b { font-weight: 600; color: var(--ink); }
+.pick b + b { margin-bottom: 4px; font-size: 18px; font-weight: 700; letter-spacing: -.03em; }
+.pick:has(:checked) b:first-of-type { color: var(--blue-text); }
 .shop { padding: 28px 30px; }
 .shop h2 { font-size: 23px; letter-spacing: -.03em; }
 .shop-h { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -191,6 +206,7 @@ h1:focus, h2:focus { outline: none; }
 .doc .calc tr:last-child td { border-top: 1.5px solid var(--ink); font-weight: 700; padding-top: 7px; font-size: 11.5pt; }
 .doc footer { margin-top: 6mm; font-size: 8.5pt; color: var(--sub); }
 
+@media screen and (min-width: 960.02px) { .dock.on-quote { display: none; } }
 /* 화면 규칙은 screen에만 건다. A4 인쇄 폭도 760px보다 좁아서 인쇄에 섞이면 문서가 깨진다. */
 @media screen and (min-width: 760.02px) {
   .stage { padding: 40px 0; overflow: hidden; }
@@ -226,6 +242,11 @@ h1:focus, h2:focus { outline: none; }
   .seg { display: flex; width: 100%; }
   .seg button { flex: 1; }
   .shop { padding: 22px 20px; }
+  .parts { padding: 22px 20px 4px; }
+  .picks { grid-auto-flow: row; gap: 8px; }
+  .pick { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+  .pick b + b { margin: 0; font-size: 16px; }
+  .pick :nth-child(odd) { text-align: right; }
   .fill { gap: 12px; margin-top: 24px; }
   .field { flex-basis: 40%; }
 
@@ -336,9 +357,9 @@ h1:focus, h2:focus { outline: none; }
   </section>
 </main>
 
-<aside class="dock dark" id="dock" aria-label="추천 요약" hidden>
+<aside class="dock dark" id="dock" aria-label="견적 요약" hidden>
   <div><small id="dock-n"></small><b id="dock-sum"></b></div>
-  <button class="btn" data-go="quote">견적 보기</button>
+  <button class="btn" id="dock-go" data-go="quote">견적 보기</button>
 </aside>
 <p class="sr" id="live" aria-live="polite"></p>
 
@@ -444,7 +465,7 @@ const md = (d) => `${d.getMonth() + 1}월 ${d.getDate()}일`;
 const mdw = (d) => `${md(d)} ${'일월화수목금토'[d.getDay()]}요일`;
 
 /* ===== 상태 ===== */
-const blank = () => ({ title: '', text: '', rows: [], mode: 'fast', who: '', prof: '' });
+const blank = () => ({ title: '', text: '', rows: [], mode: 'fast', pick: {}, who: '', prof: '' });
 let S = blank(), view = 'home', scan = 0;
 try { S = { ...S, ...JSON.parse(sessionStorage.getItem('lab2lab-v3') || '{}') }; } catch { /* 저장소를 못 쓰면 새로 시작 */ }
 const save = () => { try { sessionStorage.setItem('lab2lab-v3', JSON.stringify(S)); } catch { /* 저장 없이도 동작 */ } };
@@ -452,10 +473,14 @@ const topic = () => S.title.trim().replace(/\s+/g, ' ');
 const current = () => S.rows.length > 0 && S.text === topic(); // 추천 뒤에 주제를 고치면 다시 추천받는다
 const evidence = (r) => `비슷한 연구 ${r.of}건 중 ${r.used}건에서 사용`;
 
+// 일괄 기준(빠른 도착, 낮은 가격)으로 고른 판매처. 부품마다 직접 고른 S.pick이 있으면 그쪽이 먼저다.
+function preset(p, mode) {
+  const rank = mode === 'cheap' ? ([, price]) => price : ([, price, days]) => days * 1e9 + price;
+  return p.buy.reduce((a, b) => (rank(b) < rank(a) ? b : a));
+}
 function calc() {
-  const rank = S.mode === 'cheap' ? ([, price]) => price : ([, price, days]) => days * 1e9 + price;
   const lines = S.rows.filter((r) => r.on).map((r) => {
-    const p = PARTS.find((x) => x.id === r.id), [src, price, days] = p.buy.reduce((a, b) => (rank(b) < rank(a) ? b : a));
+    const p = PARTS.find((x) => x.id === r.id), [src, price, days] = p.buy.find(([s]) => s === S.pick[p.id]) || preset(p, S.mode);
     return { r, p, src, price, sum: price * r.qty, date: arrival(days) };
   });
   const add = (list) => list.reduce((a, l) => a + l.sum, 0);
@@ -483,7 +508,10 @@ function renderQuote(q) {
   $('#quote-body').innerHTML = `<div class="total dark"><small>총액 (배송비, 부가세 포함)</small><div class="big">${won(q.total)}</div><p class="date">${mdw(q.last)}까지 모두 도착</p>
       <dl>${costs(q).map(([a, b]) => `<div><dt>${a}</dt><dd>${won(b)}</dd></div>`).join('')}</dl>
       <button class="btn" data-go="document">승인 문서 만들기</button></div>
-    <div class="shops">${q.shops.map((s) => `<section class="shop glass"><div class="shop-h"><h2>${s.src}</h2><a class="btn quiet" href="${VENDOR_URL[s.src]}" target="_blank" rel="noopener" aria-label="${s.src} 바로가기, 새 창">바로가기 ↗</a></div>
+    <div class="shops"><section class="parts glass"><h2>부품별 판매처</h2><p>판매처를 눌러 바꿀 수 있습니다. 가격은 수량을 곱한 부가세 별도 금액이고, 배송비는 판매처마다 한 번만 더합니다.</p>
+      ${q.lines.map((l) => `<div class="part" role="radiogroup" aria-labelledby="p-${l.p.id}"><h3 id="p-${l.p.id}">${l.p.name}<span>${l.r.qty}개</span></h3><div class="picks">${l.p.buy.map(([src, price, days]) =>
+        `<label class="pick"><input type="radio" name="${l.p.id}" value="${src}"${src === l.src ? ' checked' : ''}><b>${src}</b><b>${won(price * l.r.qty)}</b><span>배송비 ${won(SHIP)}</span><span>${md(arrival(days))} 도착</span></label>`).join('')}</div></div>`).join('')}</section>
+    ${q.shops.map((s) => `<section class="shop glass"><div class="shop-h"><h2>${s.src}</h2><a class="btn quiet" href="${VENDOR_URL[s.src]}" target="_blank" rel="noopener" aria-label="${s.src} 바로가기, 새 창">바로가기 ↗</a></div>
       <ul>${s.list.map((l) => `<li><b>${l.p.name}</b><b>${won(l.sum)}</b><span>${l.r.qty}개</span><span>${md(l.date)} 도착</span></li>`).join('')}</ul><p><span>소계</span><span>${won(s.sum)}</span></p></section>`).join('')}
       <small class="demo">가격과 도착일은 시연용 예시입니다.</small></div>`;
 }
@@ -508,11 +536,14 @@ function update() {
   save();
   const q = calc(), ready = current() && q.lines.length > 0;
   renderResult(q);
-  if (ready) { renderQuote(q); renderDoc(q); $('#dock-n').textContent = `부품 ${q.lines.length}종, 부가세 포함`; $('#dock-sum').textContent = won(q.total); }
+  if (ready) { renderQuote(q); renderDoc(q); $('#dock-n').textContent = view === 'quote' ? `${md(q.last)}까지 모두 도착` : `부품 ${q.lines.length}종, 부가세 포함`; $('#dock-sum').textContent = won(q.total); }
   $('[data-topic]').textContent = topic();
-  $$('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
+  $$('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', q.lines.every((l) => l.src === preset(l.p, b.dataset.mode)[0])));
   $$('#steps button').forEach((b) => { b.disabled = b.dataset.go !== 'input' && !ready; });
-  $('#dock').hidden = view !== 'input' || !ready || scan > 0;
+  const onQuote = view === 'quote';
+  $('#dock').hidden = !(onQuote || view === 'input') || !ready || scan > 0;
+  $('#dock').classList.toggle('on-quote', onQuote); // 넓은 화면의 견적에는 총액 카드가 늘 보이므로 숨긴다
+  $('#dock-go').dataset.go = onQuote ? 'document' : 'quote'; $('#dock-go').textContent = onQuote ? '문서 만들기' : '견적 보기';
   return ready;
 }
 function stopScan() { clearTimeout(scan); scan = 0; $('#recommend').disabled = false; }
@@ -544,19 +575,21 @@ function recommend() {
   toResult();
   scan = setTimeout(() => {
     stopScan();
-    S.rows = recommendRows(studies); S.text = text; S.mode = 'fast';
+    S.rows = recommendRows(studies); S.text = text; S.mode = 'fast'; S.pick = {};
     update(); toResult(); $('.found h2')?.focus({ preventScroll: true });
   }, 1650);
 }
 
+const announce = () => { const q = calc(); $('#live').textContent = `총액 ${won(q.total)}, ${mdw(q.last)}까지 모두 도착`; };
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
   if (d.go) go(d.go);
-  else if (d.mode) { S.mode = d.mode; update(); const q = calc(); $('#live').textContent = `총액 ${won(q.total)}, ${mdw(q.last)}까지 모두 도착`; }
+  else if (d.mode) { S.mode = d.mode; S.pick = {}; update(); announce(); }
   else if (d.q) { const r = S.rows[d.i]; r.qty = Math.min(MAXQ, Math.max(1, r.qty + Number(d.q))); update(); $(`[data-q="${d.q}"][data-i="${d.i}"]`).focus({ preventScroll: true }); }
 });
 $('#result').addEventListener('change', (e) => { const i = e.target.dataset.on; S.rows[i].on = e.target.checked; update(); $('#c' + i).focus({ preventScroll: true }); });
+$('#quote-body').addEventListener('change', (e) => { const { name, value } = e.target; S.pick[name] = value; update(); $(`.pick [name="${name}"]:checked`).focus({ preventScroll: true }); announce(); });
 document.addEventListener('input', (e) => {
   const k = e.target.dataset.f; if (!k) return;
   if (scan) stopScan();
