@@ -160,7 +160,7 @@ summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;bac
 </div>
 <section class="map core">
  <div class="hd"><div class="seg" id="modes"><button data-mode="now" aria-pressed="false">지금</button><button data-mode="a" aria-pressed="false">A 비교만</button><button data-mode="b" aria-pressed="true">B 구매대행</button></div>
- <div class="legend"><span><i style="border-color:var(--money)"></i>돈</span><span><i style="border-color:var(--goods)"></i>해외 물류</span><span><i style="border-color:var(--done)"></i>국내 재고 직배송</span><span><i style="border-color:var(--l2l)"></i>요청</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>아직 가정</span></div></div>
+ <div class="legend"><span><i style="border-color:var(--money)"></i>돈</span><span><i style="border-color:var(--goods)"></i>해외 물류</span><span><i style="border-color:var(--done)"></i>국내 생산·재고 직배송</span><span><i style="border-color:var(--l2l)"></i>요청</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>아직 가정</span></div></div>
  <svg id="svg" role="group" aria-label="생산자에서 연구실까지 물건과 돈의 흐름"></svg>
  <div class="jwrap"><div class="jhd"><h2>실제 연구실 구매·정산 7단계</h2><p id="jNote">단계를 누르면 서류·병목 근거가 열립니다</p></div><div class="jtrack" id="jtrack"></div></div>
 </section>
@@ -188,7 +188,7 @@ const NODES={
  l2l:d('Lab2Lab — 우리','prog','가정','조건·BOM 입력 → 스펙 DB + 규칙 호환 체크 → 판매처 비교 → (옵션) 일괄 구매대행. 재고 없이 시작합니다.',['A 직접 구매: 수입 0원','B 일괄 대행: 수수료 7.5% (파일럿 계좌이체 3.5%)','벤치마크: Cofactr 7.5%~, Labpick 3%, 기업 MRO 3~5%','웹 목업 온라인 배포 완료 (소개·모바일 화면 포함). 관심 지점 버튼·접속 카운터는 아직 없음','선결제 자금 부담 주체: 미확인'],['무료 비교만 쓰고 이탈하지 않을까?','판매처 선결제와 대학 입금 사이의 자금은 누가 부담?','호환성 오추천의 책임은?','시장이 너무 작지 않은가? 회전이 되는가?'],['링크 클릭률 vs 일괄 대행 요청률','목업 반응 버튼·접속 카운터 (2차 멘토링 요청)']),
  shop:d('국내 판매처 — 디바이스마트 · 판다파츠','prog','확인','국내 재고 판매, 해외 구매대행, 견적을 이미 제공합니다. 경쟁자이자 연결 대상입니다.',['가격은 마진·물류비를 포함한 최종 원화가','디바이스마트 해외 상품: 5~10 또는 7~14영업일 (+출고 후 1~3)','디바이스마트 후불: 학교·기관 건당 6.6만 원 이상','판다파츠: BOM 자동 견적, 세금계산서 1장, 5만 원 이상 무료배송','연구실의 판매처 인지도: 미확인'],['우리에게 제휴 수수료를 줄까?','연구실은 이 곳들을 얼마나 알고 쓰나?','견적·대행을 안 쓴 이유는?'],['디바이스마트 학교영업팀 확인','판다파츠 동일 BOM 가격 비교','디바이스마트·판다파츠·디지키 인지도 조사']),
  dist:d('글로벌 유통사','done','확인','제조사 부품을 모아 판매합니다. 연구실이 직접 직구할 수도 있습니다.',['Digi-Key: 미국 출발 3~4일, 6만 원 이상 무료, 미만 2만 원','참고: Avnet 매출총이익률 10.4%, 소량 채널 Farnell 27.7% (FY2026 10-K)'],[],[]),
- maker:d('생산자 (제조사)','done','참고','칩·센서·모듈을 만들고 데이터시트를 냅니다. 우리 스펙 DB의 원천 자료입니다.',['참고: 반도체 리드타임 상한 40주 (Accuris 2026.3, 재고 소진 시)'],[],[]),
+ maker:d('생산자 (해외·국내 제조사)','done','참고','칩·센서·모듈을 만들고 데이터시트를 발행합니다. 해외 제조사는 글로벌 유통사·특송·통관을 거치고, 국내 제조·조립 부품은 통관 없이 국내 판매처(총판·창고)로 직공급됩니다.',['해외 제조사: 글로벌 유통사(Digi-Key·Mouser) → 국제 특송·수입 통관 경유','국내 제조사: 국내 모듈·센서·기구 부품은 통관 없이 국내 판매처 창고로 직공급','참고 리드타임: 해외 반도체 재고 소진 시 상한 40주 (Accuris 2026.3)'],[],[]),
  air:d('국제 특송 (항공 · DHL/FedEx)','prog','확인','미국·해외 글로벌 유통사 물류센터에서 항공 특송으로 인천공항까지 운송하는 구간입니다.',['운송 소요일: Digi-Key 미국 출발 기준 3~4일','직구 배송비: 6만 원 이상 무료, 6만 원 미만 2만 원 (Digi-Key)','운송 수단: 글로벌 특송사(DHL·FedEx 등) 항공 특송'],[],[]),
  customs:d('수입 통관 (인천공항)','done','확인','해외 부품이 인천공항 세관을 통과하는 구간입니다. 금액·용도에 따라 목록통관과 일반수입신고로 갈립니다.',['참고 통관 시간: 특송 통관 평균 4시간 18분 (2025.11~12 일시 지연 시기, 전년 같은 기간 2시간 42분)','통관 구분: 목록통관(소액·비관세 대상) vs 일반수입신고(과세 기준 초과·사업자/대학 연구용 수입 시 관부가세·통관 절차 발생)','실무 참고: 국내 판매처 해외 구매대행 이용 시 통관·관부가세 처리는 판매처가 대행하며 원화 최종가에 포함'],[],[]),
  park:d('연구단지 · 출연연 — 확장 후보','todo','가정','작게 시작해 회전시킨 뒤 넓히는 방향으로 멘토가 제안했습니다.',['참고: 11.3조 원은 전국 출연연 전체의 국가R&D 집행액 (2025, 38.9%). 연구단지나 부품 시장 금액이 아님'],[],['3년 마일스톤에 확장 시점 반영'])
@@ -205,7 +205,8 @@ const EDGES={
  res:['info','a b',d('비교 · 호환 체크 결과','prog','가정','규칙으로 판정하고, 모르면 ‘확인 필요’ + 원문 링크를 보여줍니다.',[],['어디까지 맞으면 믿고 쓰나?'],['목업 반응: 어디서 멈추는가'])],
  ship:['goods','now a b',d('해외 조달 후 납품 · 검수 (경로 A)','todo','가정','해외 부품이 국내 판매처 입고(5~14영업일)를 거쳐 연구실에 도착·검수하는 경로입니다. B 경로에서 직송인지 우리를 거치는지는 정해지지 않았습니다.',['해외 준비 5~14영업일 + 출고 후 국내 택배 1~3영업일','모든 대학 규정상 검수조서·사진 완료 전 사용 불가 (동국대 제4조②·제5조②)'],['직송이면 검수·불량 대응은 누가?','불량·사양 오차 재구매가 잦은가?'],['배송 방식 결정','재구매 빈도 인터뷰'])],
  shipFast:['fast','now a b',d('국내 재고 직배송 · 단축 경로 (경로 B)','done','확인','국내 총판·판매처(디바이스마트·판다파츠) 창고에 이미 재고가 있는 경우, 국제 특송·수입 통관 없이 즉시 출고되어 1~2일 만에 연구실에 도착합니다.',['배송 소요일: 국내 창고 즉시 출고 후 1~2일 (최대 3영업일, 통관 지연 없음)','무료배송·정산: 판다파츠 5만 원↑ 무료배송·세금계산서 1장, 디바이스마트 학교·기관 6.6만 원↑ 후불','Lab2Lab 전략: 호환 부품 중 국내 재고 보유 품목을 우선 추천해 해외 납기(5~14영업일)를 1~2일로 단축'],[],[])],
- g1:['goods','now a b',d('생산자 → 유통사','done','확인','제조사가 글로벌 유통사로 부품을 공급하는 업스트림 구간입니다. 내부 출고가·마진은 현재 단계 확인 대상에서 제외했습니다.',[],[],[])],
+ g1:['goods','now a b',d('해외 제조사 → 글로벌 유통사','done','확인','해외 제조사가 글로벌 유통사로 부품을 공급하는 업스트림 구간입니다. 내부 출고가·마진은 현재 단계 확인 대상에서 제외했습니다.',[],[],[])],
+ makerLocal:['fast','now a b',d('국내 생산 → 국내 판매처 직공급 (통관 없음)','done','확인','국내 제조·조립 부품(모듈·센서·기구 등)이 글로벌 유통사·국제 특송·수입 통관을 거치지 않고 국내 판매처(총판·창고)로 바로 공급되는 경로입니다.',['공급 경로: 국내 제조사 → 국내 판매처 창고 (국제 특송·수입 통관 생략)','후속 납품: 국내 판매처 재고에서 연구실로 1~2일 내 직배송(경로 B)으로 자연스럽게 연결'],[],[])],
  m1:['money','now a b',d('유통사 → 생산자 대금','done','참고','글로벌 유통사가 제조사에 대금을 지급하는 업스트림 구간입니다. 내부 매입가는 현재 단계 확인 대상에서 제외했습니다.',[],[],[])],
  m2:['money','now a b',d('국내 판매처 → 글로벌 유통사 대금','done','참고','국내 판매처가 부품을 수입하는 업스트림 구간입니다. 판매처 내부 매입가·마진은 현재 단계 확인 대상에서 제외했습니다.',[],[],[])],
  dpay:['money','now a',d('해외 직구 대금','todo','가정','연구실이 국내 판매처를 거치지 않고 글로벌 유통사에 바로 결제합니다.',['Digi-Key 6만 원 이상 무료배송'],['연구비로 해외 직접 결제를 얼마나 하나?'],['인터뷰'])],
@@ -276,18 +277,18 @@ const REL={
 
 
 // 사실 목록 순서대로 o 확인, r 가정·참고·팀 경험, u 미확인
-const FACT={gov:'ooooooou',univ:'oooooooouu',prof:'oorruu',student:'rrrrrrru',l2l:'rroou',shop:'oooou',dist:'or',maker:'r',air:'ooo',customs:'roo',park:'r'};
+const FACT={gov:'ooooooou',univ:'oooooooouu',prof:'oorruu',student:'rrrrrrru',l2l:'rroou',shop:'oooou',dist:'or',maker:'rrr',air:'ooo',customs:'roo',park:'r'};
 for(const k in FACT)console.assert(FACT[k].length===NODES[k].money.length&&[...FACT[k]].every((c,i)=>(c==='u')===NODES[k].money[i].includes('미확인')),'사실 표시 불일치 '+k);
 const NRF='한국연구재단 대학연구활동실태조사 (work/pdf_verification.md)',RULE='동국대 「3-5-19. 연구비 구매규정」 2023.8.30 개정본 (제3·4·5조)',DM='디바이스마트 FAQ·고객센터 (research_section1.md 1항)',DK='Digi-Key Korea 배송 안내 (research_section1.md 7항)',PLAN='사업계획서 초안 v3',TEAM='설문답변 근거정리 문항 5·7 (팀 프로젝트 1건)',MENT='2차 멘토링 정리본 (Notion 2026-12-29 23:24)·전사본',PAC='2025년 국가연구개발사업 조사·분석 3쪽 (work/pdf_verification.md)';
 const KASFO='<a href="https://uniarlimi.kasfo.or.kr/knowledge/data2Room/39524" target="_blank" rel="noopener">한국사학진흥재단 2025회계연도 산학협력단회계 결산</a> (운영계산서 합산, 2025.3.1~2026.2.28)',KASFO24='<a href="https://uniarlimi.kasfo.or.kr/knowledge/data2Room/35278" target="_blank" rel="noopener">한국사학진흥재단 2024회계연도 산학협력단회계 결산</a>';
 const SRC={gov:['공식 원문 8건 (A급, 원문을 직접 확인)','<a href="https://www.kistep.re.kr/reportAllDetail.es?mid=a10305010000&rpt_tp=831-001&rpt_no=RES0220260021" target="_blank" rel="noopener">KISTEP 2024년도 연구개발활동조사</a> (통계표 2-27, 2-29, 2-52-1)','<a href="https://www.msit.go.kr/ssm/file/fileDown.do?atchFileNo=55800&fileOrd=2" target="_blank" rel="noopener">과기정통부 보도자료, 2027년도 정부 연구개발 예산 확정</a> (2026.12.3, 1쪽)',KASFO,KASFO24,'<a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164051547" target="_blank" rel="noopener">과기정통부 고시, 국가연구개발사업 연구개발비 사용 기준</a> (제9조)','<a href="https://www.bioin.or.kr/filedownload.do?bid=agenda&seq=104510&bno=336739" target="_blank" rel="noopener">과기정통부·KISTEP 2025년도 국가연구개발사업 조사·분석</a> (2026.11)','<a href="https://www.nrf.re.kr/download/post/loading/147679" target="_blank" rel="noopener">한국연구재단 대학연구활동실태조사 2025년도판</a> (2026.2)','<a href="https://www.nst.re.kr/www/downloadBbsFile.do?atchmnflNo=11705" target="_blank" rel="noopener">국가과학기술연구회 정책연구 2025-19</a> (2026.5)','정리: TAM_SAM_SOM_시장규모_근거보고서.md, 정부RD_심층조사_보고서.md'],univ:[KASFO,KASFO24,PAC,RULE,'산학협력단회계처리규칙 제3조⑦ (국·사립 공통 3.1~2.28)','국가계약법 시행령 제26·30조 (2,000만 원 이하 1인 견적)','과기정통부 국가연구개발사업 연구개발비 사용 기준 제9·22·72조','중앙·고려·서울대 구매기준 비교 (산학협력단_심층검토_보고서.md)'],prof:[NRF,'설문답변 근거정리 문항 6'],student:[TEAM,'NST 보고서 31·39쪽 (출연연 조사, 대학 수치 아님)'],l2l:[PLAN+' (수수료·처리비 가정)','mockup/index.html'],shop:[DM,'디바이스마트 학교·기관 구매 (research_section1.md 8항)',PLAN],dist:[DK,'Avnet FY2026 10-K (research_section1.md 4항)'],maker:['Accuris 2026-04-13 (research_section1.md 15항)'],air:[DK],customs:['한국경제 2025-12-16 (research_section1.md 15항)',DM],park:[PAC,MENT],
- fund:[PAC,PLAN],appr:[RULE],pay:[RULE],payB:[PLAN+' (시뮬레이션)'],buy:[DM],g2a:[DK],g2b:['한국경제 2025-12-16 (research_section1.md 15항)'],g3:[DM],ship:[DM,RULE],shipFast:[DM,'디바이스마트 학교·기관 구매 (research_section1.md 8항)',PLAN],dgoods:[DK],dpay:[DK],link:[PLAN],ask:['mockup/index.html'],res:['mockup/index.html'],grow:[MENT]};
+ fund:[PAC,PLAN],appr:[RULE],pay:[RULE],payB:[PLAN+' (시뮬레이션)'],buy:[DM],g2a:[DK],g2b:['한국경제 2025-12-16 (research_section1.md 15항)'],g3:[DM],makerLocal:[DM,PLAN],ship:[DM,RULE],shipFast:[DM,'디바이스마트 학교·기관 구매 (research_section1.md 8항)',PLAN],dgoods:[DK],dpay:[DK],link:[PLAN],ask:['mockup/index.html'],res:['mockup/index.html'],grow:[MENT]};
 const NAME={gov:'정부 R&amp;D',univ:'산학협력단',prof:'지도교수',student:'연구생',l2l:'Lab2Lab',shop:'국내 판매처',dist:'글로벌 유통사',maker:'생산자',air:'국제 특송',customs:'수입 통관',park:'연구단지'};
 
 // 카드의 핵심 숫자
-const FACE={gov:['39.4조 원','2027년 예산','대학 집행 6.9조 (2025년)'],univ:['지급·정산 관문','자체구매는 랩 직접 주문','수수료 표기·거래처 등록 ?'],prof:['3,152명','전자·기계 연구책임자','행정에 42.9% (출연연)'],student:['17곳·48항목','탐색에 4시간+ (팀 경험)','지불 의향 ?'],shop:['준비 5~14영업일','즉시 주문, 취소·반품 불가','제휴·후불 조건 ?'],dist:['6만 원↑ 무료','미만은 배송비 2만 원','참고 마진 10.4%, 27.7%'],maker:['데이터시트 원천','납기 상한 40주 (참고)','스펙 DB 원천'],air:['미국 3~4일','항공 DHL · FedEx','직구 6만 원↑ 무료'],customs:['평균 4시간 18분','인천공항 특송 (참고)','목록 vs 일반통관']};
+const FACE={gov:['39.4조 원','2027년 예산','대학 집행 6.9조 (2025년)'],univ:['지급·정산 관문','자체구매는 랩 직접 주문','수수료 표기·거래처 등록 ?'],prof:['3,152명','전자·기계 연구책임자','행정에 42.9% (출연연)'],student:['17곳·48항목','탐색에 4시간+ (팀 경험)','지불 의향 ?'],shop:['준비 5~14영업일','즉시 주문, 취소·반품 불가','제휴·후불 조건 ?'],dist:['6만 원↑ 무료','미만은 배송비 2만 원','참고 마진 10.4%, 27.7%'],maker:['해외·국내 제조사','해외 리드타임 상한 40주','국내 부품은 통관 없이 직공급'],air:['미국 3~4일','항공 DHL · FedEx','직구 6만 원↑ 무료'],customs:['평균 4시간 18분','인천공항 특송 (참고)','목록 vs 일반통관']};
 // 선의 양 끝. 맵에 그리지 않는 선도 양 끝 카드의 상세에서 열 수 있음
-const ENDS={fund:'gov univ',req:'student prof',appr:'prof univ',pay:'univ shop',payB:'univ l2l',buy:'l2l shop',link:'l2l shop',ask:'student l2l',res:'l2l student',ship:'shop student',shipFast:'shop student',g1:'maker dist',m1:'dist maker',m2:'shop dist',dpay:'univ dist',dgoods:'air customs dist student',g2a:'dist air',g2b:'air customs',g3:'customs shop',grow:'student park'};
+const ENDS={fund:'gov univ',req:'student prof',appr:'prof univ',pay:'univ shop',payB:'univ l2l',buy:'l2l shop',link:'l2l shop',ask:'student l2l',res:'l2l student',ship:'shop student',shipFast:'shop student',makerLocal:'maker shop',g1:'maker dist',m1:'dist maker',m2:'shop dist',dpay:'univ dist',dgoods:'air customs dist student',g2a:'dist air',g2b:'air customs',g3:'customs shop',grow:'student park'};
 // 열마다 붙는 자료 칸: [제목, 값, 막대[[시작,끝,종류]], 전체 길이]. 막대가 없으면 미확인
 const TIME={maker:['제조 납기 상한 (참고)','40주, 칸을 넘음',[[0,14,'x']],14],dist:['Digi-Key 미국 출발','3~4일',[[0,3,'lo'],[3,4,'hi']],14],logi:['특송 통관 평균 (참고)','4시간 18분',[[0,.18,'hi']],14],shop:['해외 상품 준비','5~14영업일',[[0,5,'lo'],[5,14,'hi']],14],l2l:['우리를 거치는 배송','방식 미정',0,14],student:['PCB 제작 (팀 경험)','약 2주',[[0,14,'hi']],14]};
 const CUT={dist:['Avnet, Farnell (참고)','10.4%, 27.7%',[[0,10.4,'m'],[10.4,27.7,'ml']],30],l2l:['우리 수수료 (가정)','7.5%',[[0,7.5,'v']],30],student:['주 51.6시간 중 행정 (출연연)','42.9%, 22.1시간',[[0,42.9,'a']],100]};
@@ -303,12 +304,14 @@ const COL={money:'#a86a00',goods:'#3a3f49',fast:'#16865a',info:'#5546c9'},SC={do
 const X=[1,197,393,621,861,1107,1353];
 const WIDE={vb:[1520,494],w:166,h:148,max:18,n:{maker:[X[0],260],dist:[X[1],260],air:[X[2],260],customs:[X[3],260],shop:[X[4],260],l2l:[X[5],260],student:[X[6],260],gov:[X[4],8],univ:[X[5],8],prof:[X[6],8]},
  e:{fund:['M1027 82H1104','6.9조 원',1066,55],appr:['M1353 82H1276','승인·검수',1314,55],req:['M1436 260V160','견적·승인',1436,206],pay:['M1146 156C1146 206 944 206 944 256','계좌 지급·정산',1045,206],payB:['M1190 156V256','',1190,196],buy:['M1107 334H1030','',1066,307],link:['M1107 334H1030','수입 0원',1066,307],ask:['M1353 334H1276','주문·BOM',1314,307],
+  makerLocal:['M84 408V424Q84 438 98 438H876Q890 438 890 424V412','국내 생산 · 통관 없음',487,438],
   shipFast:['M968 408V424Q968 438 982 438H1398Q1412 438 1412 424V412','국내 재고 1~2일 직배송',1190,438],
   ship:['M920 408V460Q920 474 934 474H1446Q1460 474 1460 460V412','해외 조달 후 출고 1~3영업일',1190,474],
   g1:['M167 334H194'],g2a:['M363 334H390'],g2b:['M559 334H618','3~4일',589,307],g3:['M787 334H858','5~14일',823,307]}};
 const Y=i=>8+194*i;
 const TALL={vb:[390,1910],w:270,h:148,max:14,n:{maker:[60,Y(0)],dist:[60,Y(1)],air:[60,Y(2)],customs:[60,Y(3)],shop:[60,Y(4)],l2l:[60,Y(5)],student:[60,Y(6)],prof:[60,Y(7)],univ:[60,Y(8)],gov:[60,Y(9)]},
  e:{fund:[`M195 ${Y(9)}V${Y(8)+152}`,'6.9조 원',255,Y(9)-24],appr:[`M195 ${Y(7)+148}V${Y(8)-4}`,'승인·검수',258,Y(8)-24],req:[`M195 ${Y(6)+148}V${Y(7)-4}`,'견적·승인',258,Y(7)-24],pay:[`M60 ${Y(8)+74}H40Q28 ${Y(8)+74} 28 ${Y(8)+62}V${Y(4)+86}Q28 ${Y(4)+74} 40 ${Y(4)+74}H56`,'계좌 지급·정산',68,Y(7)-24],payB:[`M60 ${Y(8)+74}H40Q28 ${Y(8)+74} 28 ${Y(8)+62}V${Y(5)+86}Q28 ${Y(5)+74} 40 ${Y(5)+74}H56`,'',68,Y(7)-24],buy:[`M195 ${Y(5)}V${Y(4)+152}`,'',262,Y(5)-24],link:[`M195 ${Y(5)}V${Y(4)+152}`,'수입 0원',255,Y(5)-24],ask:[`M195 ${Y(6)}V${Y(5)+152}`,'주문·BOM',258,Y(6)-24],
+  makerLocal:[`M330 ${Y(0)+74}H352Q362 ${Y(0)+74} 362 ${Y(0)+84}V${Y(4)+26}Q362 ${Y(4)+36} 352 ${Y(4)+36}H334`,'국내 생산·통관 없음',312,Y(2)+74],
   shipFast:[`M330 ${Y(4)+56}H348Q358 ${Y(4)+56} 358 ${Y(4)+66}V${Y(6)+46}Q358 ${Y(6)+56} 348 ${Y(6)+56}H334`,'국내 재고 1~2일',316,Y(5)+46],
   ship:[`M330 ${Y(4)+92}H364Q374 ${Y(4)+92} 374 ${Y(4)+102}V${Y(6)+82}Q374 ${Y(6)+92} 364 ${Y(6)+92}H334`,'해외 출고 1~3일',316,Y(6)-24],
   g1:[`M195 ${Y(0)+148}V${Y(1)-4}`],g2a:[`M195 ${Y(1)+148}V${Y(2)-4}`],g2b:[`M195 ${Y(2)+148}V${Y(3)-4}`,'3~4일',245,Y(3)-24],g3:[`M195 ${Y(3)+148}V${Y(4)-4}`,'5~14영업일',262,Y(4)-24]}};
@@ -337,7 +340,7 @@ const PKPI={
  l2l:[['B 대행 수수료','7.5%','파일럿 계좌이체 3.5% (가정)'],['A 비교만','수입 0원','무재고 시작 · 웹 목업 배포 완료'],['핵심 미확인','운전자금','선결제 vs 대학 입금 시차 부담']],
  shop:[['해외 준비 기간','5~14영업일','출고 후 1~3영업일 추가'],['후불·무료배송','6.6만 / 5만↑','디바이스마트 후불 · 판다파츠 무료'],['핵심 미확인','제휴·인지도','제휴 수수료 · 기존 대행 미이용 이유']],
  dist:[['미국 출발 배송','3~4일','Digi-Key 직구 기준'],['직구 배송비','6만 원↑ 무료','6만 원 미만 2만 원'],['참고 유통 마진','10.4% / 27.7%','Avnet 전체 / Farnell 소량 (FY26)']],
- maker:[['핵심 역할','데이터시트 원천','Lab2Lab 스펙 DB 원천 자료'],['참고 리드타임','최대 40주','반도체 재고 소진 시 (Accuris 26.3)']],
+ maker:[['공급 경로 구분','해외 / 국내 이원화','해외는 통관 경유 · 국내는 판매처 직공급'],['참고 리드타임','최대 40주','해외 반도체 재고 소진 시 (Accuris 26.3)']],
  air:[['항공 특송 납기','3~4일','Digi-Key 미국 출발 (DHL·FedEx)'],['직구 배송비','6만 원↑ 무료','6만 원 미만 2만 원']],
  customs:[['특송 통관 평균','4시간 18분','인천공항 (25.11~12, 전년 2시간 42분)'],['통관 방식','목록 vs 일반수입','금액·연구용 과세 여부에 따라 분기']],
  park:[['포지션','확장 후보','대학 랩 검증 후 3년 마일스톤 확장'],['참고 출연연 R&D','11.3조 원','전국 출연연 전체 집행 (부품 규모 아님)']],
@@ -347,6 +350,7 @@ const PKPI={
  mk3:[['TAM 공학 재료비','4,991억 원','1조 597억 × 공학 비중 47.1%']],
  mk4:[['SAM 전자·기계','1,475억 원','TAM 4,991억 × 전자·기계 29.5%']],
  mk5:[['SOM 5년차 목표','42.1억 원','300곳 × 연 4,678만 × 이용률 30%'],['예상 수수료 매출','1.5~3.2억','3.5% 파일럿 ~ 7.5% 기준 (전부 대행)']],
+ makerLocal:[['국내 생산 직공급','통관 없음','글로벌 유통사·특송·통관 전 구간 생략'],['연결 납품','1~2일 직배송','국내 판매처 재고 → 연구실 직배송 연결']],
  shipFast:[['국내 재고 직배송','1~2일','국내 창고 즉시 출고 · 통관 없음'],['무료배송·후불','5만↑ / 6.6만↑','판다파츠 무료 · 디바이스마트 후불']],
  ship:[['해외 조달 납품','5~14일 + 1~3일','해외 준비 후 국내 택배 출고'],['사용 전 필수','검수 완료','검수조서·사진 완료 후 사용 가능']]
 };
