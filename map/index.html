@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab2Lab 사업 프로세스 맵</title>
+<style>
+:root{--ink:#15171c;--sub:#5b616c;--line:#15171c14;--soft:#eceef2;--bg:#f3f4f6;--money:#a86a00;--goods:#3a3f49;--l2l:#5546c9;--done:#16865a;--prog:#2f6fe4;--todo:#8b93a1;--unk:#8b93a1;--lab:#0f766e;--ease:cubic-bezier(.32,.72,0,1)}
+*,::before,::after{box-sizing:border-box}
+html{scroll-behavior:smooth;interpolate-size:allow-keywords}
+body{margin:0;font:16px/1.5 "Pretendard","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main{max-width:1416px;margin:0 auto;padding:44px 40px 88px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin-bottom:28px}
+h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.04em;line-height:1.2}h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.note{margin:0;color:var(--sub);font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--prog);outline-offset:3px}
+/* 표면: 흰 판 + 헤어라인 + 얇은 받침(이중 베젤) + 넓은 그림자 */
+.core{background:#fff;border-radius:20px;margin:0 0 32px;box-shadow:0 0 0 1px #15171c0d,0 1px 2px #15171c0a,0 0 0 6px #15171c06,0 0 0 7px #15171c06,0 28px 56px -28px #1a254026}
+@media(prefers-reduced-motion:no-preference){main>*{animation:rise .8s var(--ease) both}main>:nth-child(2){animation-delay:.05s}main>:nth-child(3){animation-delay:.1s}main>:nth-child(n+4){animation-delay:.15s}#body>*{animation:rise .5s var(--ease) .06s both}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.kpi{padding:26px 32px 28px;min-width:0}.kpi+.kpi{border-left:1px solid var(--line)}
+.kpi .lb{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:34px;font-size:14.5px;font-weight:500;color:var(--sub)}
+.kpi .num{display:block;border:0;background:none;padding:0;font-size:46px;font-weight:700;letter-spacing:-.045em;line-height:1.2;text-align:left;white-space:nowrap}
+.kpi .num small{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-left:3px}
+.kpi .num::after,.mini h2::after,.uni h2::after{content:"";display:inline-block;width:26px;height:26px;margin-left:12px;border-radius:50%;vertical-align:middle;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%235b616c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.500 9l4 4-4 4'/%3E%3C/svg%3E");transition:transform .45s var(--ease),background-color .3s var(--ease)}
+.kpi .num:hover::after,.mini:hover h2::after,.uni:hover h2::after{transform:translateX(4px);background-color:#dfe3ea}
+.i-done,.i-o{background:var(--done)}.i-prog{background:var(--prog)}.i-r{background:#a9c5f6}.i-todo{background:var(--todo)}.i-unk,.i-u{background:#fff;border:1.5px dashed var(--unk)}
+.bar{display:flex;gap:3px;height:10px;margin:12px 0 10px}.bar i{border-radius:5px}
+.keys{display:flex;flex-wrap:wrap;gap:6px}.keys .st{font-size:13.5px;padding:4px 11px 4px 9px}
+.keys .st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}.keys .unk::before{background:#fff;box-shadow:inset 0 0 0 1.5px var(--c)}
+.fn{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:4px 12px;align-items:center;font-size:14px;margin:8px 0 6px}.fn i{display:block;height:9px;border-radius:5px;min-width:4px;transition:width .6s var(--ease)}.fn b{text-align:right;font-weight:650;white-space:nowrap}
+.eq{display:flex;justify-content:space-between;font-size:14px;padding:2px 0;color:var(--sub)}.eq span+span{color:var(--ink)}.eq:last-child{border-top:1px solid #15171c26;margin-top:5px;padding-top:6px;font-weight:700;color:var(--ink)}
+.uni{grid-column:1/-1;border:0;border-top:1px solid var(--line);background:none;padding:22px 32px 26px;text-align:left;border-radius:0 0 20px 20px}.uni h2{font-size:16px}
+.uni h2 small{font-weight:400;font-size:13.5px;letter-spacing:0;color:var(--sub);margin-left:8px}.ug{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-top:12px}
+.ug>span{display:grid;font-size:14px;color:var(--sub);align-content:start}.ug b{font-size:22px;letter-spacing:-.035em;color:var(--ink);line-height:1.35}.ug i{height:6px;border-radius:3px;background:var(--soft);margin:7px 0 6px;overflow:hidden}.ug i::before{content:"";display:block;height:100%;min-width:4px;width:var(--w);border-radius:3px;background:var(--c)}.ug small{font-size:13px}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:var(--soft);box-shadow:inset 0 1px 2px #15171c0d}
+.seg button{border:0;background:none;border-radius:99px;padding:4px 11px;font-size:13.5px;font-weight:550;color:var(--sub);white-space:nowrap;transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease)}
+.seg button:hover{color:var(--ink)}.seg button:active{transform:scale(.96)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:650;box-shadow:0 0 0 1px #15171c0d,0 1px 2px #15171c1a,0 3px 8px -2px #15171c1f}
+#modes button{padding:7px 18px;font-size:14.5px}#modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:26px;margin:4px 0 2px;background:none;cursor:pointer;--f:calc(12px + (100% - 24px)*var(--p,0))}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--money) var(--f),#e3e6eb var(--f))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--money) var(--f),#e3e6eb var(--f))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border:0;border-radius:50%;background:radial-gradient(var(--money) 0 4px,#fff 4.6px);box-shadow:0 0 0 1px #15171c1a,0 1px 2px #15171c26,0 5px 12px -3px #15171c40;transition:transform .35s var(--ease)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:radial-gradient(var(--money) 0 4px,#fff 4.6px);box-shadow:0 0 0 1px #15171c1a,0 5px 12px -3px #15171c40}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.08)}input[type=range]:active::-webkit-slider-thumb{transform:scale(.96)}
+input[type=range]:focus-visible{outline-offset:0;border-radius:13px}
+.map{padding:26px 32px 28px}
+.hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13.5px;color:var(--sub)}.legend i{display:inline-block;width:20px;border-top:2.5px solid;vertical-align:middle;margin-right:7px}
+#svg{display:block;width:100%;height:auto;margin-top:22px;overflow:visible}#svg text{fill:var(--ink)}
+.node,.edge{cursor:pointer;outline:none}
+.node{transition:opacity .4s var(--ease)}.port{fill:#fff;stroke-width:2;pointer-events:none}
+.card{fill:#fff;stroke:#15171c1f;stroke-width:1.1;filter:drop-shadow(0 1px 1px #15171c0d) drop-shadow(0 8px 14px #1a254012);transition:stroke .3s var(--ease),filter .45s var(--ease)}
+.node.unk .card{stroke-dasharray:5 4;stroke:var(--unk)}
+.node.l2l .card{fill:#f8f7ff;stroke:var(--l2l);stroke-width:1.7;filter:drop-shadow(0 1px 1px #5546c914) drop-shadow(0 10px 18px #5546c92e)}.node.off{opacity:.42}
+.node:hover .card{stroke:#15171c66;filter:drop-shadow(0 2px 2px #15171c0d) drop-shadow(0 14px 22px #1a254024)}
+.node.sel .card,.node:focus-visible .card{stroke:var(--prog);stroke-width:2.6;stroke-dasharray:none}
+.edge .vis{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;transition:stroke-width .3s var(--ease)}.edge .hit{fill:none;stroke:transparent;stroke-width:26}
+.edge.guess .vis{stroke-dasharray:6 6}
+.edge .pill{fill:#fff;stroke-width:1.2;stroke-opacity:.45;filter:drop-shadow(0 1px 1px #15171c0d) drop-shadow(0 4px 8px #1a254014);transition:stroke-opacity .3s var(--ease)}
+.edge:hover .pill,.edge.sel .pill,.edge:focus-visible .pill{stroke-opacity:1;stroke-width:2}.edge:hover .vis,.edge.sel .vis,.edge:focus-visible .vis{stroke-width:4}
+.duo{display:grid;grid-template-columns:1fr 1fr}.mini{border:0;background:none;padding:26px 32px 30px;text-align:left;width:100%;border-radius:20px;align-self:start}.mini+.mini{border-left:1px solid var(--line);border-radius:0 20px 20px 0;align-self:stretch;display:flex;flex-direction:column}
+.mini h2 small{font-weight:400;font-size:13.5px;letter-spacing:0;color:var(--sub);margin-left:8px}.r{display:grid;grid-template-columns:138px 1fr 92px;gap:14px;align-items:center;margin-top:11px;font-size:14.5px;width:100%}
+.r b{text-align:right;font-weight:650}.r i{display:block;height:9px;border-radius:5px;position:relative;background:var(--soft)}.r i::before{content:"";position:absolute;top:0;bottom:0;left:var(--a);width:var(--w);min-width:5px;background:var(--c);border-radius:5px}
+.plan{padding:26px 32px 28px}
+.track{display:grid;grid-template-columns:repeat(6,1fr);margin:26px 0 30px}
+.track button{position:relative;border:0;border-top:2px solid #dde1e7;background:none;padding:18px 14px 0 0;text-align:left;color:var(--sub);font-size:14px;line-height:1.45}
+.track button::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--f,#fff);border:3px solid var(--c);box-shadow:0 0 0 4px #fff;transition:transform .4s var(--ease)}.track button:hover::before{transform:scale(1.25)}
+.track b{display:block;font-size:19px;color:var(--ink);letter-spacing:-.03em;margin-bottom:2px}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:20px;border-top:1px solid var(--line)}.ask h2{margin-right:10px;font-size:16px}
+.ask button{border:1.3px dashed var(--unk);border-radius:99px;background:#fff;padding:6px 15px;font-size:14px;transition:border-color .3s var(--ease),background-color .3s var(--ease),transform .35s var(--ease)}.ask button:hover{border-color:var(--ink);background:#f7f8fa}.ask button:active{transform:scale(.97)}
+.acc{overflow:hidden}details+details{border-top:1px solid var(--line)}
+details::details-content{height:0;overflow:clip;transition:height .55s var(--ease),content-visibility .55s allow-discrete}details[open]::details-content{height:auto}
+summary{cursor:pointer;padding:20px 32px;font-weight:650;letter-spacing:-.01em;list-style:none;display:flex;justify-content:space-between;align-items:center;transition:background-color .3s var(--ease)}summary::-webkit-details-marker{display:none}summary:hover{background:#f8f9fb}summary:focus-visible{outline-offset:-4px;border-radius:18px}
+summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%235b616c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.500 13l4.500 4.500 4.500-4.500'/%3E%3C/svg%3E");transition:transform .5s var(--ease)}details[open] summary::after{transform:rotate(180deg)}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;padding:0 32px 26px}
+.t{padding:13px 0 14px 18px;position:relative;font-size:14.5px;font-weight:550;border-top:1px solid var(--line)}
+.t>i{position:absolute;left:0;top:20px;width:9px;height:9px;border-radius:50%}.t small{display:block;color:var(--sub);font-size:13px;font-weight:400;margin-top:1px}.t small b{color:var(--ink);font-weight:650}.t a,.src a{color:var(--prog);text-underline-offset:3px}
+.tag{border:0;border-radius:99px;background:var(--soft);font-size:12.5px;font-weight:500;padding:3px 11px;margin:7px 5px 0 0;transition:background-color .3s var(--ease)}.tag:hover{background:#dde1e8}
+.st{display:inline-block;font-size:13px;font-weight:650;border-radius:99px;padding:3px 11px;color:var(--ink);background:color-mix(in srgb,var(--c) 14%,#fff)}.st.unk{background:#fff;color:var(--sub);box-shadow:inset 0 0 0 1px #15171c26}
+.ev{font-size:13px;color:var(--sub);margin-left:8px}
+/* 상세: 네이티브 dialog라 배경 레이아웃에 영향을 주지 않음 */
+#panel{position:fixed;inset:12px 12px 12px auto;width:440px;max-width:none;height:auto;max-height:none;margin:0;padding:0;border:0;border-radius:24px;background:#fff;color:inherit;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c3c9d2 transparent;box-shadow:0 0 0 1px #15171c14,0 2px 6px #15171c0f,0 32px 80px -16px #10182b59;--off:translateX(calc(100% + 24px));transform:var(--off);transition:transform .5s var(--ease),display .5s allow-discrete,overlay .5s allow-discrete}
+#panel[open]{transform:none}@starting-style{#panel[open]{transform:var(--off)}}
+#panel::backdrop{background:#1a20304d;opacity:0;transition:opacity .4s var(--ease),display .5s allow-discrete,overlay .5s allow-discrete}
+#panel[open]::backdrop{opacity:1}@starting-style{#panel[open]::backdrop{opacity:0}}
+#body{padding:28px 28px 36px;min-height:100%}
+#close{position:sticky;top:16px;float:right;z-index:1;width:38px;height:38px;margin:16px 16px 0 0;border:0;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke='%2315171c' stroke-width='1.600' stroke-linecap='round'%3E%3Cpath d='M14 14l10 10M24 14L14 24'/%3E%3C/svg%3E");transition:transform .45s var(--ease),background-color .3s var(--ease)}#close:hover{background-color:#dde1e8;transform:rotate(90deg)}
+#panel h3{margin:14px 44px 8px 0;font-size:23px;line-height:1.3;letter-spacing:-.035em}#panel h4{margin:26px 0 6px;font-size:13.5px;font-weight:650;color:var(--sub)}#panel p{margin:0}
+#panel ul{margin:0;padding:0;list-style:none;font-size:14.5px}#panel li{padding:6px 0 6px 19px;position:relative}
+#panel li i{position:absolute;left:0;top:13px;width:9px;height:9px;border-radius:50%}
+#panel .src li{padding-left:0;font-size:13px;color:var(--sub)}#panel svg{display:block;width:100%;height:auto;margin-top:8px}
+#panel .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border:0;border-bottom:1px solid var(--line);font-size:15px;width:100%;background:none;text-align:left}
+#calc>div{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px}
+@media(max-width:1100px){.kpi{padding:22px 20px 24px}.kpi .num{font-size:36px}.kpi .lb{flex-wrap:wrap}}
+@media(max-width:900px){main{padding:28px 18px 56px}header{margin-bottom:22px}h1{font-size:27px}.core{margin-bottom:28px}.kpis,.duo{grid-template-columns:1fr}.kpi{padding:20px 20px 24px}.kpi .num{font-size:42px}.kpi+.kpi,.mini+.mini{border-left:0;border-top:1px solid var(--line)}.mini,.plan,.uni{padding:22px 20px 24px}.ug{grid-template-columns:1fr;gap:12px}.ug>span{grid-template-columns:1fr auto;align-items:baseline}.ug i{grid-column:1/-1;order:3;margin:4px 0 3px}.ug small{grid-column:1/-1;order:4}.ug b{font-size:18px}.mini+.mini{border-radius:0 0 20px 20px}.r{grid-template-columns:130px 1fr 86px;gap:10px;font-size:14px}
+ .map{padding:18px 10px 16px}.map>.hd{margin:0 6px}#modes button{padding:7px 13px;font-size:14px}.lb{flex-wrap:nowrap!important;font-size:13.5px!important}#scen button{padding:4px 8px;font-size:13px}.keys{gap:4px}.keys .st{font-size:12.5px;padding:3px 8px 3px 7px;letter-spacing:-.02em}.keys .st::before{width:7px;height:7px;margin-right:4px}#svg{max-width:460px;margin:16px auto 0}
+ .list{grid-template-columns:1fr;padding:0 20px 20px}summary{padding:18px 20px}
+ .track{grid-template-columns:1fr;border-left:2px solid #dde1e7;margin:22px 0 26px 8px;gap:20px}.track button{border:0;padding:0 0 0 22px;display:flex;gap:12px;align-items:baseline}.track button::before{left:-9px;top:7px}.track b{min-width:88px;font-size:18px;flex:none}
+ #panel{inset:auto 0 0 0;width:auto;height:66%;border-radius:24px 24px 0 0;--off:translateY(105%)}#body{padding:24px 20px 32px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop,::details-content{transition-duration:.01s!important}html{scroll-behavior:auto}}
+@media print{@page{size:A4 landscape;margin:10mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}#panel{display:none!important}body{background:#fff}main{padding:0}.core,.t{break-inside:avoid}.acc{break-inside:auto}}
+</style></head>
+<body>
+<main>
+<header><h1>Lab2Lab 사업 프로세스 맵</h1><p class="note">무엇이든 누르면 근거가 열립니다</p></header>
+<div class="kpis core">
+ <section class="kpi"><div class="lb">진척도</div><button class="num" id="kProg"></button><div class="bar" id="meter"></div><p class="note" id="progNote" style="margin:0 0 12px"></p><div class="keys" id="keys"></div></section>
+ <section class="kpi"><div class="lb"><span>5년차 거래액 목표 (SOM)</span></div><button class="num" id="kSom">42.1<small>억 원</small></button><div class="fn" id="fn"></div><p class="note" id="somNote"></p></section>
+ <section class="kpi"><div class="lb"><span>건당 남는 돈 (가정)</span></div><button class="num" id="kNet" aria-live="polite"></button><input type="range" id="amt" aria-label="주문 금액" min="100000" max="5000000" step="100000" value="500000"><p class="note" id="amtTxt"></p><div id="eq" style="margin-top:6px"></div></section>
+ <button class="uni" id="kUniv"></button>
+</div>
+<section class="map core">
+ <div class="hd"><div class="seg" id="modes"><button data-mode="now" aria-pressed="false">지금</button><button data-mode="a" aria-pressed="false">A 비교만</button><button data-mode="b" aria-pressed="true">B 구매대행</button></div>
+ <div class="legend"><span><i style="border-color:var(--money)"></i>돈</span><span><i style="border-color:var(--goods)"></i>물건</span><span><i style="border-color:var(--l2l)"></i>요청</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>아직 가정</span></div></div>
+ <svg id="svg" role="group" aria-label="생산자에서 연구실까지 물건과 돈의 흐름"></svg>
+</section>
+<div class="duo core"><button class="mini" id="mTime"></button><button class="mini" id="mCut"></button></div>
+<section class="plan core"><h2>다음 일정</h2>
+<div class="track" id="track"></div>
+<div class="ask" id="ask"><h2>급한 미확인</h2><button data-go="shop">매입가·마진</button><button data-go="buy">제휴 수수료·후불</button><button data-go="prof">수수료 지불 의향</button><button data-go="univ">정산 10일·세금계산서</button></div>
+</section>
+<section class="acc core"><details><summary id="laterSum"></summary><div class="list" id="later"></div></details>
+<details><summary>연구실 구매 7단계 보기</summary><div class="list" id="journey"></div></details></section>
+</main>
+<dialog id="panel" aria-label="상세"><button id="close" aria-label="닫기"></button><div id="body" aria-live="polite"></div></dialog>
+<div hidden><div id="calc"><h4>조건 바꾸기</h4><div>수수료율 <span class="seg" id="fees"><button data-v="0.075" aria-pressed="true">7.5% 기준</button><button data-v="0.035" aria-pressed="false">3.5% 파일럿</button></span></div><div>결제 <span class="seg" id="pays"><button data-v="0" aria-pressed="true">이체 0%</button><button data-v="0.016" aria-pressed="false">혼합 1.6%</button><button data-v="0.032" aria-pressed="false">카드 3.2%</button></span></div><h4>주문 한 건의 돈</h4><section id="split"></section></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const ST={done:'완료',prog:'진행 중',todo:'미완료',unk:'미확인'};
+// d(제목, 상태, 근거수준, 역할, 사실[], 궁금[], 검증[])
+const d=(t,st,ev,role,money=[],q=[],v=[])=>({t,st,ev,role,money,q,v});
+const NODES={
+ gov:d('정부 R&D 예산 — 돈의 출발점','prog','확인','연구비의 원천. 과제를 통해 대학·연구실로 내려옵니다.',['2025년 29조 6,918억 원','2026년 35조 5,000억 원','2027년 39조 4,000억 원 (국회 확정 2026.12.2, 11.0% 증가)','국가R&D 중 대학 집행 6.9조 원 (2025, 23.7%)','대학 연구재료비 공식 확인: 1조 597억 원 (17.4%, KASFO 2025회계연도). 단, 시약·제작비 포함','전자·정보통신·기계공학 연구비 1조 2,268억 원 (2024, 공학의 29.5%), 연구책임자 3,152명','분야별 공학 연구비 (2024): 전자·정보통신 7,010억 (16.9%), 컴퓨터 6,308억 (15.2%), 기계 5,259억 (12.7%)','재료비 중 전자·로봇 부품 비중: 미확인 (SAM은 연구재료비 전체 기준)'],
+  ['공학(학과별) 연구재료비 비율은? → 정보공개청구','재료비 중 전자·로봇 부품 비중은? → 구매내역 표본과 인터뷰','연구실당 연간 부품 구매액은? → 인터뷰와 표본','국가R&D 전체(29.1조 원)의 연구재료비는? → KISTEP에 세부비목 문의','출연연 연구재료비 금액은? → ALIO 결산 열람, 기관 정보공개청구','출연연 조달 방식과 비율은? → 기관 구매요령 확인, 구매팀 문의','예산 증가가 부품 구매 증가로 얼마나 이어지나? → 산학협력단 결산 5개년 이상 비교'],
+  ['협력 연구실 1~3곳의 구매목록 받기 (지도교수 동의, 비식별). 가장 빠른 방법','고객 인터뷰 20명에게 연구재료비와 전자·로봇 부품 비율 묻기','대학·산학협력단에 정보공개청구. 통상 10일에 연장 가능해 1/7 제출에는 못 맞출 수 있음']),
+ univ:d('산학협력단 — 돈을 내주는 관문','prog','확인','연구비를 관리하고, 서류를 확인한 뒤 대금을 지급합니다.',['대학의 국가R&D 집행 6.9조 원 (2025, 전체의 23.7%)','랩 자체 구매 한도: 비품·소모품 300만 원 이하 (구매규정 제3조②)','전국 341교 산학협력단 연구재료비 1조 597억 원 (2025회계연도). 간접비 제외 연구비의 17.4%, 총연구비로 환산하면 약 15%','2024회계연도 9,009억 원 (16.0%)에서 17.6% 증가','학교별: 서울대 1,325억 (18.3%), 포항공대 381억 (16.3%), 동국대 119억 (16.0%), 기술·공학 특화 7교 합 626억 (16.5%)','타 대학: 중앙대·고려대도 견적서와 검수를 요구','정산 ‘10일 이내’의 근거: 미확인','대행 세금계산서 1장으로 정산: 미확인'],['정산 기한 ‘10일 이내’의 근거 지침은?','처음 거래하는 업체는 무엇이 더 필요한가?'],['대행 업체 세금계산서 1장으로 정산되는지']),
+ prof:d('지도교수 — 지갑을 여는 사람','todo','가정','구매를 승인하고 예산을 책임집니다. 쓰는 사람(연구생)과 다를 수 있습니다.',['4년제 공학 교원 16,376명 (2024)','전자·정보통신·기계공학 연구책임자 3,152명 (2024)','책임자 1명을 연구실 1곳으로 보는 것은 가정','협력 연구실 1곳: 연구비로 사고 교수가 승인한다고 전달받음 (설문답변 문항 6)','수수료 지불 의향: 미확인 (물어본 사람 0명)','속도·정확성·가격 우선순위: 미확인'],['속도·정확성·가격 중 무엇이 1순위인가?','수수료를 낼 의향이 있는가?','금액에 따라 승인자가 달라지나?'],['교수 인터뷰 (구매 결정 권한)','수수료 8% 수용도']),
+ student:d('연구생 — 부품을 찾고 검수하는 사람','prog','가정','탐색, 호환성 확인, 견적, 검수를 직접 합니다. 페르소나 초안이 있고 인터뷰 검증이 남았습니다.',['1차 고객(가설): 전자·기계 계열의 로봇·임베디드·센서 하드웨어 연구실','팀 경험: 판매처 17곳, 48개 항목 탐색','적합성 확인에 4시간 이상','4주 뒤에도 연결 16개 중 3개만 확인','PCB 제작 약 2주. 전체 지연 일수는 기록 없음','참고 (출연연 조사, 대학 수치 아님): 주 51.6시간 = 직접 연구 38.1% + 연구 준비 19.0% + 연구행정 42.9% (22.1시간)','참고 (출연연 조사): 구매·조달·장비관리에 주 3.7시간, 가장 부담이 큰 행정 절차 1위도 구매·조달 (29.4%)','다른 연구실의 소요일: 미확인'],['탐색·검증에 실제로 며칠 걸리나?','불편해도 그냥 할 만하다고 느끼지 않나?','증빙 서류는 누가 챙기나?','남은 부품은 어떻게 하나?'],['연구생 인터뷰 (목표 약 20명)','설문 (보조)']),
+ l2l:d('Lab2Lab — 우리','prog','가정','조건·BOM 입력 → 스펙 DB + 규칙 호환 체크 → 판매처 비교 → (옵션) 일괄 구매대행. 재고 없이 시작합니다.',['A 직접 구매: 수입 0원','B 일괄 대행: 수수료 7.5% (파일럿 계좌이체 3.5%)','벤치마크: Cofactr 7.5%~, Labpick 3%, 기업 MRO 3~5%','웹 목업 온라인 배포 완료 (소개·모바일 화면 포함). 관심 지점 버튼·접속 카운터는 아직 없음','선결제 자금 부담 주체: 미확인'],['무료 비교만 쓰고 이탈하지 않을까?','판매처 선결제와 대학 입금 사이의 자금은 누가 부담?','호환성 오추천의 책임은?','시장이 너무 작지 않은가? 회전이 되는가?'],['링크 클릭률 vs 일괄 대행 요청률','목업 반응 버튼·접속 카운터 (2차 멘토링 요청)']),
+ shop:d('국내 판매처 — 디바이스마트 · 판다파츠','prog','확인','국내 재고 판매, 해외 구매대행, 견적을 이미 제공합니다. 경쟁자이자 연결 대상입니다.',['가격은 마진·물류비를 포함한 최종 원화가','디바이스마트 해외 상품: 5~10 또는 7~14영업일 (+출고 후 1~3)','디바이스마트 후불: 학교·기관 건당 6.6만 원 이상','판다파츠: BOM 자동 견적, 세금계산서 1장, 5만 원 이상 무료배송','국내 판매처 마진: 미확인','연구실의 판매처 인지도: 미확인'],['우리에게 제휴 수수료를 줄까?','연구실은 이 곳들을 얼마나 알고 쓰나?','견적·대행을 안 쓴 이유는?','실제 마진율은?'],['디바이스마트 학교영업팀 확인','판다파츠 동일 BOM 가격 비교','디바이스마트·판다파츠·디지키 인지도 조사']),
+ dist:d('글로벌 유통사','prog','확인','제조사 부품을 모아 판매합니다. 연구실이 직접 직구할 수도 있습니다.',['Digi-Key: 미국 출발 3~4일, 6만 원 이상 무료, 미만 2만 원','참고: Avnet 매출총이익률 10.4%, 소량 채널 Farnell 27.7% (FY2026 10-K)','Digi-Key 자체 마진: 미확인','API 이용 조건: 미확인'],['API로 재고·가격을 받아올 수 있나?','국내 판매처가 얼마에 사 오나?'],['API 이용 조건','공급망 논문 조사']),
+ maker:d('생산자 (제조사)','unk','미확인','칩·센서·모듈을 만들고 데이터시트를 냅니다. 우리 스펙 DB의 원천 자료입니다.',['출고가·마진: 미확인','참고: 반도체 리드타임 상한 40주 (Accuris 2026.3, 재고 소진 시)','데이터시트 이용 조건: 미확인'],['데이터시트를 DB로 추출해 써도 되는가?','PCB 제작 업체는 이 흐름의 어디에 두나?'],['데이터시트 이용 조건','유통 경로 논문 조사']),
+ logi:d('물류 · 통관','prog','확인','해외 부품이 국내로 들어오는 구간. 지연이 생기는 곳입니다.',['직구 배송비: 6만 원 이상 무료, 미만 2만 원 (Digi-Key)','디바이스마트 해외 준비: 5~10영업일 이상(FAQ) 또는 7~14영업일(고객센터)','참고: 특송 통관 평균 4시간 18분 (2025.11~12, 일시 지연 시기. 전년 같은 기간 2시간 42분)','국내 판매처의 수입 물류비: 미확인 (판매가에 포함)'],['지연은 주로 어디서 생기나?','국내 재고 우선이면 얼마나 줄어드나?'],['주문~도착 실제 소요일 (인터뷰)']),
+ park:d('연구단지 · 출연연 — 확장 후보 · 부품 규모 미산정','todo','가정','작게 시작해 회전시킨 뒤 넓히는 방향으로 멘토가 제안했습니다.',['부품 시장 규모: 미확인','참고: 11.3조 원은 전국 출연연 전체의 국가R&D 집행액 (2025, 38.9%). 연구단지나 부품 시장 금액이 아님'],['대학과 구매 절차가 얼마나 다른가?'],['3년 마일스톤에 확장 시점 반영'])
+};
+const EDGES={
+ fund:['money','now a b',d('연구비 배정','prog','확인','정부 과제비가 산학협력단 계정으로 들어옵니다.',['금액은 과제마다 다름','대학의 국가R&D 집행 6.9조 원 (2025, 전 분야)'],[],['연구실 1곳의 연간 부품 구매액 (연구재료비 1인당 평균 4,678만 원, 부품만의 값은 미확인)'])],
+ req:['info','now a b',d('구매 요청','todo','가정','연구생이 고른 부품을 교수에게 승인받습니다.',[],['승인에 며칠 걸리나?'],['승인 절차 인터뷰'])],
+ appr:['info','now a b',d('승인 · 증빙 제출','prog','확인','동국대 규정 원문을 대조했습니다. 검수 완료 후에만 부품을 쓸 수 있습니다.',['서류: 지급신청서, 견적서, 거래명세표, 세금계산서/카드전표, 검수요청서, (사유서)'],['서류는 실제로 누가 챙기나?'],['증빙에 드는 실제 시간'])],
+ pay:['money','now a',d('대금 지급 — 판매처로 직접','prog','확인','산학협력단(또는 연구비 카드)이 판매처에 바로 냅니다. A 경로에서는 Lab2Lab을 거치지 않습니다.',['300만 원 이하 랩 자체 구매','Lab2Lab 수입: 0원'],['계좌이체와 연구비카드 중 무엇이 흔한가?'],['결제 수단 비율 (수수료 손익이 달라짐)'])],
+ payB:['money','b',d('대금 지급 — Lab2Lab으로','todo','가정','연구실이 거래처 하나(우리)에게만 지급합니다.',['50만 원 주문: 수수료 37,500원 (7.5%) 또는 17,500원 (3.5%)'],['신규 업체에 연구비 집행이 가능한가?','사업자 등록·세금계산서 발행은 언제부터?'],['산학협력단에 거래 요건 문의'])],
+ buy:['money','b',d('Lab2Lab → 판매처 결제','prog','가정','우리가 대신 주문합니다. 무재고라 주문이 들어와야 삽니다.',['디바이스마트 해외 상품: 결제 즉시 주문, 취소·반품 불가','후불은 학교·기관 대상. Lab2Lab 적용 여부: 미확인','대금이 먼저 나가면 운전자금 필요'],['후불 거래가 가능한가?','취소·반품 불가 조건은 누가 떠안나?'],['판매처 거래 조건 확인'])],
+ link:['info','a',d('비교 결과에서 판매처 연결','todo','가정','결과 화면의 링크로 연구실이 직접 삽니다.',['수입 0원 (제휴 수수료는 미확인)'],['제휴 수수료를 받을 수 있나?'],['링크 클릭 측정'])],
+ ask:['info','a b',d('조건 · BOM 입력','prog','가정','목적·사양·마감 또는 부품 목록을 입력합니다. 목업 화면은 제작을 마쳤습니다.',[],['연구생이 입력할 만큼 편한가?'],['인터뷰에서 목업을 눌러보게 하기'])],
+ res:['info','a b',d('비교 · 호환 체크 결과','prog','가정','규칙으로 판정하고, 모르면 ‘확인 필요’ + 원문 링크를 보여줍니다.',[],['어디까지 맞으면 믿고 쓰나?'],['목업 반응: 어디서 멈추는가'])],
+ ship:['goods','now a b',d('납품 · 검수','todo','가정','부품이 연구실에 도착해 검수합니다. B 경로에서 직송인지 우리를 거치는지는 정해지지 않았습니다.',[],['직송이면 검수·불량 대응은 누가?','불량·사양 오차 재구매가 잦은가?'],['배송 방식 결정','재구매 빈도 인터뷰'])],
+ g1:['goods','now a b',d('생산자 → 유통사','unk','미확인','부품 공급. 금액과 마진은 파악하지 못했습니다.',['₩ 미확인'],['우리가 끼어들 여지가 있나?'],['공급망 논문 조사'])],
+ m1:['money','now a b',d('유통사 → 생산자 대금','unk','미확인','유통사가 생산자에게 부품값을 냅니다. 금액과 마진은 자료가 없습니다.',['₩ 미확인'],['유통사 매입가는?'],['공급망 논문 조사'])],
+ m2:['money','now a b',d('국내 판매처 → 글로벌 유통사 대금','unk','미확인','국내 판매처가 부품을 들여올 때 내는 돈입니다.',['₩ 미확인'],['국내 판매처 마진은?'],['유통 경로 확인'])],
+ dpay:['money','now a',d('해외 직구 대금','todo','가정','연구실이 국내 판매처를 거치지 않고 글로벌 유통사에 바로 결제합니다.',['Digi-Key 6만 원 이상 무료배송'],['연구비로 해외 직접 결제를 얼마나 하나?'],['인터뷰'])],
+ dgoods:['goods','now a',d('해외 직구 배송','prog','확인','미국 물류센터에서 연구실로 옵니다. 통관을 거칩니다.',['Digi-Key: 미국 출발 3~4일'],['통관 포함 실제 소요일은?'],['인터뷰'])],
+ g2:['goods','now a b',d('유통사 → 물류·통관','prog','확인','해외 배송 구간.',['Digi-Key 미국 출발 3~4일','수입 운임: 미확인'],['통관 지연은 얼마나 잦나?'],['배송 소요일 확인'])],
+ g3:['goods','now a b',d('물류 → 국내 판매처','prog','확인','국내 판매처에 입고됩니다. 직구는 연구실로 바로 옵니다.',['디바이스마트 준비 5~10영업일 이상(FAQ) 또는 7~14영업일(고객센터)','출고 후 1~3영업일','입고 운임: 미확인'],[],['유통 경로 확인'])],
+ grow:['info','now a b',d('연구실 → 연구단지 확장','todo','가정','대학 랩에서 검증한 뒤 넓힙니다.',[],['어느 시점에 넓히나?'],['3년 마일스톤 작성'])]
+};
+const JOURNEY=[
+ ['부품 탐색','17곳 · 48항목 · 4시간+','student',d('부품 탐색','prog','가정','판매처를 하나씩 검색합니다. 팀 경험은 프로젝트 1건입니다.',['17곳, 48개 항목, 4시간 이상'],['평균 며칠 걸리나?'],['인터뷰'])],
+ ['호환 확인','4주 뒤 16개 중 3개','student',d('호환 · 성능 확인','prog','가정','데이터시트를 직접 비교합니다. 제조업 설문 77%가 주 5시간 이상 (타 집단).',['팀 경험: 4주 뒤 연결 16개 중 3개 확인'],['AI를 이미 쓰고 있나? 환각을 겪었나?'],['인터뷰'])],
+ ['견적·승인','견적서 1부 + 교수 승인','prof',d('견적 · 승인','prog','확인','견적서 1부(필요 시 비교견적) 후 교수 승인.',['단가 30만 원 이상 자산등재 비품은 uDrims 신청'],['승인 대기 시간은?'],['인터뷰'])],
+ ['주문·결제','300만 원까지 직접 구매','univ',d('주문 · 결제','prog','확인','세금계산서 또는 카드 매출전표로 증빙합니다.',[],['과제 종료 임박 시 구매 제한이 문제가 되나?'],['인터뷰'])],
+ ['배송 대기','3일 ~ 14영업일','logi',d('배송 · 제작 대기','todo','가정','해외 부품·PCB가 늦으면 연쇄로 밀립니다.',[],['지연으로 일정이 실패한 적이 있나?'],['전체 지연 일수 확인 (PCB 제작 약 2주만 기록됨)'])],
+ ['검수','끝나야 사용 가능','student',d('검수','prog','확인','검수 완료 후에만 사용 가능 (구매규정 제4조②, 제5조).',[],['검수는 보통 며칠 걸리나?'],['인터뷰'])],
+ ['정산','필수 서류 6종','univ',d('증빙 · 정산','prog','확인','산학지원팀(과제에 따라 연구사업팀)에 서류를 냅니다.',[],['‘10일 이내’ 기한의 근거는?'],['별도 지침 확인'])]
+];
+
+// [상태, 할 일, 메모, 일정 칸(6은 날짜 미정), 연결된 노드, 담당·확인 방법]. 2차 멘토링 정리본(Notion) 기준
+const TASKS=[
+ ['done','문제 정의 다시 쓰기','동기 → 거시 → 중간 → 미시 구조로 작성',0,['student']],
+ ['done','비전 문장 정리','연구자가 부품 조달에 매이지 않는 환경·인프라',0,['l2l']],
+ ['done','유사 서비스·사업모델 분석','국내·해외·타 산업. 계획서에 반영',0,['l2l']],
+ ['done','동국대 구매규정 원문 대조','2023.8.30 개정본',0,['univ']],
+ ['done','인터뷰 질문 준비','연구생용·교수용 질문 초안',0,['student','prof']],
+ ['done','사업계획서 초안 v3','문제 정의·실현 가능성 중심. 인터뷰 반영 전',0,['l2l']],
+ ['done','서비스 기능·프로세스 도식','HTML 1장',0,['l2l']],
+ ['done','2차 멘토링 참석·정리','전사본과 정리본 저장',0,['l2l']],
+ ['done','웹 목업 화면 제작','입력부터 승인 요청서까지',0,['l2l']],
+ ['done','랩투랩 소개·모바일 화면·온라인 배포','<a href="https://subniin.github.io/lab2lab/" target="_blank" rel="noopener">subniin.github.io/lab2lab</a>',0,['l2l']],
+ ['done','1/5 멘토링 공간 예약','3차 멘토링 준비 체크리스트에 예약 완료로 표시됨',2,['l2l']],
+ ['done','정부 R&D 1차 출처·대학 연구재료비 조사','2026-12-30 완료. 1차 출처 7건, 신규 확인 7건',6,['gov','univ']],
+ ['prog','사업계획서 전체 초안 (팀 구성까지)','멘토에게 전달. 최소한 PSST의 P·S 아웃라인은 확정',1,['l2l']],
+ ['prog','고객 여정·페르소나','가설 초안 있음. 인터뷰 검증 남음',6,['student']],
+ ['prog','유통 경로 그리기','이 맵이 초안. 소요일은 채움. 매입가는 미확인',6,['shop','dist','maker']],
+ ['prog','수익 모델·수수료','시뮬레이션만 있음. 지불 의향 미검증',6,['l2l']],
+ ['prog','부품 조달·물류 논문과 공급망 조사','요약해서 계획서에 반영. 관련 연구 1건 확인, 읽기 전',6,['maker','dist','logi','shop'],'담당 정민'],
+ ['done','TAM·SAM·SOM 근거와 R&D 시장 규모','분야별 공식 통계와 2중 산출 완료. 가정값 검증은 별도 할 일',6,['gov','park'],'담당 수빈'],
+ ['todo','부품 비중·연구실당 구매액 인터뷰 검증','재료비 중 부품 비율, 월 주문 건수, 건당 금액',6,['gov','student','prof'],'인터뷰로 확인'],
+ ['prog','인터뷰 섭외','후보 교수 정리·메일 초안 있음. 발송·회신 기록 없음',6,['prof','student']],
+ ['prog','인터뷰 스크립트 작성','질문 초안 있음. 알고 싶은 내용을 스크립트로 정리',6,['student','prof','univ']],
+ ['done','카테고리별 수요·고객 범위 정리','1차: 전자·기계 계열 로봇·임베디드·센서 연구실 (구매 빈도는 가설)',6,['student','park'],'담당 수빈'],
+ ['todo','고객 인터뷰 (목표 약 20명)','2~3명 그룹도 가능. 3차 멘토링 전에 시작. 실시 기록 없음',6,['student','prof','univ']],
+ ['todo','실수요 확인하며 P·S 다듬기','인터뷰로 가설 확인',6,['student','prof','univ']],
+ ['todo','설문 (보조 자료)','김박사넷·에브리타임',6,['student']],
+ ['todo','녹취 동의·사전 동의서','인터뷰 전에 준비. 추후 논문 활용 대비',6,['student','prof','univ']],
+ ['todo','인터뷰 2인 1조 진행','한 명은 질문, 한 명은 행동·비언어적 표현 관찰',6,['student','prof','univ']],
+ ['todo','인터뷰 도입 5~10분 라포','인터뷰 목적을 먼저 설명',6,['student','prof','univ']],
+ ['todo','연구비카드 증빙 자료·정리 방식 확인','어떤 서류를 실제로 쓰는지. 정산 10일 근거와 대행 세금계산서도 함께 질문',6,['univ','prof'],'인터뷰로 확인'],
+ ['todo','판매처 인지도·이용 정도 파악','디바이스마트·판다파츠·디지키',6,['shop','dist'],'인터뷰로 확인'],
+ ['todo','판매처 거래 조건 확인','매입가, 제휴 수수료, 후불',6,['shop','dist']],
+ ['todo','고객 가치 우선순위 확인','신속성·정확성·가격',6,['prof']],
+ ['todo','목업에 관심 지점 버튼·접속 카운터 넣기','로그인·회원가입 불필요',6,['l2l']],
+ ['todo','인터뷰 때 QR로 목업 보여주기','사용 의향과 반응 파악',6,['l2l']],
+ ['todo','3년 마일스톤','성장 전략에 지원사업 참여 계획과 함께 추가',6,['park','l2l']],
+ ['todo','지원사업 통합공고 체크','해당 사업을 표시해 3차 멘토링에 가져가기',2,['l2l']],
+ ['todo','1/7 제출 양식 확인','예비창업패키지 양식이 맞는지',3,['l2l']],
+ ['todo','IR 덱 (7분)','참고 자료를 찾아 공유하기로 함',4,['l2l']],
+ ['todo','27년도 지원사업 약 10곳 선정·지원','공고를 추려 2월부터 지원',5,['l2l'],'나중에 AI로 선정']
+];
+
+
+// 사실 목록 순서대로 o 확인, r 가정·참고·팀 경험, u 미확인
+const FACT={gov:'ooooooou',univ:'oooooouu',prof:'oorruu',student:'rrrrrrru',l2l:'rroou',shop:'oooouu',dist:'oruu',maker:'uru',logi:'ooru',park:'ur'};
+for(const k in FACT)console.assert(FACT[k].length===NODES[k].money.length&&[...FACT[k]].every((c,i)=>(c==='u')===NODES[k].money[i].includes('미확인')),'사실 표시 불일치 '+k);
+const NRF='한국연구재단 대학연구활동실태조사 (work/pdf_verification.md)',RULE='동국대 「연구비 구매규정」 2023.8.30 개정 (work/research_section1.md 2항)',DM='디바이스마트 FAQ·고객센터 (research_section1.md 1항)',DK='Digi-Key Korea 배송 안내 (research_section1.md 7항)',PLAN='사업계획서 초안 v3',TEAM='설문답변 근거정리 문항 5·7 (팀 프로젝트 1건)',MENT='2차 멘토링 정리본 (Notion 2026-12-29 23:24)·전사본',PAC='2025년 국가연구개발사업 조사·분석 3쪽 (work/pdf_verification.md)';
+const KASFO='<a href="https://uniarlimi.kasfo.or.kr/knowledge/data2Room/39524" target="_blank" rel="noopener">한국사학진흥재단 2025회계연도 산학협력단회계 결산</a> (운영계산서 합산)',KASFO24='<a href="https://uniarlimi.kasfo.or.kr/knowledge/data2Room/35278" target="_blank" rel="noopener">한국사학진흥재단 2024회계연도 산학협력단회계 결산</a>';
+const SRC={gov:['공식 원문 8건 (A급, 원문을 직접 확인)','<a href="https://www.kistep.re.kr/reportAllDetail.es?mid=a10305010000&rpt_tp=831-001&rpt_no=RES0220260021" target="_blank" rel="noopener">KISTEP 2024년도 연구개발활동조사</a> (통계표 2-27, 2-29, 2-52-1)','<a href="https://www.msit.go.kr/ssm/file/fileDown.do?atchFileNo=55800&fileOrd=2" target="_blank" rel="noopener">과기정통부 보도자료, 2027년도 정부 연구개발 예산 확정</a> (2026.12.3, 1쪽)',KASFO,KASFO24,'<a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164051547" target="_blank" rel="noopener">과기정통부 고시, 국가연구개발사업 연구개발비 사용 기준</a> (제9조)','<a href="https://www.bioin.or.kr/filedownload.do?bid=agenda&seq=104510&bno=336739" target="_blank" rel="noopener">과기정통부·KISTEP 2025년도 국가연구개발사업 조사·분석</a> (2026.11)','<a href="https://www.nrf.re.kr/download/post/loading/147679" target="_blank" rel="noopener">한국연구재단 대학연구활동실태조사 2025년도판</a> (2026.2)','<a href="https://www.nst.re.kr/www/downloadBbsFile.do?atchmnflNo=11705" target="_blank" rel="noopener">국가과학기술연구회 정책연구 2025-19</a> (2026.5)','정리: TAM_SAM_SOM_시장규모_근거보고서.md, 정부RD_심층조사_보고서.md'],univ:[KASFO,KASFO24,PAC,RULE,'중앙대·고려대 비교 (work/sources_changes.md S5)'],prof:[NRF,'설문답변 근거정리 문항 6'],student:[TEAM,'NST 보고서 31·39쪽 (출연연 조사, 대학 수치 아님)'],l2l:[PLAN+' (수수료·처리비 가정)','mockup/index.html'],shop:[DM,'디바이스마트 학교·기관 구매 (research_section1.md 8항)',PLAN],dist:[DK,'Avnet FY2026 10-K (research_section1.md 4항)'],maker:['Accuris 2026-04-13 (research_section1.md 15항)'],logi:[DK,DM,'한국경제 2025-12-16 (research_section1.md 15항)'],park:[PAC,MENT],
+ fund:[PAC,PLAN],appr:[RULE],pay:[RULE],payB:[PLAN+' (시뮬레이션)'],buy:[DM],g2:[DK],g3:[DM],dgoods:[DK],dpay:[DK],link:[PLAN],ask:['mockup/index.html'],res:['mockup/index.html'],grow:[MENT]};
+const NAME={gov:'정부 R&amp;D',univ:'산학협력단',prof:'지도교수',student:'연구생',l2l:'Lab2Lab',shop:'국내 판매처',dist:'글로벌 유통사',maker:'생산자',logi:'물류·통관',park:'연구단지'};
+
+// 카드의 핵심 숫자
+const FACE={gov:['39.4조 원','2027년 예산','대학 집행 6.9조 (2025년)'],univ:['300만 원 이하','직접 구매. 재료비 1조 597억','정산 10일·세금계산서 ?'],prof:['3,152명','전자·기계 연구책임자','행정에 42.9% (출연연)'],student:['17곳·48항목','탐색에 4시간+ (팀 경험)','지불 의향 ?'],shop:['준비 5~14영업일','즉시 주문, 취소·반품 불가','판매 마진 ?'],dist:['6만 원↑ 무료','미만은 배송비 2만 원','참고 마진 10.4%, 27.7%'],maker:['출고가 ?','납기 상한 40주 (참고)','제조사 마진 ?'],logi:['미국 3~4일','통관 4시간 18분 (참고)','국내 수입 운임 ?']};
+// 선의 양 끝. 맵에 그리지 않는 선도 양 끝 카드의 상세에서 열 수 있음
+const ENDS={fund:'gov univ',req:'student prof',appr:'prof univ',pay:'univ shop',payB:'univ l2l',buy:'l2l shop',link:'l2l shop',ask:'student l2l',res:'l2l student',ship:'shop student',g1:'maker dist',m1:'dist maker',m2:'shop dist',dpay:'univ dist',dgoods:'logi dist student',g2:'dist logi',g3:'logi shop',grow:'student park'};
+// 열마다 붙는 자료 칸: [제목, 값, 막대[[시작,끝,종류]], 전체 길이]. 막대가 없으면 미확인
+const TIME={maker:['제조 납기 상한 (참고)','40주, 칸을 넘음',[[0,14,'x']],14],dist:['Digi-Key 미국 출발','3~4일',[[0,3,'lo'],[3,4,'hi']],14],logi:['특송 통관 평균 (참고)','4시간 18분',[[0,.18,'hi']],14],shop:['해외 상품 준비','5~14영업일',[[0,5,'lo'],[5,14,'hi']],14],l2l:['우리를 거치는 배송','방식 미정',0,14],student:['PCB 제작 (팀 경험)','약 2주',[[0,14,'hi']],14]};
+const CUT={maker:['출고가·마진','미확인',0,30],dist:['Avnet, Farnell (참고)','10.4%, 27.7%',[[0,10.4,'m'],[10.4,27.7,'ml']],30],logi:['수입 물류비','미확인',0,30],shop:['판매 마진','미확인',0,30],l2l:['우리 수수료 (가정)','7.5%',[[0,7.5,'v']],30],student:['주 51.6시간 중 행정 (출연연)','42.9%, 22.1시간',[[0,42.9,'a']],100]};
+const BAR={lo:'fill="#3a3f49" opacity=".25"',hi:'fill="#3a3f49"',x:'fill="#3a3f49" opacity=".5"',m:'fill="#a86a00"',ml:'fill="#a86a00" opacity=".35"',a:'fill="#0f766e"',v:'fill="#5546c9"'};
+function cell([x,y],[t,v,bars,max]){
+  return `<rect x="${x-6}" y="${y-4}" width="162" height="68" fill="transparent"/>`+tx(x,y+11,t,11.5,'style="fill:var(--sub)"')+tx(x,y+30,v,14.5,`font-weight="700" ${bars?'':'style="fill:var(--sub)"'}`)
+    +`<rect x="${x}" y="${y+39}" width="150" height="11" rx="2" ${bars?'fill="#eceef2"':'fill="#fff" stroke="#8b93a1" stroke-dasharray="4 3"'}/>`
+    +(bars||[]).map(([a,b,k])=>`<rect x="${x+a/max*150}" y="${y+39}" width="${Math.max(2,(b-a)/max*150)}" height="11" rx="2" ${BAR[k]}/>`).join('');
+}
+
+const COL={money:'#a86a00',goods:'#3a3f49',info:'#5546c9'},SC={done:'#16865a',prog:'#2f6fe4',todo:'#8b93a1',unk:'#8b93a1'};
+// n: 카드 왼쪽 위, e: 맵에 그리는 선 [경로, 알약 글자, x, y]
+const X=[1,231,483,765,1029,1259];
+const WIDE={vb:[1440,476],w:180,h:148,max:18,n:{maker:[X[0],260],dist:[X[1],260],logi:[X[2],260],shop:[X[3],260],l2l:[X[4],260],student:[X[5],260],gov:[X[3],8],univ:[X[4],8],prof:[X[5],8]},
+ e:{fund:['M945 82H1026','6.9조 원',987,55],appr:['M1259 82H1212'],req:['M1349 260V160'],pay:['M1070 156C1070 206 855 206 855 256','직접 결제',962,206],payB:['M1119 156V256','',1119,206],buy:['M1029 334H948','',987,307],link:['M1029 334H948','수입 0원',987,307],ask:['M1259 334H1212'],
+  ship:['M855 408V434Q855 456 877 456H1327Q1349 456 1349 434V412','출고 후 1~3영업일',1102,456],g1:['M181 334H228'],g2:['M411 334H480','3~4일',447,307],g3:['M663 334H762','5~14영업일',714,307]}};
+const Y=i=>8+194*i;
+const TALL={vb:[390,1716],w:270,h:148,max:14,n:{maker:[60,Y(0)],dist:[60,Y(1)],logi:[60,Y(2)],shop:[60,Y(3)],l2l:[60,Y(4)],student:[60,Y(5)],prof:[60,Y(6)],univ:[60,Y(7)],gov:[60,Y(8)]},
+ e:{fund:[`M195 ${Y(8)}V${Y(7)+152}`,'6.9조 원',255,Y(8)-24],appr:[`M195 ${Y(6)+148}V${Y(7)-4}`],req:[`M195 ${Y(5)+148}V${Y(6)-4}`],pay:[`M60 ${Y(7)+74}H40Q28 ${Y(7)+74} 28 ${Y(7)+62}V${Y(3)+86}Q28 ${Y(3)+74} 40 ${Y(3)+74}H56`,'직접 결제',56,Y(6)-24],payB:[`M60 ${Y(7)+74}H40Q28 ${Y(7)+74} 28 ${Y(7)+62}V${Y(4)+86}Q28 ${Y(4)+74} 40 ${Y(4)+74}H56`,'',56,Y(6)-24],buy:[`M195 ${Y(4)}V${Y(3)+152}`,'',262,Y(4)-24],link:[`M195 ${Y(4)}V${Y(3)+152}`,'수입 0원',255,Y(4)-24],ask:[`M195 ${Y(5)}V${Y(4)+152}`],
+  ship:[`M330 ${Y(3)+74}H350Q362 ${Y(3)+74} 362 ${Y(3)+86}V${Y(5)+62}Q362 ${Y(5)+74} 350 ${Y(5)+74}H334`,'1~3영업일',334,Y(5)-24],g1:[`M195 ${Y(0)+148}V${Y(1)-4}`],g2:[`M195 ${Y(1)+148}V${Y(2)-4}`,'3~4일',245,Y(2)-24],g3:[`M195 ${Y(2)+148}V${Y(3)-4}`,'5~14영업일',262,Y(3)-24]}};
+
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원',man=n=>(n/1e4).toLocaleString('ko-KR')+'만 원',pct=n=>+(n*100).toFixed(1)+'%',color=k=>`var(--${k})`;
+const narrow=matchMedia('(max-width:900px)'),calc=$('#calc'),split=$('#split'),segs={modes:$('#modes'),fees:$('#fees'),pays:$('#pays')};
+let mode='b',fee=.075,pg=0,sel='';
+const amt=()=>+$('#amt').value,net=()=>Math.round(amt()*fee-amt()*pg-10000);
+
+const sec=(h,a,f)=>a.length?`<h4>${h}</h4><ul>${a.map((t,i)=>`<li><i class="i-${f(t,i)}"></i>${t}</li>`).join('')}</ul>`:'';
+const badge=st=>`<span class="st ${st}" style="--c:${SC[st]}">${ST[st]}</span>`,src=a=>`<h4>근거 자료</h4><ul class="src">${a.map(s=>`<li>${s}</li>`).join('')}</ul>`;
+const taskLi=t=>`<div class="t"><i class="i-${t[0]}"></i>${t[1]}<small>${[ST[t[0]],t[3]>0&&t[3]<6&&DATES[t[3]][0],t[5]&&`<b>${t[5]}</b>`].filter(Boolean).join(' · ')}<br>${t[2]}</small>${t[4].map(n=>`<button class="tag" data-go="${n}">${NAME[n]}</button>`).join('')}</div>`;
+function sheet(html,id=''){
+  sel=id;$('#body').innerHTML=html;if(!panel.open)panel.showModal();panel.scrollTop=0;mark();
+  if(id)document.querySelector(`#svg [data-id="${id}"]`)?.scrollIntoView({block:narrow.matches?'start':'nearest'});
+}
+function open(x,id=''){
+  const fk=(t,i)=>FACT[id]?FACT[id][i]:t.includes('미확인')?'u':t.includes('참고')||x.ev!=='확인'?'r':'o';
+  const facts=x.money.map((t,i)=>[t,fk(t,i)]),pick=k=>facts.filter(f=>f[1]===k).map(f=>f[0]),tasks=TASKS.filter(t=>t[4].includes(id)),s=SRC[id]||x.src;
+  const near=ENDS[id]?ENDS[id].split(' ').map(n=>[n,NAME[n]]):NODES[id]?Object.keys(ENDS).filter(e=>ENDS[e].split(' ').includes(id)).map(e=>[e,EDGES[e][2].t]).concat(JOURNEY.flatMap((j,i)=>j[2]===id?[['step'+i,`구매 ${i+1}단계 ${j[0]}`]]:[])):[];
+  sheet(`${badge(x.st)}<span class="ev">근거 수준: ${x.ev}</span><h3>${x.t}</h3><p>${x.role}</p><div id="slot"></div>`
+    +sec('확인한 수치',pick('o'),()=>'o')+sec('가정·참고·팀 경험',pick('r'),()=>'r')+sec('아직 미확인',pick('u'),()=>'u')
+    +sec('남은 질문',x.q,()=>'u')+sec('확인 방법',x.v,()=>'todo')
+    +(NODES[id]?tasks.length?'<h4>연결된 할 일</h4>'+tasks.map(taskLi).join(''):'<h4>연결된 할 일</h4><p class="note">미확인을 맡은 할 일이 아직 없습니다.</p>':'')
+    +(near.length?`<h4>이어진 곳</h4>${near.map(([k,t])=>`<button class="tag" data-go="${k}">${t}</button>`).join('')}`:'')
+    +(s?src(s):'<h4>근거 자료</h4><p class="note">작업 폴더에 수치 근거가 없습니다.</p>'),id);
+  if(id==='l2l'){$('#slot').append(calc);drawSplit()}
+}
+function go(k){k.startsWith('step')?open(JOURNEY[k.slice(4)][3]):open(NODES[k]||EDGES[k][2],k)}
+addEventListener('click',e=>{const k=e.target.dataset?.go;if(k)go(k)});
+function mark(){document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));if(sel)document.querySelector(`#svg [data-id="${sel}"]`)?.classList.add('sel')}
+const panel=$('#panel'),shut=()=>panel.close();
+$('#close').onclick=shut;panel.onclick=e=>{if(e.target===panel)shut()};panel.onclose=()=>{sel='';mark()}; // Esc는 dialog가 처리
+
+const tx=(x,y,t,s,o='')=>`<text x="${x}" y="${y}" font-size="${s}" ${o}>${t}</text>`,MID='text-anchor="middle"',B='font-weight="700"';
+function pill(t,x,y,c){const w=[...t].reduce((s,ch)=>s+(/[가-힣]/.test(ch)?13:ch===' '?4:8.5),18);return `<rect class="pill" x="${x-w/2}" y="${y-14}" width="${w}" height="28" rx="14" stroke="${c}"/>`+tx(x,y+5,t,14.5,MID+' '+B)}
+function g(cls,id,html,label,x){
+  const e=document.createElementNS('http://www.w3.org/2000/svg','g');e.setAttribute('class',cls);e.dataset.id=id;e.innerHTML=html;
+  e.setAttribute('tabindex',0);e.setAttribute('role','button');e.setAttribute('aria-label',label);
+  e.onclick=()=>open(x,id);e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();open(x,id)}};$('#svg').append(e);
+}
+const GF={done:'fill="#16865a"',prog:'fill="#2f6fe4"',todo:'fill="#8b93a1"',unk:'fill="#fff" stroke="#8b93a1" stroke-width="1.2" stroke-dasharray="3 2"'};
+function gauge(id,x,y,w){
+  const t=TASKS.filter(t=>t[4].includes(id)),n=t.length,d=t.filter(t=>t[0]==='done').length,s=(w+3)/n,q=[...FACT[id]].filter(c=>c==='u').length,C='style="fill:#5b616c"';
+  return [Object.keys(ST).flatMap(k=>t.filter(t=>t[0]===k)).map((t,i)=>`<rect class="gz" x="${x+i*s}" y="${y}" width="${s-3}" height="7" rx="3.5" ${GF[t[0]]}/>`).join('')
+    +tx(x,y+23,n>d?`남은 할 일 ${n-d}개`:`미확인 ${q}개`,12.5,C)+tx(x+w,y+23,`완료 ${d}/${n}`,12.5,C+' text-anchor="end"'),n>d?`할 일 ${n}개 중 ${d}개 완료`:`할 일 ${n}개 모두 완료, 미확인 ${q}개`];
+}
+const HEAD={now:['지금은 연구실이','판매처를 직접 찾는다'],a:['비교만 해 주면','우리 수입은 0원'],b:['돈이 Lab2Lab을 지나며','수수료가 남는다'],loss:['이 조건이면','주문마다 손해다']};
+function draw(){
+  const S=narrow.matches,L=S?TALL:WIDE,{w,h}=L;
+  $('#svg').setAttribute('viewBox','0 0 '+L.vb.join(' '));
+  $('#svg').innerHTML='<defs>'+Object.entries(COL).map(([k,c])=>`<marker id="ar-${k}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M.6 1.300C.3.6 1 0 1.700.3L9.300 4.300a.8.8 0 010 1.400L1.700 9.700C1 10 .3 9.400.6 8.700L2.300 5z" fill="${c}"/></marker>`).join('')+'</defs>'+(S?'':HEAD[mode==='b'&&net()<0?'loss':mode].map((t,i)=>tx(2,52+i*46,t,37,B+' letter-spacing="-1"')).join(''));
+  let ports='';
+  for(const [id,[type,modes,info]] of Object.entries(EDGES)){
+    if(!L.e[id]||!modes.split(' ').includes(mode))continue;
+    let [p,t,x,y]=L.e[id];const live=id==='payB'||id==='buy',sw=live?Math.max(2.8,amt()/5e6*L.max):0;
+    if(sw<=8)ports+=`<circle class="port" cx="${p.match(/M([\d.]+)/)[1]}" cy="${p.match(/M[\d.]+ ([\d.]+)/)[1]}" r="3.6" stroke="${COL[type]}"/>`;
+    if(live){t=man(amt());if(id==='buy'&&!S)y=307-Math.max(0,sw/2-6)}
+    g('edge '+(info.ev==='확인'?'':'guess'),id,`<path class="hit" d="${p}"/><path class="vis" d="${p}" style="stroke:${COL[type]};${live?`stroke-width:${sw};stroke-dasharray:${dash(p,sw)}${sw>8?";stroke-linecap:butt":""}`:''}" ${sw>8?'':`marker-end="url(#ar-${type})"`}/>${sw>8?head(p,sw,COL[type]):''}${t?pill(t,x,y,COL[type]):''}`,info.t,info);
+  }
+  for(const [id,[x,y]] of Object.entries(L.n)){
+    const info=NODES[id],c=SC[info.st],l=id==='l2l',[big,l1,l2]=l?{now:['아직 없음','연구실이 직접 찾음',''],a:['수입 0원','비교와 링크만 제공','제휴 수수료 ?'],b:['건당 '+won(net()),`수수료 ${pct(fee)}, ${won(amt()*fee)}`,'제휴 수수료·후불 ?']}[mode]:FACE[id],bad=l&&mode==='b'&&net()<0;
+    const bw=info.st==='prog'?54:49,bx=x+w-10-bw,by=y+10,q=l2.endsWith('?'),u=info.st==='unk',[bar,say]=gauge(id,x+14,y+114,w-28);
+    g(`node ${l?'l2l':''} ${u?'unk':''} ${l&&mode==='now'?'off':''}`,id,`<rect class="card" x="${x}" y="${y}" width="${w}" height="${h}" rx="16"/>`
+      +tx(x+14,y+27,NAME[id],15,'style="fill:'+(l?'#5546c9':'#5b616c')+'" font-weight="600"')
+      +tx(x+14,y+57,big,big.length>9?18.5:21,B+' letter-spacing="-.6"'+(bad?' style="fill:#b3261e"':''))
+      +tx(x+14,y+79,l1,13.7)+(q?`<rect x="${x+14.700}" y="${y+90.5}" width="9" height="9" rx="2" fill="#fff" stroke="#5b616c" stroke-width="1.4" stroke-dasharray="2.500 1.800"/>`:'')+tx(x+(q?29:14),y+100,l2,13.7,q?B:'')
+      +`<rect x="${bx}" y="${by}" width="${bw}" height="23" rx="11.5" ${u?'fill="#fff" stroke="#8b93a1" stroke-width="1.2" stroke-dasharray="3 3"':`fill="${c}" fill-opacity=".14"`}/>`+tx(bx+bw/2,by+16,ST[info.st],12,`${MID} ${B} style="fill:${{done:'#0e6242',prog:'#1c50b3',todo:'#4a515d',unk:'#5b616c'}[info.st]}"`)+bar,`${info.t}, ${ST[info.st]}, ${say}`,info);
+  }
+  $('#svg').insertAdjacentHTML('beforeend',ports);mark();
+}
+// 굵은 선의 화살촉: 경로 끝의 방향을 따름
+const line=p=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',p);return e};
+function dash(p,w){if(w<=8)return '8 6';const n=line(p).getTotalLength()-w*.7,k=Math.max(1,Math.round(n/(w*1.4+6)));return `${(n-(k-1)*6)/k} 6 `.repeat(k-1)+(n-(k-1)*6)/k+' 9999'}
+function head(p,w,c){const e=line(p),n=e.getTotalLength(),a=e.getPointAtLength(n-6),b=e.getPointAtLength(n),dx=(b.x-a.x)/6,dy=(b.y-a.y)/6,h=w*.85,l=w*.7,q=[[b.x,b.y],[b.x-dx*l-dy*h,b.y-dy*l+dx*h],[b.x-dx*l+dy*h,b.y-dy*l-dx*h]];return `<polygon points="${q.join(' ')}" fill="${c}"/>`}
+
+const seg=(el,fn)=>el.onclick=e=>{const b=e.target.closest('button');if(!b)return;press(el,b);fn(b)};
+const press=(el,b)=>[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));
+seg(segs.modes,b=>{mode=b.dataset.mode;shut();draw()});narrow.onchange=draw;
+function drawSplit(){
+  const a=amt(),R=net();
+  split.innerHTML=[['연구실이 내는 부품값',won(a)],['수수료 '+pct(fee),won(a*fee)],['결제 수수료 '+pct(pg),won(0-a*pg)],['처리비 (가정)','-10,000원'],[R>=0?'남는 돈':'적자',won(R)]].map(([k,v],i)=>`<div class="kv" ${i===4?'style="font-weight:700"':''}><span>${k}</span><span>${v}</span></div>`).join('')
+    +`<p class="note" style="margin-top:8px">손익분기 수수료율 ${((pg+10000/a)*100).toFixed(1)}%. 고정비 제외.${a>3e6?' 300만 원 초과는 연구실 자체 구매 한도 밖입니다.':''} 타사 수수료는 Labpick 3%, 기업 MRO 3~5%, Cofactr 7.5%부터입니다.</p>`;
+}
+function order(){
+  const R=net();$('#amt').style.setProperty('--p',(amt()-1e5)/49e5);$('#kNet').innerHTML=`${Math.round(R).toLocaleString('ko-KR')}<small>원</small>`;$('#kNet').style.color=R<0?'#b3261e':'';
+  $('#amtTxt').textContent=`${man(amt())} 주문 기준`;
+  $('#eq').innerHTML=[['수수료 '+pct(fee),won(amt()*fee)],[pg?`결제 ${pct(pg)}와 처리비`:'결제 0%와 처리비',won(0-amt()*pg-10000)],[R<0?'적자':'남는 돈',won(R)]].map(([k,v])=>`<div class="eq"><span>${k}</span><span>${v}</span></div>`).join('');
+  mode='b';press(segs.modes,$('[data-mode=b]'));drawSplit();draw();
+}
+$('#amt').oninput=order;seg(segs.fees,b=>{fee=+b.dataset.v;order()});seg(segs.pays,b=>{pg=+b.dataset.v;order()});$('#kNet').onclick=()=>go('l2l');
+
+// 시장 (억 원). 상세의 정사각형 넓이는 금액에 비례
+const rows=()=>[
+    ['4년제 대학 연구개발비',88080,'#ece8df',d('4년제 대학 연구개발비','prog','확인','2024년 대학·대학원 전임교원 연구개발비입니다.',['8조 8,080억 원 (2024)','참고: 학부 캡스톤디자인은 약 290억 원, 283,285명 (2024, 전 분야). 시장 추정에서 제외'])],
+    ['공학 연구개발비',41528,'#e3cf9f',d('공학 분야 연구개발비','prog','확인','2024년 대학 전임교원 연구개발비 중 공학입니다.',['4조 1,528억 원 (전체의 47.1%)'])],
+    ['전국 연구재료비',10597,'#d9b86f',d('전국 대학 연구재료비','prog','확인','2025회계연도 341교 산학협력단 결산의 연구재료비 합계입니다.',['1조 597억 원 (간접비 제외 연구비 6조 790억 원의 17.43%)','한계: 전 분야 합계이며 시약·시험제품 제작비가 포함됨'])],
+    ['TAM 공학 재료비',4991,'#cf9a35',d('TAM 대학 공학 연구재료비','prog','확인','전국 연구재료비 1조 597억 원 × 공학 비중 47.1%',['4,991억 원','한계: 공학 재료비 비율이 따로 공시되지 않아 연구비 비중으로 안분. 결산(2025회계연도)과 비중(2024년)은 조사가 다름'],[],['정보공개청구로 학과별 연구재료비 확인'])],
+    ['SAM 전자·기계',1475,'#8f5f00',d('SAM 전자·기계 연구재료비','prog','확인','TAM 4,991억 원 × 전자·정보통신과 기계의 공학 내 비중 29.5%',['1,475억 원','비중: (전자·정보통신 7,010억 + 기계 5,259억) ÷ 공학 4조 1,528억','한계: 전자·기계 분야 연구재료비 전체이며, 시약·외주를 뺀 전자·기구 부품 비중은 인터뷰·정보공개청구로 추후 분리'],[],['협력 연구실 구매목록과 정보공개청구'])],
+    ['SOM 5년차 목표',42.1,'#5546c9',d('SOM 5년차 거래액 목표','todo','사업 목표','목표 300곳 × 연구책임자 1인당 연구재료비 4,678만 원 × 목표 이용률 30%',['5년차 42.1억 원 (300곳, 이용률 30%)','1년차 0.47억 원 (10곳, 10%), 3년차 7.5억 원 (80곳, 20%)','1인당 4,678만 원 = SAM 1,475억 원 ÷ 연구책임자 3,152명 (연평균)','300곳은 3,152명의 9.5%. 고객 수와 이용률은 사업 목표치','매출은 거래액과 다릅니다. 전부 대행이면 수수료 7.5%에서 약 3.2억 원, 3.5%에서 약 1.5억 원','한계: 1인당 값은 부품만이 아닌 연구재료비 전체 평균이며, 책임자 1명을 연구실 1곳으로 봄'],['300곳을 어떻게 모으나?','재료비 중 부품 구매액은 얼마인가?'],['인터뷰','3년 마일스톤'])]];
+const eok=v=>v>=1e4?v===10597?'1조 597억':(v/1e4).toFixed(2)+'조':v.toLocaleString('ko-KR')+'억';
+function market(){const R=rows();
+  $('#fn').innerHTML=R.slice(1).map(([n,v,c])=>`<span>${n}</span><span><i style="width:${v/R[1][1]*100}%;background:${c}"></i></span><b>${eok(v)}</b>`).join('');
+  $('#somNote').textContent='300곳 × 연 4,678만 원 × 이용률 30%. 고객 수와 이용률은 사업 목표'}
+function openMarket(){
+  const R=rows(),NT='TAM_SAM_SOM_시장규모_근거보고서.md';
+  sheet(`<h3 id="mk">시장은 얼마나 큰가</h3><p>공식 통계로 산출한 값입니다. SOM만 사업 목표를 적용합니다. 넓이가 금액에 비례합니다.</p><svg viewBox="0 0 118 118" style="max-width:220px" role="img" aria-label="시장 크기를 넓이로 비교">${R.map(([,v,c])=>{const s=118*Math.sqrt(v/88080);return `<rect y="${118-s}" width="${s}" height="${s}" fill="${c}"/>`}).join('')}</svg><div id="mrows" style="margin-top:12px"></div>`);
+  const S=[[NRF],[NRF],[KASFO],[KASFO,NRF,NT],[KASFO,NRF,NT],[KASFO,NRF,PLAN+' (목표 고객 수·이용률)',NT]];
+  R.forEach(([n,v,c,x],k)=>{x.src=S[k].map(a=>a===NRF?'<a href="https://www.nrf.re.kr/download/post/loading/147679" target="_blank" rel="noopener">한국연구재단 대학연구활동실태조사 2025년도판</a> (PDF 37·76쪽)':a);const b=document.createElement('button');b.className='kv';b.innerHTML=`<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:${c}"></i>${n}</span><b>${v===88080?'8.8조':eok(v)}</b>`;b.onclick=()=>open(x);$('#mrows').append(b)});
+}
+$('#kSom').onclick=openMarket;
+// 대학이 쓰는 연구비 (조 원). 막대는 같은 금액 눈금이고, 조사마다 범위가 달라 서로 더하거나 빼지 않음
+const UNI=[['국가 R&amp;D 중 대학 집행','6.9조 원','국가 R&amp;D의 23.7%, 2025년',6.9,'#ddc48c'],['대학 전임교원 연구개발비','8조 8,080억 원','2024년',8.808,'#ddc48c'],['그중 공학','4조 1,528억 원','8.8조 원의 47.1%, 2024년',4.1528,'#cf9a35'],['대학 연구재료비','1조 597억 원','연구비의 17.4%, 2025년 결산',1.0597,'var(--money)'],['동국대 연구재료비','119억 원','연구비의 16.0%, 2025년 결산',.0119,'var(--l2l)']];
+$('#kUniv').innerHTML='<h2>대학이 쓰는 연구비<small>우리 쪽에 해당하는 돈</small></h2><span class="ug">'+UNI.map(([n,v,t,w,c])=>`<span>${n}<b>${v}</b><i style="--w:${w/8.808*100}%;--c:${c}"></i><small>${t}</small></span>`).join('')+'</span>';
+const kv=a=>a.map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('');
+$('#kUniv').onclick=()=>sheet(`<h3>대학이 쓰는 연구비</h3><p>세 조사의 범위와 연도가 서로 다릅니다. 금액끼리 더하거나 빼지 마세요.</p>`
+  +'<h4>국가R&amp;D 조사 (2025년 집행)</h4>'+kv([['대학 집행','6.9조 원 (23.7%)']])+'<h4>대학연구활동실태조사 (2024년)</h4>'+kv([['전임교원 연구개발비','8조 8,080억 원'],['그중 공학','4조 1,528억 원 (47.1%)']])
+  +'<h4>전국 산학협력단 결산, 연구재료비</h4>'+kv([['2025회계연도, 341교','1조 597억 원 (17.4%)'],['2024회계연도, 343교','9,009억 원 (16.0%)'],['1년 증가율','17.6%'],['총연구비로 환산한 비율','약 15%']])
+  +'<h4>학교별 연구재료비 (2025회계연도)</h4>'+kv([['서울대','1,325억 원 (18.3%)'],['포항공대','381억 원 (16.3%)'],['동국대','119억 원 (16.0%)'],['기술·공학 특화 7교 합','626억 원 (16.5%)']])
+  +sec('읽을 때 주의',['비율은 간접비를 뺀 연구비 기준이며 우리가 계산한 값','전 분야 합계. 시약과 시험제품 제작비가 포함되고 연구시설·장비비는 빠짐','공학만의 비율과 전자·로봇 부품 비중은 미확인'],()=>'r')
+  +['gov','univ'].map(k=>`<button class="tag" data-go="${k}">${NAME[k]}</button>`).join('')+src([KASFO,KASFO24,PAC,NRF]));
+
+// 진척도
+const count=k=>TASKS.filter(t=>t[0]===k).length,F=Object.values(FACT).join(''),fc=k=>[...F].filter(c=>c===k).length,done=Math.round(count('done')/TASKS.length*100);
+$('#kProg').innerHTML=`${done}<small>%</small>`;$('#progNote').textContent=`할 일 ${TASKS.length}개 중 ${count('done')}개 완료`;
+$('#keys').innerHTML=Object.keys(ST).map(k=>`<span class="st ${k}" style="--c:${SC[k]}">${ST[k]} ${count(k)}</span>`).join('');
+$('#meter').innerHTML=Object.keys(ST).filter(count).map(k=>`<i class="i-${k}" style="flex:${count(k)}"></i>`).join('');
+$('#kProg').onclick=()=>sheet(`<h3>어디까지 왔나</h3>${Object.keys(ST).map(k=>`<div class="kv"><span>${ST[k]}</span><b>${count(k)}개</b></div>`).join('')}<h4>카드에 담은 사실 ${F.length}개</h4>${[['o','확인'],['r','가정·참고·팀 경험'],['u','미확인']].map(([k,t])=>`<div class="kv"><span>${t}</span><b>${fc(k)}개</b></div>`).join('')}<h4>할 일 전체</h4>${TASKS.map(taskLi).join('')}`);
+
+// 시간과 몫
+const mini=(t,a)=>`<h2>${t}</h2>`+a.map(([n,x,y,v,c])=>`<span class="r"><span>${n}</span><i style="--a:${x}%;--w:${y-x}%;--c:${c}"></i><b>${v}</b></span>`).join('');
+const day=(n,a,b,v)=>[n,a/14*100,b/14*100,v,'var(--goods)'],per=(n,b,v,c)=>[n,0,b/30*100,v,`var(--${c})`];
+$('#mTime').innerHTML=mini('기다리는 시간<small>막대 전체 14일</small>',[day('미국 출발 직구',3,4,'3~4일'),day('특송 통관 (참고)',0,.18,'4시간 18분'),day('국내 판매처 준비',5,14,'5~14영업일'),day('출고 후 배송',1,3,'1~3영업일'),day('PCB 제작 (팀 경험)',0,14,'약 2주')]);
+$('#mCut').innerHTML=mini('떼어가는 몫<small>막대 전체 30%</small>',[per('Lab2Lab (가정)',7.5,'7.5%','l2l'),per('카드 결제 (가정)',3.2,'3.2%','unk'),per('Avnet 마진 (참고)',10.4,'10.4%','money'),per('Farnell 마진 (참고)',27.7,'27.7%','money')]);
+const cells=(o,h,p,s)=>sheet(`<h3>${h}</h3><p>${p}</p><svg viewBox="0 0 330 ${Object.keys(o).length*92}">${Object.entries(o).map(([id,c],i)=>tx(2,i*92+24,NAME[id],15,B)+cell([130,i*92+8],c)).join('')}</svg>${src(s)}`);
+$('#mTime').onclick=()=>cells(TIME,'기다리는 시간','막대 칸 전체가 14일입니다. 국내 판매처는 영업일 기준 준비 기간이고 출고 후 1~3영업일이 더 걸립니다.',[DK,DM,'Accuris 2026-04-13, 한국경제 2025-12-16 (research_section1.md 15항)',TEAM]);
+$('#mCut').onclick=()=>cells(CUT,'떼어가는 몫','막대 칸 전체가 30%입니다. 연구생 칸만 주 51.6시간입니다. 수수료율과 매출총이익률은 다른 지표라 크기만 참고하세요.',[PLAN,'Avnet FY2026 10-K (research_section1.md 4항)','NST 보고서 31쪽 (출연연 조사)']);
+
+// 일정
+const DATES=[['12/29','2차 멘토링 완료','done'],['1/3 (일)','사업계획서 초안 전달','prog'],['1/5 (화) 오후 2시','3차 멘토링 (대면, 초안 리뷰)','unk'],['1/7','최종 제출','unk'],['1/9','발표 (IR 덱 7분)','unk'],['1~2월','공고 추리기, 2월부터 약 10곳 지원','unk']];
+DATES.forEach(([a,t,c],i)=>{const b=document.createElement('button');b.style.cssText=`--c:${SC[c]};--f:${c==='done'?SC.done:'#fff'}`;b.innerHTML=`<b>${a}</b>${t}`;b.onclick=()=>sheet(`<h3>${a} ${t}</h3>${TASKS.filter(k=>k[3]===i).map(taskLi).join('')}`);$('#track').append(b)});
+$('#laterSum').textContent=`할 일 ${TASKS.length}개 전체 보기 (담당·일정)`;
+$('#later').innerHTML=['prog','todo','unk','done'].flatMap(k=>TASKS.filter(t=>t[0]===k)).map(taskLi).join('');
+$('#journey').innerHTML=JOURNEY.map(([n,f],i)=>`<div class="t" style="padding-left:0">${i+1}. ${n}<small>${f}</small><button class="tag" data-go="step${i}">자세히</button></div>`).join('');
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+market();order();
+</script></body></html>
