@@ -20,8 +20,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .kpi .lb{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:34px;font-size:14.5px;font-weight:500;color:var(--sub)}
 .kpi .num{display:block;border:0;background:none;padding:0;font-size:46px;font-weight:700;letter-spacing:-.045em;line-height:1.2;text-align:left;white-space:nowrap}
 .kpi .num small{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-left:3px}
-.kpi .num::after,.mini h2::after,.uni h2::after{content:"";display:inline-block;width:26px;height:26px;margin-left:12px;border-radius:50%;vertical-align:middle;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%235b616c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.500 9l4 4-4 4'/%3E%3C/svg%3E");transition:transform .45s var(--ease),background-color .3s var(--ease)}
-.kpi .num:hover::after,.mini:hover h2::after,.uni:hover h2::after{transform:translateX(4px);background-color:#dfe3ea}
+.kpi .num::after,.uni h2::after{content:"";display:inline-block;width:26px;height:26px;margin-left:12px;border-radius:50%;vertical-align:middle;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%235b616c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.500 9l4 4-4 4'/%3E%3C/svg%3E");transition:transform .45s var(--ease),background-color .3s var(--ease)}
+.kpi .num:hover::after,.uni:hover h2::after{transform:translateX(4px);background-color:#dfe3ea}
 .i-done,.i-o{background:var(--done)}.i-prog{background:var(--prog)}.i-r{background:#a9c5f6}.i-todo{background:var(--todo)}.i-unk,.i-u{background:#fff;border:1.5px dashed var(--unk)}
 .bar{display:flex;gap:3px;height:10px;margin:12px 0 10px}.bar i{border-radius:5px}
 .keys{display:flex;flex-wrap:wrap;gap:6px}.keys .st{font-size:13.5px;padding:4px 11px 4px 9px}
@@ -75,9 +75,6 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:13px}
 .edge.guess .vis{stroke-dasharray:6 6}
 .edge .pill{fill:#fff;stroke-width:1.2;stroke-opacity:.45;filter:drop-shadow(0 1px 1px #15171c0d) drop-shadow(0 4px 8px #1a254014);transition:stroke-opacity .3s var(--ease)}
 .edge:hover .pill,.edge.sel .pill,.edge:focus-visible .pill{stroke-opacity:1;stroke-width:2}.edge:hover .vis,.edge.sel .vis,.edge:focus-visible .vis{stroke-width:4}
-.duo{display:grid;grid-template-columns:1fr}.mini{border:0;background:none;padding:24px 32px 26px;text-align:left;width:100%;border-radius:20px;align-self:start}
-.mini h2 small{font-weight:400;font-size:13.5px;letter-spacing:0;color:var(--sub);margin-left:8px}.cutg{display:grid;grid-template-columns:1fr 1fr;gap:4px 36px;margin-top:6px}.r{display:grid;grid-template-columns:168px 1fr 68px;gap:14px;align-items:center;margin-top:10px;font-size:14.2px;width:100%}
-.r b{text-align:right;font-weight:650}.r i{display:block;height:9px;border-radius:5px;position:relative;background:var(--soft)}.r i::before{content:"";position:absolute;top:0;bottom:0;left:var(--a);width:var(--w);min-width:5px;background:var(--c);border-radius:5px}
 .plan{padding:26px 32px 28px}
 .track{display:grid;grid-template-columns:repeat(6,1fr);margin:26px 0 30px}
 .track button{position:relative;border:0;border-top:2px solid #dde1e7;background:none;padding:18px 14px 0 0;text-align:left;color:var(--sub);font-size:14px;line-height:1.45}
@@ -137,7 +134,7 @@ summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;bac
 #panel .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border:0;border-bottom:1px solid var(--line);font-size:15px;width:100%;background:none;text-align:left}
 #calc>div{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px}
 @media(max-width:1100px){.kpi{padding:22px 20px 24px}.kpi .num{font-size:36px}.kpi .lb{flex-wrap:wrap}}
-@media(max-width:900px){main{padding:28px 18px 56px}header{margin-bottom:22px}h1{font-size:27px}.core{margin-bottom:28px}.kpis,.duo,.cutg{grid-template-columns:1fr}.kpi{padding:20px 20px 24px}.kpi .num{font-size:42px}.kpi+.kpi{border-left:0;border-top:1px solid var(--line)}.mini,.plan,.uni{padding:22px 20px 24px}.ug{grid-template-columns:1fr;gap:12px}.ug>span{grid-template-columns:1fr auto;align-items:baseline}.ug i{grid-column:1/-1;order:3;margin:4px 0 3px}.ug small{grid-column:1/-1;order:4}.ug b{font-size:18px}.r{grid-template-columns:144px 1fr 64px;gap:10px;font-size:13.8px}
+@media(max-width:900px){main{padding:28px 18px 56px}header{margin-bottom:22px}h1{font-size:27px}.core{margin-bottom:28px}.kpis{grid-template-columns:1fr}.kpi{padding:20px 20px 24px}.kpi .num{font-size:42px}.kpi+.kpi{border-left:0;border-top:1px solid var(--line)}.plan,.uni{padding:22px 20px 24px}.ug{grid-template-columns:1fr;gap:12px}.ug>span{grid-template-columns:1fr auto;align-items:baseline}.ug i{grid-column:1/-1;order:3;margin:4px 0 3px}.ug small{grid-column:1/-1;order:4}.ug b{font-size:18px}
  .map{padding:18px 10px 16px}.map>.hd{margin:0 6px}.jwrap{margin:18px 6px 0;padding-top:16px}.jtrack{grid-template-columns:1fr;gap:8px}#modes button{padding:7px 13px;font-size:14px}.lb{flex-wrap:nowrap!important;font-size:13.5px!important}#scen button{padding:4px 8px;font-size:13px}.keys{gap:4px}.keys .st{font-size:12.5px;padding:3px 8px 3px 7px;letter-spacing:-.02em}.keys .st::before{width:7px;height:7px;margin-right:4px}#svg{max-width:460px;margin:16px auto 0}
  .list{grid-template-columns:1fr;padding:0 20px 20px}summary{padding:18px 20px}
  .track{grid-template-columns:1fr;border-left:2px solid #dde1e7;margin:22px 0 26px 8px;gap:20px}.track button{border:0;padding:0 0 0 22px;display:flex;gap:12px;align-items:baseline}.track button::before{left:-9px;top:7px}.track b{min-width:88px;font-size:18px;flex:none}
@@ -160,7 +157,6 @@ summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;bac
  <svg id="svg" role="group" aria-label="생산자에서 연구실까지 물건과 돈의 흐름"></svg>
  <div class="jwrap"><div class="jhd"><h2>실제 연구실 구매·정산 7단계</h2><p id="jNote">단계를 누르면 서류·병목 근거가 열립니다</p></div><div class="jtrack" id="jtrack"></div></div>
 </section>
-<div class="duo core"><button class="mini" id="mCut"></button></div>
 <section class="plan core"><h2>다음 일정</h2>
 <div class="track" id="track"></div>
 <div class="ask" id="ask"><h2>급한 미확인</h2><button data-go="student">실수요·탐색 소요일</button><button data-go="prof">수수료 지불 의향</button><button data-go="buy">제휴 수수료·후불</button><button data-go="univ">수수료 표기·거래처 등록</button><button data-go="gov">부품 비중·연간 구매액</button></div>
@@ -292,13 +288,6 @@ const FACE={gov:['39.4조 원','2027년 예산','대학 집행 6.9조 (2025년)'
 const ENDS={fund:'gov univ',req:'student prof',appr:'prof univ',pay:'univ shop',payB:'univ l2l',buy:'l2l shop',link:'l2l shop',ask:'student l2l',res:'l2l student',ship:'shop student',shipFast:'shop student',makerLocal:'maker shop',g1:'maker dist',m1:'dist maker',m2:'shop dist',dpay:'univ dist',dgoods:'air customs dist student',g2a:'dist air',g2b:'air customs',g3:'customs shop',grow:'student park'};
 // 열마다 붙는 자료 칸: [제목, 값, 막대[[시작,끝,종류]], 전체 길이]. 막대가 없으면 미확인
 const TIME={maker:['제조 납기 상한 (참고)','40주, 칸을 넘음',[[0,14,'x']],14],dist:['Digi-Key 미국 출발','3~4일',[[0,3,'lo'],[3,4,'hi']],14],logi:['특송 통관 평균 (참고)','4시간 18분',[[0,.18,'hi']],14],shop:['해외 상품 준비','5~14영업일',[[0,5,'lo'],[5,14,'hi']],14],l2l:['우리를 거치는 배송','방식 미정',0,14],student:['PCB 제작 (팀 경험)','약 2주',[[0,14,'hi']],14]};
-const CUT={dist:['Avnet, Farnell (참고)','10.4%, 27.7%',[[0,10.4,'m'],[10.4,27.7,'ml']],30],l2l:['우리 수수료 (가정)','7.5%',[[0,7.5,'v']],30],student:['주 51.6시간 중 행정 (출연연)','42.9%, 22.1시간',[[0,42.9,'a']],100]};
-const BAR={lo:'fill="#3a3f49" opacity=".25"',hi:'fill="#3a3f49"',x:'fill="#3a3f49" opacity=".5"',m:'fill="#a86a00"',ml:'fill="#a86a00" opacity=".35"',a:'fill="#0f766e"',v:'fill="#5546c9"'};
-function cell([x,y],[t,v,bars,max]){
-  return `<rect x="${x-6}" y="${y-4}" width="162" height="68" fill="transparent"/>`+tx(x,y+11,t,11.5,'style="fill:var(--sub)"')+tx(x,y+30,v,14.5,`font-weight="700" ${bars?'':'style="fill:var(--sub)"'}`)
-    +`<rect x="${x}" y="${y+39}" width="150" height="11" rx="2" ${bars?'fill="#eceef2"':'fill="#fff" stroke="#8b93a1" stroke-dasharray="4 3"'}/>`
-    +(bars||[]).map(([a,b,k])=>`<rect x="${x+a/max*150}" y="${y+39}" width="${Math.max(2,(b-a)/max*150)}" height="11" rx="2" ${BAR[k]}/>`).join('');
-}
 
 const COL={money:'#a86a00',goods:'#3a3f49',fast:'#16865a',info:'#5546c9'},SC={done:'#16865a',prog:'#2f6fe4',todo:'#8b93a1',unk:'#8b93a1'};
 // n: 카드 왼쪽 위, e: 맵에 그리는 선 [경로, 알약 글자, x, y]
@@ -490,13 +479,6 @@ $('#keys').innerHTML=Object.keys(ST).map(k=>`<span class="st ${k}" style="--c:${
 $('#meter').innerHTML=Object.keys(ST).filter(count).map(k=>`<i class="i-${k}" style="flex:${count(k)}"></i>`).join('');
 const grouped=()=>['prog','todo','done','unk'].filter(count).map(k=>`<h4 class="gh"><span class="st ${k}" style="--c:${SC[k]}">${ST[k]} · ${count(k)}개</span></h4>`+TASKS.filter(t=>t[0]===k).map(taskLi).join('')).join('');
 $('#kProg').onclick=()=>sheet(`<h3>어디까지 왔나</h3>${Object.keys(ST).map(k=>`<div class="kv"><span>${ST[k]}</span><b>${count(k)}개</b></div>`).join('')}<h4>카드에 담은 사실 ${F.length}개</h4>${[['o','확인'],['r','가정·참고·팀 경험'],['u','미확인']].map(([k,t])=>`<div class="kv"><span>${t}</span><b>${fc(k)}개</b></div>`).join('')}<h4>할 일 전체</h4>${grouped()}`);
-
-// 거래 단계별 수수료·마진 참고
-const mini=(t,a)=>`<h2>${t}</h2><div class="cutg">`+a.map(([n,x,y,v,c])=>`<span class="r"><span>${n}</span><i style="--a:${x}%;--w:${y-x}%;--c:${c}"></i><b>${v}</b></span>`).join('')+'</div>';
-const per=(n,b,v,c)=>[n,0,b/30*100,v,`var(--${c})`];
-$('#mCut').innerHTML=mini('거래 단계별 수수료·마진 참고<small>Lab2Lab 7.5% 가정 · 카드 결제 3.2% · 글로벌 유통사 참고 마진 (막대 전체 30%)</small>',[per('Lab2Lab 대행 수수료 (가정)',7.5,'7.5%','l2l'),per('카드 결제 수수료 (가정)',3.2,'3.2%','unk'),per('Avnet 유통 마진 (참고)',10.4,'10.4%','money'),per('Farnell 소량 마진 (참고)',27.7,'27.7%','money')]);
-const cells=(o,h,p,s)=>sheet(`<h3>${h}</h3><p>${p}</p><svg viewBox="0 0 330 ${Object.keys(o).length*92}">${Object.entries(o).map(([id,c],i)=>tx(2,i*92+24,NAME[id],15,B)+cell([130,i*92+8],c)).join('')}</svg>${src(s)}`);
-$('#mCut').onclick=()=>cells(CUT,'거래 단계별 수수료·마진 참고','막대 칸 전체가 30%입니다. 연구생 칸만 주 51.6시간입니다. 수수료율과 매출총이익률은 다른 지표라 크기만 참고하세요.',[PLAN,'Avnet FY2026 10-K (research_section1.md 4항)','NST 보고서 31쪽 (출연연 조사)']);
 
 // 일정
 const DATES=[['12/29','2차 멘토링 완료','done'],['1/3 (일)','사업계획서 초안 전달','prog'],['1/5 (화) 오후 2시','3차 멘토링 (대면, 초안 리뷰)','unk'],['1/7','최종 제출','unk'],['1/9','발표 (IR 덱 7분)','unk'],['1~2월','공고 추리기, 2월부터 약 10곳 지원','unk']];
