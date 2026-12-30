@@ -120,7 +120,6 @@ summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;bac
 #panel details.src-acc>summary::after{width:22px;height:22px}
 #panel details.src-acc>.src{padding:0 14px 12px;margin:0}
 #panel details.src-acc>.src li{padding:3px 0;font-size:12.4px;line-height:1.45}
-.reflink{display:block;width:100%;text-align:left;border:1px dashed #c8ced8;background:#fff;border-radius:9px;padding:6px 10px;font-size:12.5px;color:var(--sub);line-height:1.4;transition:border-color .25s var(--ease),background-color .25s var(--ease),color .25s var(--ease)}.reflink:hover{border-color:var(--prog);background:#f5f8ff;color:var(--ink)}.reflink b{color:var(--prog);font-weight:650}
 .tag{border:0;border-radius:99px;background:var(--soft);font-size:12.5px;font-weight:500;padding:3px 11px;margin:7px 5px 0 0;transition:background-color .3s var(--ease)}.tag:hover{background:#dde1e8}
 .st{display:inline-block;font-size:13px;font-weight:650;border-radius:99px;padding:3px 11px;color:var(--ink);background:color-mix(in srgb,var(--c) 14%,#fff)}.st.unk{background:#fff;color:var(--sub);box-shadow:inset 0 0 0 1px #15171c26}
 .ev{font-size:13px;color:var(--sub);margin-left:8px}
@@ -326,7 +325,6 @@ const amt=()=>+$('#amt').value,net=()=>Math.round(amt()*fee-amt()*pg-10000);
 const sec=(h,a,f)=>a.length?`<h4>${h}</h4><ul>${a.map((t,i)=>`<li><i class="i-${f(t,i)}"></i>${t}</li>`).join('')}</ul>`:'';
 const badge=st=>`<span class="st ${st}" style="--c:${SC[st]}">${ST[st]}</span>`,src=a=>`<details class="src-acc"><summary>근거 자료 ${a.length}건 보기</summary><ul class="src">${a.map(s=>`<li>${s}</li>`).join('')}</ul></details>`;
 const chkHtml=a=>a&&a.length?`<ul class="chk">${a.map(s=>`<li>${s}</li>`).join('')}</ul>`:'';
-const chkAcc=a=>a&&a.length?`<details class="chk-acc"><summary>세부 체크리스트 ${a.length}개</summary>${chkHtml(a)}</details>`:'';
 const taskLi=t=>`<div class="t"><i class="i-${t[0]}"></i>${t[1]}<small>${[ST[t[0]],t[3]>0&&t[3]<6&&DATES[t[3]][0],t[6]&&`<b>${t[6]}</b>`].filter(Boolean).join(' · ')}<br>${t[2]}</small><span class="goal"><b>얻을 정보:</b>${t[7]}</span>${chkHtml(t[8])}<button class="tag" data-go="${t[4]}">${NAME[t[4]]}</button></div>`;
 function sheet(html,id=''){
   sel=id;$('#body').innerHTML=html;if(!panel.open)panel.showModal();panel.scrollTop=0;mark();
