@@ -567,7 +567,7 @@ const costs = (q) => [['부품 금액', q.goods], [`배송비 (${q.shops}곳)`, 
 const QS = new URLSearchParams(location.search), TEST = QS.has('test'), STAFF = QS.has('staff');
 const LIVE = TEST || location.hostname === 'subniin.github.io';
 const COUNTER = 'https://abacus.jasoncameron.dev', NS = 'k4b796b9e33f138c8', STORE = TEST ? 'l2l-fb-test' : 'l2l-fb';
-const TALLY = { visit: '접속', open: '구매대행 창 열기', compare: '무료 비교·호환 체크', agent: '구매대행 + 세금계산서', bom: '우리 연구실 BOM 테스트' };
+const TALLY = { visit: '접속', open: '구매대행 창 열기', order: '구매대행 주문 요청', compare: '무료 비교·호환 체크', agent: '구매대행 + 세금계산서', bom: '우리 연구실 BOM 테스트' };
 // mine: 이 참여자가 이미 한 일(중복 방지), tally: 이 기기 누적, queue: 아직 서버에 못 보낸 것
 let FB = { mine: [], tally: {}, queue: [] }, sending = false;
 try { FB = { ...FB, ...JSON.parse(localStorage.getItem(STORE) || '{}') }; } catch { /* 저장소를 못 쓰면 메모리에만 둔다 */ }
@@ -632,11 +632,11 @@ function renderQuote(q) {
         `<div class="opt"><label class="pick"><input type="radio" name="${l.p.id}" value="${src}"${src === l.src ? ' checked' : ''}><b>${src}</b><b>${won(price * l.r.qty)}</b><span>배송비 ${won(SHIP)}</span><span>${md(arrival(days))} 도착</span></label><a class="visit" href="${VENDOR_URL[src]}" target="_blank" rel="noopener" title="${src} 바로가기" aria-label="${src} 바로가기, 새 창"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M10 6H6v12h12v-4"/></svg></a></div>`).join('')}</div><p class="check"><b>확인 필요</b> ${l.p.check.replace(/ 확인$/, '')}</p></div>`).join('')}</section></div>`;
 }
 function renderOrder() {
-  const q = calc(), done = FB.mine.includes('agent');
+  const q = calc(), done = FB.mine.includes('order');
   $('#order-body').innerHTML = `<p>여러 판매처 주문을 Lab2Lab이 대신 넣고 세금계산서 1장으로 정산합니다. 시연용 화면이라 실제 주문과 결제는 되지 않습니다.</p>
     <ul>${q.lines.map((l) => `<li><b>${l.p.name}</b><b>${won(l.sum)}</b><span>${l.src}, ${l.r.qty}개</span></li>`).join('')}</ul>
     <p class="sum"><span>총액 (배송비, 부가세 포함)</span><b>${won(q.total)}</b></p><p>대행 수수료는 아직 정해지지 않아 넣지 않았습니다.</p>
-    ${done ? '<p class="ok" role="status">구매대행을 써 보고 싶다는 의견을 기록했습니다. 실제 주문은 접수되지 않았습니다.</p><button class="btn" data-go="document">승인 문서 만들기</button>' : '<button class="btn" data-vote="agent">이 구성으로 주문 요청하기 (시연)</button>'}
+    ${done ? '<p class="ok" role="status">주문 요청을 시연으로 기록했습니다. 실제 주문은 접수되지 않았습니다.</p><button class="btn" data-go="document">승인 문서 만들기</button>' : '<button class="btn" data-vote="order">이 구성으로 주문 요청하기 (시연)</button>'}
     <button class="btn quiet" data-close>닫기</button>`;
 }
 function renderDoc(q) {
@@ -713,7 +713,7 @@ document.addEventListener('click', (e) => {
   if (d.go === 'feedback') scrollToEl('#fb');
   else if (d.go) { b.closest('dialog')?.close(); go(d.go); }
   else if (d.vote) { record(d.vote); renderVotes(); update(); if (b.closest('#order')) { renderOrder(); $('#order-body .btn').focus(); } }
-  else if ('order' in d) { record('open'); renderOrder(); $('#order').showModal(); }
+  else if ('order' in d) { record('open'); renderOrder(); $('#order').showModal(); $('#order').scrollTop = 0; }
   else if ('close' in d) b.closest('dialog').close();
   else if (d.ex) { S.title = $('#title').value = EXAMPLES[d.ex][1]; recommend(); }
   else if (d.mode) { S.mode = d.mode; S.pick = {}; update(); announce(); }
