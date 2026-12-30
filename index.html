@@ -56,6 +56,10 @@ h1:focus, h2:focus { outline: none; }
 .steps [aria-current] { color: var(--ink); }
 .steps [aria-current], .seg [aria-pressed=true] { background: #fff; box-shadow: 0 0 0 1px rgb(40 70 110 / .06), 0 3px 10px rgb(40 70 110 / .16); }
 .demo { font-size: 13px; color: var(--sub); }
+.bar .right { display: flex; align-items: center; gap: 10px; }
+.share { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 99px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.share:hover { background: rgb(255 255 255 / .9); }
+.share svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
 .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 32px; border-radius: 99px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), 0 8px 22px rgb(0 90 200 / .24); transition: transform .5s var(--ease), background-color .2s; }
 .btn:hover { background-color: #0068d1; }
@@ -82,7 +86,7 @@ h1:focus, h2:focus { outline: none; }
 #v-home h1 span { display: block; }
 #v-home .lead { margin: clamp(14px, 2.2vh, 22px) auto clamp(20px, 3vh, 30px); max-width: 30em; font-size: clamp(17px, .9rem + .6vw, 21px); line-height: 1.45; color: var(--sub); text-wrap: balance; }
 #v-home .btn { min-height: 58px; padding: 0 44px; font-size: 18px; }
-.shot { position: relative; flex: 1; width: min(1100px, 100%); min-height: 120px; margin: 12px 0; }
+.shot { position: relative; flex: 1; width: min(1100px, 100%); min-height: 100px; margin: 12px 0; }
 /* 그림 바탕은 배경과 섞는다(multiply) */
 .shot img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
 .flow { display: grid; grid-template-columns: repeat(3, 1fr); width: min(860px, 100% - 48px); padding: 20px 12px; }
@@ -98,7 +102,10 @@ h1:focus, h2:focus { outline: none; }
 .ask label { display: block; font-size: 14px; color: var(--sub); }
 .ask textarea { display: block; width: 100%; min-height: 84px; margin-top: 8px; border: 0; background: none; outline: none; resize: none; font-size: clamp(19px, 1rem + .9vw, 26px); font-weight: 700; letter-spacing: -.03em; line-height: 1.4; }
 .ask ::placeholder { color: var(--sub); opacity: 1; font-weight: 500; }
-.err { color: var(--warn); margin-bottom: 16px; font-size: 15px; }
+.err { color: var(--warn); margin-bottom: 12px; font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.chips button { min-height: 44px; padding: 0 18px; border-radius: 99px; background: rgb(255 255 255 / .8); box-shadow: 0 0 0 1px rgb(40 70 110 / .16); font-size: 15px; font-weight: 600; color: var(--blue-text); }
+.chips button:hover { background: #fff; }
 .scan { min-height: 50vh; display: flex; align-items: center; justify-content: center; font-size: clamp(26px, 1rem + 2vw, 40px); font-weight: 700; letter-spacing: -.035em; }
 .scan span { letter-spacing: 0; animation: dots 1.1s steps(4, jump-none) infinite; }
 @keyframes dots { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
@@ -121,6 +128,7 @@ h1:focus, h2:focus { outline: none; }
 .dock { position: fixed; z-index: 9; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom)); width: min(760px, 100% - 24px); margin: auto; min-height: 80px; padding: 0 13px 0 32px; border-radius: 99px; display: flex; align-items: center; justify-content: space-between; gap: 16px; animation: rise .55s var(--ease); }
 @keyframes rise { from { transform: translateY(130px); } }
 .dock small { display: block; font-size: 14px; color: var(--sub); }
+.dock .acts { display: flex; gap: 8px; }
 .dock b { font-size: 24px; letter-spacing: -.035em; line-height: 1.2; }
 
 /* 견적 */
@@ -137,7 +145,10 @@ h1:focus, h2:focus { outline: none; }
 .total dl { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgb(255 255 255 / .18); font-size: 15px; }
 .total dl div { display: flex; justify-content: space-between; padding: 4px 0; }
 .total dt { color: var(--sub); }
-.total .btn { width: 100%; margin-top: 24px; background-color: #0a84ff; }
+.total .btn { width: 100%; margin-top: 24px; padding: 0 12px; }
+.total .btn + .btn { margin-top: 10px; }
+.btn.white { background: #fff; color: var(--ink); }
+.btn.white:hover { background-color: #eaf3fd; }
 .shops { display: grid; gap: 20px; }
 .parts { padding: 28px 30px 8px; }
 .parts h2 { font-size: 23px; letter-spacing: -.03em; }
@@ -146,6 +157,7 @@ h1:focus, h2:focus { outline: none; }
 .part h3 { margin-bottom: 12px; font-size: 17px; letter-spacing: -.025em; line-height: 1.35; }
 .part h3 span { margin-left: 6px; font-size: 14px; font-weight: 400; color: var(--sub); }
 .picks { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+.opt { position: relative; display: grid; }
 .pick { position: relative; display: grid; padding: 13px 16px; border-radius: 16px; background: rgb(255 255 255 / .56); box-shadow: 0 0 0 1px rgb(40 70 110 / .14); font-size: 14px; color: var(--sub); cursor: pointer; }
 .pick:hover { background: #fff; }
 .pick:has(:checked) { background: #fff; box-shadow: inset 0 0 0 2px var(--blue); }
@@ -154,16 +166,11 @@ h1:focus, h2:focus { outline: none; }
 .pick b { font-weight: 600; color: var(--ink); }
 .pick b + b { margin-bottom: 4px; font-size: 18px; font-weight: 700; letter-spacing: -.03em; }
 .pick:has(:checked) b:first-of-type { color: var(--blue-text); }
-.shop { padding: 28px 30px; }
-.shop h2 { font-size: 23px; letter-spacing: -.03em; }
-.shop-h { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.shop .btn { min-height: 46px; padding: 0 22px; font-size: 15px; color: var(--blue-text); background: #fff; }
-.shop ul { margin: 18px 0; }
-.shop li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 20px; padding: 10px 0; }
-.shop li b { font-weight: 600; }
-.shop li span { font-size: 14px; color: var(--sub); }
-.shop li :nth-child(even) { text-align: right; }
-.shop p { display: flex; justify-content: space-between; padding-top: 16px; border-top: 1px solid rgb(40 70 110 / .14); font-weight: 700; }
+.visit { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: var(--blue-text); }
+.visit:hover { background: rgb(0 113 227 / .1); }
+.visit svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.part .check { margin-top: 10px; font-size: 14px; color: var(--sub); }
+.part .check b { color: var(--ink); font-weight: 600; }
 
 /* 승인 문서 */
 .fill { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; margin-top: 32px; }
@@ -174,6 +181,35 @@ h1:focus, h2:focus { outline: none; }
 .toast { min-height: 24px; margin: 10px 2px; font-size: 15px; color: var(--green); }
 .link { min-height: 44px; margin-top: 20px; font-weight: 500; color: var(--blue-text); }
 .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fb { margin-top: 32px; padding: 28px 30px; scroll-margin-top: 100px; }
+.fb h2, dialog h2 { font-size: 23px; letter-spacing: -.03em; line-height: 1.3; }
+.fb > p { margin-top: 4px; font-size: 14px; color: var(--sub); }
+.fb ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.fb li { display: grid; }
+.fb li button { position: relative; padding: 16px 44px 16px 18px; border-radius: 16px; text-align: left; text-wrap: balance; line-height: 1.4; font-weight: 600; background: rgb(255 255 255 / .7); box-shadow: 0 0 0 1px rgb(40 70 110 / .16); }
+.fb li button:hover { background: #fff; }
+.fb li button[aria-pressed=true] { background: #fff; box-shadow: inset 0 0 0 2px var(--blue); color: var(--blue-text); cursor: default; }
+.fb li button[aria-pressed=true]::after { content: '✓'; position: absolute; right: 18px; top: 15px; }
+.fb .done { min-height: 22px; margin-top: 14px; color: var(--green); }
+dialog { width: min(var(--dw, 480px), 100% - 32px); max-height: calc(100dvh - 32px); margin: auto; padding: 28px; border: 0; border-radius: 24px; color: var(--ink); background: #fff; box-shadow: 0 24px 80px rgb(8 16 32 / .32); overscroll-behavior: contain; }
+dialog::backdrop { background: rgb(12 20 34 / .45); }
+dialog p { margin-top: 8px; font-size: 15px; color: var(--sub); }
+dialog .btn { width: 100%; margin-top: 10px; min-height: 50px; }
+dialog .btn.quiet { background: #f1f4f8; box-shadow: none; }
+#qr { --dw: 380px; text-align: center; }
+#qr > svg { display: block; width: min(260px, 100%); margin: 12px auto 0; }
+#qr .url { margin-top: 0; font-weight: 600; color: var(--ink); }
+#staff { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--hair); text-align: left; font-size: 14px; }
+#staff summary { min-height: 44px; line-height: 44px; font-weight: 600; cursor: pointer; }
+#staff table { width: 100%; border-collapse: collapse; }
+#staff :is(th, td) { padding: 6px 0; border-bottom: 1px solid var(--hair); text-align: right; font-weight: 500; }
+#staff :is(th, td):first-child { text-align: left; }
+#order-body ul { margin-top: 18px; border-block: 1px solid var(--hair); padding: 8px 0; }
+#order-body li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding: 6px 0; font-size: 15px; }
+#order-body li span { grid-column: 1 / -1; font-size: 13px; color: var(--sub); }
+#order-body .sum { display: flex; justify-content: space-between; align-items: baseline; margin: 12px 0 4px; font-weight: 700; color: var(--ink); }
+#order-body .sum b { white-space: nowrap; font-size: 24px; letter-spacing: -.035em; }
+#order-body .ok { margin: 16px 0 6px; padding: 14px 16px; border-radius: 14px; background: #e9f6f1; color: var(--green); font-weight: 600; }
 .doc { background: #fff; font-size: 10.5pt; line-height: 1.5; }
 .doc header { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
 .doc h2 { font-size: 21pt; letter-spacing: -.04em; line-height: 1.2; }
@@ -215,14 +251,17 @@ h1:focus, h2:focus { outline: none; }
 @media screen and (max-width: 960px) {
   .quote { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
   .total { order: 0; position: static; }
+  .total .btn { display: none; } /* 하단 바에 같은 버튼이 있다 */
 }
 @media screen and (max-width: 760px) {
   .wrap { width: calc(100% - 40px); }
   .bar { padding-top: 12px; }
-  .bar .in { width: calc(100% - 24px); height: 56px; padding: 0 6px 0 18px; }
+  .bar .in { width: calc(100% - 24px); height: 56px; padding: 0 6px 0 18px; gap: 4px; }
+  .bar .right { gap: 0; }
+  body:not(.home) .share span { display: none; }
+  body:not(.home) .share { padding: 0; }
   .steps { gap: 0; }
-  .steps button { padding: 0 16px; }
-  .home .demo { padding-right: 12px; }
+  .steps button { padding: 0 14px; }
   #v-home.on { min-height: calc(100vh - 68px); min-height: calc(100dvh - 68px); }
   #v-home .lead { padding: 0 20px; }
   .shot { overflow: hidden; }
@@ -238,13 +277,21 @@ h1:focus, h2:focus { outline: none; }
   .bom .off .qty { display: none; }
   .dock { padding-left: 26px; }
   .dock .btn { padding: 0 24px; }
+  .dock.on-quote { display: grid; justify-content: stretch; gap: 10px; padding: 14px; border-radius: 28px; }
+  .dock.on-quote > div:first-child { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; padding: 0 8px; }
+  .dock.on-quote .acts { display: grid; grid-template-columns: 1fr 1fr; }
+  .dock.on-quote .btn { min-height: 48px; padding: 0 6px; font-size: clamp(13px, 3.9vw, 15px); letter-spacing: -.03em; }
+  #v-quote { padding-bottom: 176px; }
+  .fb { padding: 22px 20px; }
+  .fb ul { grid-template-columns: minmax(0, 1fr); }
+  dialog { padding: 24px 20px; }
   .head { gap: 20px; }
   .seg { display: flex; width: 100%; }
   .seg button { flex: 1; }
-  .shop { padding: 22px 20px; }
   .parts { padding: 22px 20px 4px; }
   .picks { grid-auto-flow: row; gap: 8px; }
-  .pick { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+  .pick { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding-right: 54px; }
+  .visit { top: 50%; right: 5px; transform: translateY(-50%); }
   .pick b + b { margin: 0; font-size: 16px; }
   .pick :nth-child(odd) { text-align: right; }
   .fill { gap: 12px; margin-top: 24px; }
@@ -271,6 +318,7 @@ h1:focus, h2:focus { outline: none; }
   .doc .calc { order: -1; font-size: 16px; }
   .doc .calc tr:last-child td { font-size: 18px; }
 }
+@media screen and (max-width: 350px) { body:not(.home) .share { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .btn { transform: none !important; }
@@ -285,7 +333,7 @@ h1:focus, h2:focus { outline: none; }
 @page { size: A4; margin: 12mm 14mm; }
 @media print {
   html, body { background: #fff; }
-  .sky, .bar, .dock, .noprint, .view:not(#v-document) { display: none !important; }
+  .sky, .bar, .dock, dialog, .noprint, .view:not(#v-document) { display: none !important; }
   #v-document { display: block !important; animation: none; padding: 0; width: auto; }
   .doc { min-width: 180mm; --sub: #6e6e73; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
@@ -297,12 +345,13 @@ h1:focus, h2:focus { outline: none; }
 <div class="bar">
   <nav class="in wrap" aria-label="진행 단계">
     <button class="logo" data-go="home" aria-label="Lab2Lab 처음 화면">Lab2Lab</button>
-    <ol class="steps" id="steps" hidden>
+    <ol class="steps" id="steps" hidden style="margin-left:auto">
       <li><button data-go="input">입력</button></li>
       <li><button data-go="quote">견적</button></li>
       <li><button data-go="document">문서</button></li>
     </ol>
-    <span class="demo" id="demo">시연용 목업</span>
+    <div class="right"><span class="demo" id="demo">시연용 목업</span>
+      <button class="share" id="share" aria-label="QR 공유"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 20h2"/></svg><span>QR 공유</span></button></div>
   </nav>
 </div>
 
@@ -329,13 +378,14 @@ h1:focus, h2:focus { outline: none; }
       <textarea id="title" data-f="title" maxlength="120" rows="2" placeholder="예: 실내 자율비행 드론 장애물 회피"></textarea>
     </div>
     <p class="err" id="err" role="alert" hidden></p>
+    <div class="chips" id="chips" role="group" aria-label="예시 주제" hidden></div>
     <button class="btn" id="recommend">AI 부품 추천 받기</button>
     <div id="result"></div>
   </section>
 
   <section class="view step wrap" id="v-quote">
     <div class="head">
-      <div><h1 tabindex="-1">판매처별 견적</h1><p class="topic" data-topic></p></div>
+      <div><h1 tabindex="-1">판매처별 견적</h1><p class="topic" data-topic></p><p class="demo">가격, 배송비, 도착일은 시연용 예시이며 실제와 다릅니다.</p></div>
       <div class="seg" role="group" aria-label="견적 기준"><button data-mode="fast">빠른 도착</button><button data-mode="cheap">낮은 가격</button></div>
     </div>
     <div class="quote" id="quote-body"></div>
@@ -353,14 +403,33 @@ h1:focus, h2:focus { outline: none; }
       <p class="toast" id="toast" role="status"></p>
     </div>
     <div class="stage" id="stage"><article class="doc" id="doc" aria-label="구매 승인 요청서"></article></div>
+    <section class="fb glass noprint" id="fb" aria-labelledby="fb-h">
+      <h2 id="fb-h">Lab2Lab, 어떻게 써 보고 싶나요?</h2>
+      <p>로그인 없이 누르면 바로 기록됩니다. 여러 개 골라도 되고, 이름이나 연구 주제는 보내지 않습니다.</p>
+      <ul>
+        <li><button data-vote="compare">무료 비교·호환 체크만 써보고 싶다</button></li>
+        <li><button data-vote="agent">일괄 구매대행 + 세금계산서 1장 정산까지 써보고 싶다</button></li>
+        <li><button data-vote="bom">실제 우리 연구실 BOM으로 테스트해보고 싶다</button></li>
+      </ul>
+      <p class="done" id="fb-done" role="status"></p>
+    </section>
     <button class="link noprint" id="reset">새 견적 시작</button>
   </section>
 </main>
 
 <aside class="dock dark" id="dock" aria-label="견적 요약" hidden>
   <div><small id="dock-n"></small><b id="dock-sum"></b></div>
-  <button class="btn" id="dock-go" data-go="quote">견적 보기</button>
+  <div class="acts"><button class="btn white" id="dock-order" data-order>일괄 구매대행 주문하기</button><button class="btn" id="dock-go" data-go="quote">견적 보기</button></div>
 </aside>
+<dialog id="order" aria-labelledby="order-h" closedby="any"><h2 id="order-h">일괄 구매대행 주문 요청</h2><div id="order-body"></div></dialog>
+<dialog id="qr" aria-labelledby="qr-h" closedby="any">
+  <h2 id="qr-h">휴대폰으로 열어 보기</h2>
+  <svg viewBox="0 0 37 37" role="img" aria-label="https://subniin.github.io/lab2lab/ QR 코드" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h37v37H0z"/><path fill="#1d1d1f" d="M4 4h7v1h-7zM15 4h5v1h-5zM21 4h3v1h-3zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM17 5h5v1h-5zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM22 6h2v1h-2zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM18 7h2v1h-2zM21 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h2v1h-2zM19 8h6v1h-6zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h2v1h-2zM22 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h3v1h-3zM21 12h1v1h-1zM24 12h1v1h-1zM26 12h5v1h-5zM5 13h2v1h-2zM8 13h2v1h-2zM11 13h2v1h-2zM14 13h2v1h-2zM17 13h3v1h-3zM21 13h8v1h-8zM32 13h1v1h-1zM9 14h4v1h-4zM14 14h1v1h-1zM17 14h5v1h-5zM25 14h2v1h-2zM8 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM18 16h1v1h-1zM21 16h3v1h-3zM29 16h2v1h-2zM6 17h2v1h-2zM9 17h1v1h-1zM16 17h1v1h-1zM21 17h8v1h-8zM32 17h1v1h-1zM5 18h3v1h-3zM10 18h1v1h-1zM12 18h3v1h-3zM16 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM25 18h2v1h-2zM29 18h2v1h-2zM5 19h1v1h-1zM7 19h2v1h-2zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM24 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h2v1h-2zM19 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM29 20h2v1h-2zM4 21h1v1h-1zM7 21h3v1h-3zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h3v1h-3zM20 21h9v1h-9zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h5v1h-5zM13 22h2v1h-2zM17 22h4v1h-4zM24 22h1v1h-1zM26 22h3v1h-3zM30 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h4v1h-4zM17 23h1v1h-1zM19 23h1v1h-1zM22 23h1v1h-1zM25 23h4v1h-4zM31 23h1v1h-1zM4 24h3v1h-3zM8 24h4v1h-4zM13 24h1v1h-1zM15 24h1v1h-1zM18 24h2v1h-2zM21 24h1v1h-1zM23 24h6v1h-6zM30 24h3v1h-3zM12 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h5v1h-5zM4 26h7v1h-7zM14 26h1v1h-1zM19 26h1v1h-1zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h3v1h-3zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h2v1h-2zM16 27h1v1h-1zM18 27h3v1h-3zM23 27h2v1h-2zM28 27h1v1h-1zM31 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h3v1h-3zM21 28h1v1h-1zM24 28h5v1h-5zM30 28h2v1h-2zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM22 29h4v1h-4zM27 29h1v1h-1zM29 29h4v1h-4zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h4v1h-4zM18 30h2v1h-2zM21 30h3v1h-3zM25 30h7v1h-7zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM17 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h2v1h-2zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h2v1h-2zM16 32h1v1h-1zM18 32h6v1h-6zM25 32h2v1h-2zM28 32h3v1h-3z"/></svg>
+  <p class="url">subniin.github.io/lab2lab</p>
+  <details id="staff" hidden><summary>인터뷰어용 집계</summary><table><thead><tr><th scope="col">항목</th><th scope="col">전체</th><th scope="col">이 기기</th></tr></thead><tbody id="tally"></tbody></table>
+    <p id="tally-note" role="status"></p><button class="btn quiet" id="next">다음 참여자 시작 (응답·입력 비우기)</button></details>
+  <form method="dialog"><button class="btn">닫기</button></form>
+</dialog>
 <p class="sr" id="live" aria-live="polite"></p>
 
 <script>
@@ -397,7 +466,8 @@ const PARTS = [
 const K = {
   drone: ['드론', '비행', 'uav', '쿼드', '무인기', '장애물', '회피'], farm: ['스마트팜', '농장', '온실', '토양', '작물', '재배', '관수', '저전력', '모니터링', 'iot'],
   wear: ['웨어러블', '햅틱', '보행', '착용', '벨트', '진동', '재활', '시각장애'], arm: ['로봇팔', '피킹', '그리퍼', '매니퓰레이터', '비전', '파지', '물체 인식'],
-  car: ['자율주행', '로봇카', '주행 로봇', '모바일 로봇', 'slam', '라이다', '지도 작성', '배송 로봇'], air: ['공기질', '실내 환경', '환기', '미세먼지', 'co2', '모니터링', 'iot'],
+  car: ['자율주행', '로봇카', '주행 로봇', '모바일 로봇', '이동로봇', '이동 로봇', '협력로봇', '협력 로봇', '경로계획', '경로 계획', 'rrt', 'slam', '라이다', '지도 작성', '배송 로봇'], air: ['공기질', '실내 환경', '환기', '미세먼지', 'co2', '모니터링', 'iot'],
+  see: ['깊이 순서', '깊이 추정', '깊이 카메라', '컴퓨터 비전', '영상 처리', '인간 로봇', '인간-로봇', 'hri'],
 };
 // 여러 분야에 두루 나오는 단어. 이것만 겹치면 비슷한 연구로 보지 않는다.
 const WEAK = ['진동', '벨트', '보행', '착용', '자세', '비전', '물체 인식', '모니터링', 'iot', '저전력', '장애물', '회피', '비행', '위치', '지도 작성', '건물', '실험실', '강의실', '딥러닝', '강화학습', '태양광', '힘 제어', '군집', '편대', '재활', '차선', '온습도'];
@@ -419,6 +489,7 @@ const DB = [
   [K.arm, { servo: 6, pwm: 1, jetson: 1 }], // 저가형 6축 로봇팔 제어
   [[...K.arm, '힘 제어'], { servo: 6, pwm: 1, fsr: 2, depth: 1 }], // 그리퍼 힘 제어 실험
   [[...K.arm, '딥러닝', '강화학습'], { jetson: 1, depth: 1, servo: 6, pwm: 1, fsr: 2 }], // 학습 기반 파지 재현
+  [K.see, { jetson: 1, depth: 1 }], // 깊이 카메라 장면 인식
   [K.car, { pi: 1, lidar: 1, driver: 1, motor: 2, imu: 1 }], // 라이다 실내 지도 작성
   [K.car, { pi: 1, lidar: 1, driver: 2, motor: 4, tof: 2 }], // 소형 배송 로봇 주행
   [[...K.car, '차선'], { pi: 1, driver: 1, motor: 2, imu: 1 }], // 차선 추종 로봇카
@@ -428,6 +499,7 @@ const DB = [
 ];
 const SHIP = 3000, VAT = .1, MAXQ = 99;
 const VENDOR_URL = { '디바이스마트': 'https://www.devicemart.co.kr/', '판다파츠': 'https://pandaparts.co.kr/', 'Digi-Key': 'https://www.digikey.kr/', 'Mouser': 'https://www.mouser.kr/' };
+const EXAMPLES = [['드론', '실내 자율비행 드론 장애물 회피'], ['이동로봇', '이동로봇 실내 지도 작성과 경로계획'], ['로봇팔', '깊이 카메라 기반 로봇팔 물체 피킹'], ['컴퓨터 비전', '깊이 카메라를 이용한 깊이 추정'], ['웨어러블', '시각장애인 보행 안내 햅틱 벨트'], ['스마트팜', '저전력 스마트팜 토양 모니터링'], ['공기질', '강의실 공기질 측정과 환기 알림']];
 const VIEWS = ['home', 'input', 'quote', 'document'];
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
@@ -466,7 +538,7 @@ const mdw = (d) => `${md(d)} ${'일월화수목금토'[d.getDay()]}요일`;
 
 /* ===== 상태 ===== */
 const blank = () => ({ title: '', text: '', rows: [], mode: 'fast', pick: {}, who: '', prof: '' });
-let S = blank(), view = 'home', scan = 0;
+let S = blank(), view = 'home', scan = 0, fbSeen = false;
 try { S = { ...S, ...JSON.parse(sessionStorage.getItem('lab2lab-v3') || '{}') }; } catch { /* 저장소를 못 쓰면 새로 시작 */ }
 const save = () => { try { sessionStorage.setItem('lab2lab-v3', JSON.stringify(S)); } catch { /* 저장 없이도 동작 */ } };
 const topic = () => S.title.trim().replace(/\s+/g, ' ');
@@ -483,12 +555,59 @@ function calc() {
     const p = PARTS.find((x) => x.id === r.id), [src, price, days] = p.buy.find(([s]) => s === S.pick[p.id]) || preset(p, S.mode);
     return { r, p, src, price, sum: price * r.qty, date: arrival(days) };
   });
-  const add = (list) => list.reduce((a, l) => a + l.sum, 0);
-  const shops = [...new Set(lines.map((l) => l.src))].map((src) => { const list = lines.filter((l) => l.src === src); return { src, list, sum: add(list) }; });
-  const goods = add(lines), ship = shops.length * SHIP, vat = Math.round((goods + ship) * VAT);
+  const shops = new Set(lines.map((l) => l.src)).size;
+  const goods = lines.reduce((a, l) => a + l.sum, 0), ship = shops * SHIP, vat = Math.round((goods + ship) * VAT);
   return { lines, shops, goods, ship, vat, total: goods + ship + vat, last: new Date(Math.max(...lines.map((l) => l.date))) };
 }
-const costs = (q) => [['부품 금액', q.goods], [`배송비 (${q.shops.length}곳)`, q.ship], ['부가세 10%', q.vat]];
+const costs = (q) => [['부품 금액', q.goods], [`배송비 (${q.shops}곳)`, q.ship], ['부가세 10%', q.vat]];
+
+/* ===== 관심 지점과 접속 카운터 =====
+   공개 주소에서만 서버(Abacus)에 숫자를 1씩 더한다. 연구 주제나 이름은 보내지 않는다.
+   ?test 는 연습용 키를 쓰고, ?staff 는 QR 창에 인터뷰어용 집계를 보여 준다. */
+const QS = new URLSearchParams(location.search), TEST = QS.has('test'), STAFF = QS.has('staff');
+const LIVE = TEST || location.hostname === 'subniin.github.io';
+const COUNTER = 'https://abacus.jasoncameron.dev', NS = 'k4b796b9e33f138c8', STORE = TEST ? 'l2l-fb-test' : 'l2l-fb';
+const TALLY = { visit: '접속', open: '구매대행 창 열기', compare: '무료 비교·호환 체크', agent: '구매대행 + 세금계산서', bom: '우리 연구실 BOM 테스트' };
+// mine: 이 참여자가 이미 한 일(중복 방지), tally: 이 기기 누적, queue: 아직 서버에 못 보낸 것
+let FB = { mine: [], tally: {}, queue: [] }, sending = false;
+try { FB = { ...FB, ...JSON.parse(localStorage.getItem(STORE) || '{}') }; } catch { /* 저장소를 못 쓰면 메모리에만 둔다 */ }
+const saveFB = () => { try { localStorage.setItem(STORE, JSON.stringify(FB)); } catch { /* 저장 없이도 동작 */ } };
+async function counter(action, key) {
+  const res = await fetch(`${COUNTER}/${action}/${NS}/${TEST ? 'test-' : ''}${key}`, { signal: AbortSignal.timeout(6000), cache: 'no-store', referrerPolicy: 'no-referrer', keepalive: true });
+  if (!res.ok) throw new Error(res.status);
+  return (await res.json()).value;
+}
+// 실패하면 queue에 남겨 두고, 다음 접속이나 다음 클릭 때 다시 보낸다.
+async function flush() {
+  if (!LIVE || sending || !navigator.onLine) return;
+  sending = true;
+  try { while (FB.queue.length) { await counter('hit', FB.queue[0]); FB.queue.shift(); saveFB(); } } catch { /* 다음 기회에 */ }
+  sending = false;
+}
+function record(key) {
+  if (FB.mine.includes(key)) return;
+  FB.mine.push(key); FB.tally[key] = (FB.tally[key] || 0) + 1;
+  if (LIVE) FB.queue.push(key);
+  saveFB(); flush();
+}
+const voted = () => ['compare', 'agent', 'bom'].some((k) => FB.mine.includes(k));
+function renderVotes() {
+  $$('#fb [data-vote]').forEach((b) => b.setAttribute('aria-pressed', FB.mine.includes(b.dataset.vote)));
+  $('#fb-done').textContent = voted() ? '의견을 기록했습니다. 고맙습니다.' : '';
+}
+async function renderTally() {
+  const rows = (all) => { $('#tally').innerHTML = Object.keys(TALLY).map((k, i) => `<tr><td>${TALLY[k]}</td><td>${all[i] ?? '–'}</td><td>${FB.tally[k] || 0}</td></tr>`).join(''); };
+  rows([]);
+  $('#tally-note').textContent = LIVE ? '전체 집계를 불러오는 중입니다.' : '전체 집계는 공개 주소에서만 됩니다.';
+  if (!LIVE) return;
+  let all = [];
+  try { // 첫 조회가 실패하면 나머지는 보내지 않는다
+    const [first, ...rest] = Object.keys(TALLY);
+    if (navigator.onLine) all = await Promise.all([await counter('get', first), ...rest.map((k) => counter('get', k))]);
+  } catch { /* 아래에서 안내한다 */ }
+  rows(all);
+  $('#tally-note').textContent = (all.length ? '참고용 숫자입니다. 기기마다 항목별로 한 번만 셉니다.' : '전체 집계를 불러오지 못했습니다. 이 기기 숫자만 정확합니다.') + (FB.queue.length ? ` 아직 보내지 못한 기록 ${FB.queue.length}건.` : '') + (TEST ? ' (연습용 집계)' : '');
+}
 
 /* ===== 화면 ===== */
 function renderResult(q) {
@@ -507,13 +626,18 @@ function renderResult(q) {
 function renderQuote(q) {
   $('#quote-body').innerHTML = `<div class="total dark"><small>총액 (배송비, 부가세 포함)</small><div class="big">${won(q.total)}</div><p class="date">${mdw(q.last)}까지 모두 도착</p>
       <dl>${costs(q).map(([a, b]) => `<div><dt>${a}</dt><dd>${won(b)}</dd></div>`).join('')}</dl>
-      <button class="btn" data-go="document">승인 문서 만들기</button></div>
+      <button class="btn" data-go="document">승인 문서 만들기</button><button class="btn white" data-order>일괄 구매대행 주문하기</button></div>
     <div class="shops"><section class="parts glass"><h2>부품별 판매처</h2><p>판매처를 눌러 바꿀 수 있습니다. 가격은 수량을 곱한 부가세 별도 금액이고, 배송비는 판매처마다 한 번만 더합니다.</p>
       ${q.lines.map((l) => `<div class="part" role="radiogroup" aria-labelledby="p-${l.p.id}"><h3 id="p-${l.p.id}">${l.p.name}<span>${l.r.qty}개</span></h3><div class="picks">${l.p.buy.map(([src, price, days]) =>
-        `<label class="pick"><input type="radio" name="${l.p.id}" value="${src}"${src === l.src ? ' checked' : ''}><b>${src}</b><b>${won(price * l.r.qty)}</b><span>배송비 ${won(SHIP)}</span><span>${md(arrival(days))} 도착</span></label>`).join('')}</div></div>`).join('')}</section>
-    ${q.shops.map((s) => `<section class="shop glass"><div class="shop-h"><h2>${s.src}</h2><a class="btn quiet" href="${VENDOR_URL[s.src]}" target="_blank" rel="noopener" aria-label="${s.src} 바로가기, 새 창">바로가기 ↗</a></div>
-      <ul>${s.list.map((l) => `<li><b>${l.p.name}</b><b>${won(l.sum)}</b><span>${l.r.qty}개</span><span>${md(l.date)} 도착</span></li>`).join('')}</ul><p><span>소계</span><span>${won(s.sum)}</span></p></section>`).join('')}
-      <small class="demo">가격과 도착일은 시연용 예시입니다.</small></div>`;
+        `<div class="opt"><label class="pick"><input type="radio" name="${l.p.id}" value="${src}"${src === l.src ? ' checked' : ''}><b>${src}</b><b>${won(price * l.r.qty)}</b><span>배송비 ${won(SHIP)}</span><span>${md(arrival(days))} 도착</span></label><a class="visit" href="${VENDOR_URL[src]}" target="_blank" rel="noopener" title="${src} 바로가기" aria-label="${src} 바로가기, 새 창"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M10 6H6v12h12v-4"/></svg></a></div>`).join('')}</div><p class="check"><b>확인 필요</b> ${l.p.check.replace(/ 확인$/, '')}</p></div>`).join('')}</section></div>`;
+}
+function renderOrder() {
+  const q = calc(), done = FB.mine.includes('agent');
+  $('#order-body').innerHTML = `<p>여러 판매처 주문을 Lab2Lab이 대신 넣고 세금계산서 1장으로 정산합니다. 시연용 화면이라 실제 주문과 결제는 되지 않습니다.</p>
+    <ul>${q.lines.map((l) => `<li><b>${l.p.name}</b><b>${won(l.sum)}</b><span>${l.src}, ${l.r.qty}개</span></li>`).join('')}</ul>
+    <p class="sum"><span>총액 (배송비, 부가세 포함)</span><b>${won(q.total)}</b></p><p>대행 수수료는 아직 정해지지 않아 넣지 않았습니다.</p>
+    ${done ? '<p class="ok" role="status">구매대행을 써 보고 싶다는 의견을 기록했습니다. 실제 주문은 접수되지 않았습니다.</p><button class="btn" data-go="document">승인 문서 만들기</button>' : '<button class="btn" data-vote="agent">이 구성으로 주문 요청하기 (시연)</button>'}
+    <button class="btn quiet" data-close>닫기</button>`;
 }
 function renderDoc(q) {
   $('#doc').innerHTML = `
@@ -525,7 +649,7 @@ function renderDoc(q) {
       <tbody>${q.lines.map((l) => `<tr><td>${l.p.name}<small>${l.p.use}, ${evidence(l.r)}</small></td><td><a href="${VENDOR_URL[l.src]}" target="_blank" rel="noopener">${l.src}</a></td><td class="n">${l.r.qty}개</td><td class="n d">${won(l.price)}</td><td class="n">${won(l.sum)}</td></tr>`).join('')}</tbody></table>
     <div class="end"><div><h3>주문 전 확인</h3><ul>${q.lines.map((l) => `<li>${l.p.name}: ${l.p.check}</li>`).join('')}</ul></div>
       <table class="calc">${[...costs(q), ['합계', q.total]].map(([a, b]) => `<tr><td>${a}</td><td>${won(b)}</td></tr>`).join('')}</table></div>
-    <footer>추천, 가격, 판매처, 도착일은 시연용 예시이며 실제 견적서로 쓸 수 없습니다.</footer>`;
+    <footer>추천, 가격, 판매처, 도착일은 시연용 예시입니다. 학교 공식 서식이 아니며 실제 견적서로 쓸 수 없습니다.</footer>`;
 }
 const summary = (q) => [`[구매 승인 요청] ${topic()}`, '', `총액: ${won(q.total)} (배송비, 부가세 포함)`, `도착: ${mdw(q.last)}까지 모두 도착`, '',
   ...q.lines.map((l, i) => `${i + 1}. ${l.p.name} ${l.r.qty}개, ${won(l.sum)}, ${l.src} (${VENDOR_URL[l.src]})`), '', '검토 후 승인 부탁드립니다.', '(시연용 예시 데이터)'].join('\n');
@@ -536,14 +660,15 @@ function update() {
   save();
   const q = calc(), ready = current() && q.lines.length > 0;
   renderResult(q);
-  if (ready) { renderQuote(q); renderDoc(q); $('#dock-n').textContent = view === 'quote' ? `${md(q.last)}까지 모두 도착` : `부품 ${q.lines.length}종, 부가세 포함`; $('#dock-sum').textContent = won(q.total); }
+  if (ready) { renderQuote(q); renderDoc(q); $('#dock-n').textContent = view === 'document' ? '로그인 없이 한 번만 누르면 됩니다' : view === 'quote' ? `${md(q.last)}까지 모두 도착` : `부품 ${q.lines.length}종, 부가세 포함`; $('#dock-sum').textContent = view === 'document' ? '써 보니 어땠나요?' : won(q.total); }
   $('[data-topic]').textContent = topic();
   $$('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', q.lines.every((l) => l.src === preset(l.p, b.dataset.mode)[0])));
   $$('#steps button').forEach((b) => { b.disabled = b.dataset.go !== 'input' && !ready; });
-  const onQuote = view === 'quote';
-  $('#dock').hidden = !(onQuote || view === 'input') || !ready || scan > 0;
+  const onQuote = view === 'quote', onDoc = view === 'document';
+  $('#dock').hidden = !(onQuote || view === 'input' || (onDoc && !voted() && !fbSeen)) || !ready || scan > 0;
+  $('#dock-order').hidden = !onQuote;
   $('#dock').classList.toggle('on-quote', onQuote); // 넓은 화면의 견적에는 총액 카드가 늘 보이므로 숨긴다
-  $('#dock-go').dataset.go = onQuote ? 'document' : 'quote'; $('#dock-go').textContent = onQuote ? '문서 만들기' : '견적 보기';
+  $('#dock-go').dataset.go = onQuote ? 'document' : onDoc ? 'feedback' : 'quote'; $('#dock-go').textContent = onQuote ? '승인 문서 만들기' : onDoc ? '의견 남기기' : '견적 보기';
   return ready;
 }
 function stopScan() { clearTimeout(scan); scan = 0; $('#recommend').disabled = false; }
@@ -563,12 +688,13 @@ function show(name, focus = true) {
   if (focus) $(`#v-${name} h1`).focus({ preventScroll: true });
 }
 const go = (name) => { if (location.hash === '#' + name) show(name); else location.hash = name; };
-const fail = (msg) => { $('#err').textContent = msg; $('#err').hidden = !msg; };
-const toResult = () => $('#result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+const fail = (msg) => { $('#err').textContent = msg; $('#err').hidden = $('#chips').hidden = !msg; };
+const scrollToEl = (s) => $(s).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+const toResult = () => scrollToEl('#result');
 
 function recommend() {
   const text = topic(), studies = findStudies(text);
-  fail(!text ? '연구 주제를 적어 주세요.' : studies.length ? '' : '예시 데이터에 없는 주제입니다. 드론, 스마트팜, 웨어러블, 로봇팔, 자율주행, 공기질 중 하나를 넣어 보세요.');
+  fail(!text ? '연구 주제를 적거나 예시를 골라 주세요.' : studies.length ? '' : '시연용 데이터에 아직 없는 주제입니다. 가까운 예시를 골라 주세요.');
   if (!studies.length) return $('#title').focus();
   $('#recommend').disabled = true; $('#dock').hidden = true;
   $('#result').innerHTML = '<div class="scan" role="status">분석 중<span>...</span></div>';
@@ -584,7 +710,12 @@ const announce = () => { const q = calc(); $('#live').textContent = `총액 ${wo
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
-  if (d.go) go(d.go);
+  if (d.go === 'feedback') scrollToEl('#fb');
+  else if (d.go) { b.closest('dialog')?.close(); go(d.go); }
+  else if (d.vote) { record(d.vote); renderVotes(); update(); if (b.closest('#order')) { renderOrder(); $('#order-body .btn').focus(); } }
+  else if ('order' in d) { record('open'); renderOrder(); $('#order').showModal(); }
+  else if ('close' in d) b.closest('dialog').close();
+  else if (d.ex) { S.title = $('#title').value = EXAMPLES[d.ex][1]; recommend(); }
   else if (d.mode) { S.mode = d.mode; S.pick = {}; update(); announce(); }
   else if (d.q) { const r = S.rows[d.i]; r.qty = Math.min(MAXQ, Math.max(1, r.qty + Number(d.q))); update(); $(`[data-q="${d.q}"][data-i="${d.i}"]`).focus({ preventScroll: true }); }
 });
@@ -606,6 +737,15 @@ $('#copy').onclick = async () => {
   try { await navigator.clipboard.writeText(summary(calc())); } catch { msg = '복사하지 못했습니다. 브라우저의 클립보드 권한을 확인해 주세요.'; }
   $('#toast').textContent = msg; clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('#toast').textContent = ''; }, 4000);
 };
+$('#chips').innerHTML = EXAMPLES.map(([name], i) => `<button data-ex="${i}">${name}</button>`).join('');
+$('#staff').hidden = !STAFF;
+$('#share').onclick = () => { $('#staff').open = false; $('#qr').showModal(); };
+$('#staff').ontoggle = (e) => { if (e.target.open) renderTally(); };
+$('#next').onclick = () => { FB.mine = []; record('visit'); renderVotes(); S = blank(); fail(''); $('#qr').close(); go('home'); };
+new IntersectionObserver(([e]) => { fbSeen = e.isIntersecting; if (view === 'document') update(); }).observe($('#fb'));
+addEventListener('online', flush);
+renderVotes();
+if (STAFF) flush(); else { record('visit'); flush(); }
 addEventListener('popstate', () => show(location.hash.slice(1)));
 addEventListener('resize', () => { if (view === 'document') fitDoc(); });
 show(location.hash.slice(1), false);
