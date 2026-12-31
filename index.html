@@ -178,7 +178,7 @@ h1:focus, h2:focus { outline: none; }
 .quote { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; margin-top: 40px; }
 .total { order: 1; position: sticky; top: 100px; padding: 32px 28px 28px; border-radius: 28px; }
 .total small { font-size: 14px; color: var(--sub); }
-.total .big { font-size: 44px; font-weight: 700; letter-spacing: -.05em; line-height: 1.15; white-space: nowrap; }
+.total .big { font-size: min(44px, 12vw); font-weight: 700; letter-spacing: -.05em; line-height: 1.15; white-space: nowrap; }
 .total .date { margin-top: 6px; font-weight: 600; }
 .fit { display: grid; gap: 6px; margin-top: 16px; font-size: 14px; }
 .fit li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; padding: 8px 12px; border-radius: 12px; }
@@ -197,6 +197,14 @@ h1:focus, h2:focus { outline: none; }
 .parts { padding: 28px 30px 8px; }
 .parts h2 { font-size: 23px; letter-spacing: -.03em; }
 .parts > p { margin: 4px 0 14px; font-size: 14px; color: var(--sub); }
+.ship { padding-bottom: 22px; }
+.ship ul { margin-top: 8px; }
+.ship li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 12px 0; border-bottom: 1px solid rgb(40 70 110 / .14); }
+.ship :is(li span, small) { grid-column: 1 / -1; font-size: 14px; color: var(--sub); }
+.ship small { font-size: 13px; }
+.ship em { font-style: normal; font-weight: 600; color: var(--blue-text); }
+.ship > p { margin: 12px 0 0; font-size: 13px; }
+.total .tax { margin-top: 10px; font-size: 13px; color: var(--sub); }
 .part { padding: 18px 0 20px; border-top: 1px solid rgb(40 70 110 / .14); }
 .part h3 { margin-bottom: 12px; font-size: 17px; letter-spacing: -.025em; line-height: 1.35; }
 .part h3 span { margin-left: 6px; font-size: 14px; font-weight: 400; color: var(--sub); }
@@ -649,7 +657,17 @@ const DB = [
   [[...K.air, '건물'], { esp32: 4, co2: 4, env: 4, lora: 4 }], // 건물 공기질 무선 센서망
   [[...K.air, '온습도', '실험실'], { esp32: 2, env: 2 }], // 실험실 온습도 기록 장치
 ];
-const SHIP = 3000, VAT = .1, MAXQ = 99;
+/* 판매처별 배송 정책. 근거: 02_기획_리서치/판매처별_배송비_할인정책_조사.md 7장
+   fee와 free는 상품가와 같은 부가세 별도 금액이고, shown은 판매처가 안내하는 금액이다. fee가 null이면 확인하지 못한 값이므로 0원으로 바꾸지 않는다. */
+const CHECKED = '2027-01-01';
+const POLICY = {
+  '디바이스마트': { fee: 2700 / 1.1, shown: 2700, free: 60000, rule: '기본 2,700원, 66,000원 이상 무료 (부가세 포함 금액)' },
+  '판다파츠': { fee: null, free: 50000, rule: '50,000원 이상 무료. 그 미만의 배송비와 부가세 기준은 확인 필요' },
+  'Digi-Key': { fee: 20000, shown: 20000, free: 60000, rule: '기본 20,000원, 60,000원 이상 무료. 관세·부가세는 수령할 때 별도, 도착일은 통관에 따라 변동' },
+  'Mouser': { fee: 44000, shown: 44000, free: 60000, rule: '기본 44,000원(장바구니에서 확인), 대부분 60,000원 이상 무료. 관세·부가세는 수령할 때 별도, 도착일 확인 필요. 학교 등록 시 교육 할인 (할인율 비공개)' },
+  [OWN]: { fee: 2700 / 1.1, shown: 2700, free: 60000, rule: '출시 예정이라 배송 정책을 정하기 전입니다. 디바이스마트와 같다고 가정한 예시 금액' },
+};
+const VAT = .1, MAXQ = 99;
 const VENDOR_URL = { '디바이스마트': 'https://www.devicemart.co.kr/', '판다파츠': 'https://pandaparts.co.kr/', 'Digi-Key': 'https://www.digikey.kr/', 'Mouser': 'https://www.mouser.kr/' };
 const ABROAD = ['Digi-Key', 'Mouser'];
 const EXAMPLES = [['드론', '실내 자율비행 드론 장애물 회피'], ['이동로봇 경로계획', '이동로봇 실내 지도 작성과 경로계획'], ['로봇팔', '깊이 카메라 기반 로봇팔 물체 피킹'], ['HRI·컴퓨터 비전', '인간-로봇 상호작용(HRI)을 위한 깊이 추정'], ['웨어러블', '시각장애인 보행 안내 햅틱 벨트'], ['스마트팜', '저전력 스마트팜 토양 모니터링'], ['공기질', '강의실 공기질 측정과 환기 알림']];
@@ -698,19 +716,47 @@ const topic = () => S.title.trim().replace(/\s+/g, ' ');
 const current = () => S.rows.length > 0 && S.text === topic(); // 추천 뒤에 주제를 고치면 다시 추천받는다
 const evidence = (r) => `비슷한 연구 ${r.of}건 중 ${r.used}건에서 사용`;
 
-// 일괄 기준(추천은 Lab2Lab 공급과 국내 판매처 우선, 빠른 도착, 낮은 가격)으로 고른 판매처. 부품마다 직접 고른 S.pick이 있으면 그쪽이 먼저다.
-function preset(p, mode) {
-  const rank = mode === 'cheap' ? ([, price]) => price : mode === 'pick' ? ([src]) => [OWN, '디바이스마트', '판다파츠', 'Digi-Key', 'Mouser'].indexOf(src) : ([, price, days]) => days * 1e9 + price;
-  return p.buy.reduce((a, b) => (rank(b) < rank(a) ? b : a));
+// 판매처 한 곳의 배송비. 소계가 무료 기준을 넘으면 0원, 금액을 모르면 null.
+const feeOf = (src, sub) => (sub >= POLICY[src].free ? 0 : POLICY[src].fee);
+/* 탭별 추천 조합. 가능한 판매처 조합을 모두 계산해 고른다.
+   cheap: 총액 최소 / fast: 도착일 최소, 같으면 총액 최소 / pick: 총액 50%, 도착 30%, 판매처 수 20% 점수 최대(마감을 넘기는 조합은 뒤로)
+   배송비를 모르는 조합은 총액을 확정할 수 없어 뒤로 미룬다. */
+// ponytail: 전수 계산이라 부품이 10종을 크게 넘으면 느려진다. 지금 예시는 최대 수천 조합이다.
+let memo = { key: '' };
+function combos() {
+  const rows = S.rows.filter((r) => r.on), key = JSON.stringify([rows.map((r) => [r.id, r.qty]), S.due, iso(new Date())]);
+  if (memo.key === key) return memo;
+  const parts = rows.map((r) => ({ id: r.id, buy: PARTS.find((x) => x.id === r.id).buy.map(([src, price, days]) => [src, price * r.qty, days]) }));
+  const best = (rank) => {
+    const sub = {}, chosen = []; let top = null;
+    (function walk(i, days) {
+      if (i < parts.length) {
+        for (const [src, sum, d] of parts[i].buy) { chosen[i] = src; sub[src] = (sub[src] || 0) + sum; walk(i + 1, Math.max(days, d)); sub[src] -= sum; }
+        return;
+      }
+      const c = { cost: 0, unknown: 0, shops: 0, days };
+      for (const src in sub) if (sub[src]) { const fee = feeOf(src, sub[src]); c.shops++; c.cost += sub[src] + (fee || 0); if (fee === null) c.unknown++; }
+      const r = rank(c), at = top ? r.findIndex((v, k) => v !== top.r[k]) : 0;
+      if (!top || (at >= 0 && r[at] < top.r[at])) top = { ...c, r, pick: Object.fromEntries(parts.map((p, k) => [p.id, chosen[k]])) };
+    })(0, 0);
+    return top;
+  };
+  const late = {}, isLate = (d) => (late[d] ??= S.due && arrival(d) > new Date(S.due + 'T00:00') ? 1 : 0);
+  const cheap = best((c) => [c.unknown, c.cost, c.days, c.shops]), fast = best((c) => [c.days, c.unknown, c.cost, c.shops]);
+  const pick = best((c) => [c.unknown, isLate(c.days), -(.5 * cheap.cost / c.cost + .3 * fast.days / c.days + .2 / c.shops)]);
+  return (memo = { key, cheap: cheap.pick, fast: fast.pick, pick: pick.pick });
 }
+// 부품마다 직접 고른 판매처(pick)가 있으면 추천 조합보다 먼저다.
 function calc(mode = S.mode, pick = S.pick) {
-  const lines = S.rows.filter((r) => r.on).map((r) => {
-    const p = PARTS.find((x) => x.id === r.id), [src, price, days] = p.buy.find(([s]) => s === pick[p.id]) || preset(p, mode);
+  const on = S.rows.filter((r) => r.on), base = on.length ? combos()[mode] : {};
+  const lines = on.map((r) => {
+    const p = PARTS.find((x) => x.id === r.id), [src, price, days] = p.buy.find(([s]) => s === pick[p.id]) || p.buy.find(([s]) => s === base[p.id]);
     return { r, p, src, price, sum: price * r.qty, date: arrival(days) };
   });
-  const shops = new Set(lines.map((l) => l.src)).size;
-  const goods = lines.reduce((a, l) => a + l.sum, 0), ship = shops * SHIP, vat = Math.round((goods + ship) * VAT);
-  return { lines, shops, goods, ship, vat, total: goods + ship + vat, last: new Date(Math.max(...lines.map((l) => l.date))) };
+  const vendors = [...new Set(lines.map((l) => l.src))].map((src) => { const sub = lines.reduce((a, l) => a + (l.src === src ? l.sum : 0), 0); return { src, sub, fee: feeOf(src, sub), left: Math.max(0, POLICY[src].free - sub) }; });
+  const add = (list) => list.reduce((a, v) => a + v.sub + (v.fee || 0), 0), goods = lines.reduce((a, l) => a + l.sum, 0), ship = add(vendors) - goods;
+  const vat = Math.round(add(vendors.filter((v) => !ABROAD.includes(v.src))) * VAT), taxAbroad = Math.round(add(vendors.filter((v) => ABROAD.includes(v.src))) * VAT);
+  return { lines, vendors, shops: vendors.length, goods, ship, vat, taxAbroad, unknown: vendors.some((v) => v.fee === null), total: Math.round(goods + ship + vat + taxAbroad), last: new Date(Math.max(...lines.map((l) => l.date))) };
 }
 // 예산과 마감일은 적었을 때만 견적과 비교한다. note는 문서에, short는 하단 바에 쓴다.
 function fits(q) {
@@ -725,7 +771,9 @@ function fits(q) {
   }
   return list;
 }
-const costs = (q) => [['부품 금액', q.goods], [`배송비 (${q.shops}곳)`, q.ship], ['부가세 10%', q.vat]];
+const costs = (q) => [['부품 금액', won(q.goods)], [`배송비 (${q.shops}곳)`, q.unknown ? (q.ship ? `${won(q.ship)} + 확인 필요` : '확인 필요') : won(q.ship)], ...(q.vat ? [['부가세 10%', won(q.vat)]] : []), ...(q.taxAbroad ? [['해외 부가세 예상', won(q.taxAbroad)]] : [])];
+// 총액에 무엇이 들어 있는지. 견적, 주문 창, 3단계 서류, 복사 요약이 함께 쓴다.
+const scope = (q) => '배송비, 부가세 포함' + (q.taxAbroad ? ', 관세 별도' : '') + (q.unknown ? ', 판다파츠 배송비 확인 필요' : '');
 
 /* ===== 관심 지점과 접속 카운터 =====
    공개 주소에서만 서버(Abacus)에 숫자를 1씩 더한다. 연구 주제나 이름은 보내지 않는다.
@@ -790,31 +838,41 @@ function renderResult(q) {
       <div class="qty"><button data-q="-1" data-i="${i}" aria-label="${p.name} 수량 줄이기">−</button><output>${r.qty}</output><button data-q="1" data-i="${i}" aria-label="${p.name} 수량 늘리기">+</button></div></li>`;
     }).join('')}</ul></div>`;
 }
-// 추천 조합이 빠른 도착 조합과 얼마나 다른지 실제로 계산해서 적는다.
+// 탭이 조합을 고른 기준과, 다른 방법으로 골랐을 때와의 차이를 실제로 계산해서 적는다.
 function modeNote(q) {
-  if (S.mode !== 'pick' || Object.keys(S.pick).length) return '';
-  const fast = calc('fast', {}), days = Math.round((fast.last - q.last) / 864e5);
-  const gap = q.total - fast.total;
-  const diff = [gap && `${won(Math.abs(gap))} ${gap < 0 ? '절약' : '추가'}`, days && `도착 ${Math.abs(days)}일 ${days > 0 ? '단축' : '늦음'}`].filter(Boolean);
-  return 'Lab2Lab과 국내 판매처를 먼저 고른 조합입니다.' + (diff.length ? ` 빠른 도착 조합과 비교하면 ${diff.join(', ')}.` : '');
+  if (Object.keys(S.pick).length) return '직접 고른 판매처로 계산했습니다.';
+  const own = q.lines.some((l) => l.src === OWN) ? ' 출시 예정인 Lab2Lab 공급이 들어 있습니다.' : '';
+  if (S.mode === 'cheap') {
+    const naive = calc('cheap', Object.fromEntries(q.lines.map((l) => [l.p.id, l.p.buy.reduce((a, b) => (b[1] < a[1] ? b : a))[0]]))), gap = naive.total - q.total;
+    return '부품값과 판매처별 배송비를 더해 가장 싼 조합입니다.' + (gap > 0 ? ` 단가만 보고 고르면 ${won(gap)} 더 듭니다.` : '') + own;
+  }
+  if (S.mode === 'fast') return '가장 빨리 모두 도착하는 조합입니다. 도착일이 같으면 총액이 낮은 쪽을 고릅니다.' + own;
+  const fast = calc('fast', {}), days = Math.round((q.last - fast.last) / 864e5), gap = q.total - fast.total, shops = q.shops - fast.shops;
+  const diff = [gap && `총액 ${won(Math.abs(gap))} ${gap < 0 ? '낮음' : '높음'}`, days && `도착 ${days}일 늦음`, shops && `판매처 ${Math.abs(shops)}곳 ${shops < 0 ? '적음' : '많음'}`].filter(Boolean);
+  return '총액 50%, 도착 30%, 판매처 수 20%로 점수를 매긴 조합입니다. ' + (diff.length ? `빠른 도착과 비교하면 ${diff.join(', ')}.` : '이번에는 빠른 도착과 결과가 같습니다.') + own;
 }
 // 판매처 재고와 납기 상태. 예시 데이터에서는 해외 판매처만 배송이 길고, Lab2Lab 공급은 아직 시작 전이다.
 const tags = (src, days) => `<span class="tags"><i${src === OWN ? ' class="plan">출시 예정' : '>재고 있음'}</i><i${ABROAD.includes(src) ? ' class="far">해외' : '>국내'} ${days}영업일</i></span>`;
+const feeText = (src, fee) => (fee === null ? '배송비 확인 필요' : (fee ? `배송비 ${won(POLICY[src].shown)}` : '무료배송') + (src === OWN ? ' (예시)' : ''));
 function renderQuote(q) {
+  const subOf = (src, l) => (q.vendors.find((v) => v.src === src)?.sub || 0) + (l.src === src ? 0 : l.p.buy.find(([s]) => s === src)[1] * l.r.qty);
   $('#mode-note').textContent = modeNote(q);
-  $('#quote-body').innerHTML = `<div class="total dark"><small>총액 (배송비, 부가세 포함)</small><div class="big">${won(q.total)}</div><p class="date">${mdw(q.last)}까지 모두 도착</p>
+  $('#quote-body').innerHTML = `<div class="total dark"><small>총액 (${scope(q)})</small><div class="big">${won(q.total)}</div><p class="date">${mdw(q.last)}까지 모두 도착</p>
       ${fits(q).length ? `<ul class="fit">${fits(q).map((f) => `<li class="${f.ok ? 'yes' : 'no'}"><span>${f.label} ${f.name}</span><b>${f.note}</b></li>`).join('')}</ul>` : ''}
-      <dl>${costs(q).map(([a, b]) => `<div><dt>${a}</dt><dd>${won(b)}</dd></div>`).join('')}</dl>
+      <dl>${costs(q).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${q.taxAbroad ? '<p class="tax">해외 부가세는 수령할 때 따로 냅니다. 10%&#8288;로 잡은 예상치이며 관세는 빠져 있습니다.</p>' : ''}
       <button class="btn" data-go="document">승인 문서 만들기</button><button class="btn white" data-order>일괄 구매대행 주문하기</button></div>
-    <div class="shops"><section class="parts glass"><h2>부품별 판매처</h2><p>판매처를 누르면 총액과 도착일이 바로 바뀝니다. 가격은 부가세 별도이고, 배송비는 판매처마다 한 번만 더합니다.</p>
+    <div class="shops"><section class="parts ship glass" aria-labelledby="ship-h"><h2 id="ship-h">판매처별 배송비</h2>
+      <ul>${q.vendors.map((v) => `<li><b>${v.src}</b><b>${feeText(v.src, v.fee)}</b><span>부품 ${won(v.sub)}${v.left ? `, <em>${won(v.left)} 더 담으면 ${v.src === OWN ? '무료배송 (예시)' : '무료배송'}</em>` : ''}</span><small>${POLICY[v.src].rule}</small></li>`).join('')}</ul>
+      <p>${CHECKED}에 공식 안내를 확인했습니다. 더 담을 금액은 부가세 별도이고, 공개된 할인율이 없어 할인은 계산하지 않았습니다.</p></section>
+    <section class="parts glass"><h2>부품별 판매처</h2><p>판매처를 누르면 총액과 도착일이 바로 바뀝니다. 가격은 부가세 별도이고, 배송비는 판매처마다 한 번만 더합니다.</p>
       ${q.lines.map((l) => `<div class="part" role="radiogroup" aria-labelledby="p-${l.p.id}"><h3 id="p-${l.p.id}">${l.p.name}<span>${l.r.qty}개</span></h3><div class="picks">${[...l.p.buy].sort((a, b) => (b[0] === OWN) - (a[0] === OWN)).map(([src, price, days]) =>
-        `<div class="opt"><label class="pick"><input type="radio" name="${l.p.id}" value="${src}"${src === l.src ? ' checked' : ''}><b>${src}</b><b>${won(price * l.r.qty)}</b><span>배송비 ${won(SHIP)}</span><span>${md(arrival(days))} 도착</span>${tags(src, days)}</label>${src === OWN ? '' : `<a class="visit" href="${VENDOR_URL[src]}" target="_blank" rel="noopener" title="${src} 바로가기" aria-label="${src} 바로가기, 새 창"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M10 6H6v12h12v-4"/></svg></a>`}</div>`).join('')}</div><p class="check"><b>확인 필요</b> ${l.p.check.replace(/ 확인$/, '')}</p></div>`).join('')}</section></div>`;
+        `<div class="opt"><label class="pick"><input type="radio" name="${l.p.id}" value="${src}"${src === l.src ? ' checked' : ''}><b>${src}</b><b>${won(price * l.r.qty)}</b><span>${feeText(src, feeOf(src, subOf(src, l)))}</span><span>${md(arrival(days))} 도착</span>${tags(src, days)}</label>${src === OWN ? '' : `<a class="visit" href="${VENDOR_URL[src]}" target="_blank" rel="noopener" title="${src} 바로가기" aria-label="${src} 바로가기, 새 창"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M10 6H6v12h12v-4"/></svg></a>`}</div>`).join('')}</div><p class="check"><b>확인 필요</b> ${l.p.check.replace(/ 확인$/, '')}</p></div>`).join('')}</section></div>`;
 }
 function renderOrder() {
   const q = calc(), done = FB.mine.includes('order');
   $('#order-body').innerHTML = `<p>여러 판매처 주문을 대신 넣고 세금계산서 1장으로 정산합니다. 통관·발주·정산 비용은 공급 단가에 포함되고, 영수증에는 품목 단가와 국내 택배비만 나와 연구비 정산이 간단해집니다.</p>
     <ul>${q.lines.map((l) => `<li><b>${l.p.name}</b><b>${won(l.sum)}</b><span>${l.src}, ${l.r.qty}개</span></li>`).join('')}</ul>
-    <p class="sum"><span>총액 (배송비, 부가세 포함)</span><b>${won(q.total)}</b></p><p>시연용 화면이라 실제로 주문되지 않으며, 총액은 처리 비용을 더하기 전 예시입니다.</p>
+    <p class="sum"><span>총액 (${scope(q)})</span><b>${won(q.total)}</b></p><p>시연용 화면이라 실제로 주문되지 않으며, 총액은 처리 비용을 더하기 전 예시입니다.</p>
     <div class="acts-end">${done ? '<p class="ok" role="status">요청을 기록했습니다. 이어서 승인 문서를 만들어 보세요.</p><button class="btn" data-go="document">승인 문서 만들기</button>' : '<button class="btn" data-vote="order">이 구성으로 주문 요청하기 (시연)</button>'}
     <button class="btn quiet" data-close>닫기</button></div>`;
 }
@@ -853,11 +911,11 @@ function renderDoc(q) {
       <table class="sign"><tr><th scope="col">신청자</th><th scope="col">연구책임자</th></tr><tr><td>${esc(S.who)}<small>(서명)</small></td><td>${esc(S.prof)}<small>(서명)</small></td></tr></table></header>
     ${about(fits(q).map((f) => `<span>${f.label === '예산' ? '예산' : '희망 납기'} ${f.name} (${f.note})</span>`).join(''))}
     <div class="rel"><h3>과제와의 관련성</h3><p>위 과제를 수행하는 데 직접 쓸 연구재료입니다. 품목별 용도는 아래 표와 같습니다.</p><small>자동으로 쓴 초안입니다. 연구책임자가 실제 연구 내용에 맞게 확인하고 고쳐 주세요.</small></div>
-    <div class="sumline"><div><small>구매 의뢰 금액 (배송비, 부가세 포함)</small><b>${won(q.total)}</b></div><div><small>전체 도착 예정</small><b>${mdw(q.last)}</b></div></div>
+    <div class="sumline"><div><small>구매 의뢰 금액 (${scope(q)})</small><b>${won(q.total)}</b></div><div><small>전체 도착 예정</small><b>${mdw(q.last)}</b></div></div>
     <table class="items"><thead><tr><th scope="col">품명과 용도</th><th scope="col">판매처</th><th scope="col" class="n">수량</th><th scope="col" class="n">단가</th><th scope="col" class="n">금액</th></tr></thead>
       <tbody>${q.lines.map((l) => `<tr><td>${l.p.name}<small>${l.p.use}</small></td><td>${l.src === OWN ? OWN : `<a href="${VENDOR_URL[l.src]}" target="_blank" rel="noopener">${l.src}</a>`}</td><td class="n">${l.r.qty}개</td><td class="n d">${won(l.price)}</td><td class="n">${won(l.sum)}</td></tr>`).join('')}</tbody></table>
     <div class="end"><div><h3>주문 전 확인</h3><ul>${q.lines.map((l) => `<li>${l.p.name}: ${l.p.check}</li>`).join('')}</ul></div>
-      <table class="calc">${[...costs(q), ['합계', q.total]].map(([a, b]) => `<tr><td>${a}</td><td>${won(b)}</td></tr>`).join('')}</table></div>
+      <table class="calc">${[...costs(q), ['합계', won(q.total)]].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></div>
     <footer>시연용 예시 문서입니다. 실제로 제출할 때는 학교나 전문기관의 공식 서식을 확인해 주세요.</footer>`;
 }
 function otherPaper(kind, q) {
@@ -868,7 +926,7 @@ function otherPaper(kind, q) {
     spec: () => table(['품명과 용도', '확인할 규격', '수량'], q.lines.map((l) => `<tr><td>${l.p.name}<small>${l.p.use}</small></td><td>${l.p.check}</td><td class="n">${l.r.qty}개</td></tr>`))
       + '<p class="memo">상세 규격은 제조사 데이터시트를 함께 첨부합니다. 같은 규격 이상의 제품으로 바꿀 때는 신청자에게 먼저 확인합니다.</p>' + `<p class="memo">${UNIV_BASIS}</p>`,
     compare: () => table(['품명', '선택한 판매처', '비교한 판매처'], q.lines.map((l) => `<tr><td>${l.p.name}<small>${l.r.qty}개 기준, 배송비와 부가세 별도</small></td><td class="w"><b>${l.src} ${won(l.sum)}</b><small>${md(l.date)} 도착</small></td><td class="w">${l.p.buy.filter(([s]) => s !== l.src).map(([s, price, days]) => `<div>${s} ${won(price * l.r.qty)}, ${md(arrival(days))} 도착</div>`).join('')}</td></tr>`))
-      + `<p class="memo">선택한 구성의 총액은 ${won(q.total)}입니다 (배송비, 부가세 포함). 이 표는 참고자료이며 다른 업체가 발행한 비교견적서를 대신하지 않습니다. 가격 적절성 증빙으로 인정되는지는 산단과 구매관재팀에 확인해 주세요.</p><p class="memo">${UNIV_BASIS}</p>`,
+      + `<p class="memo">선택한 구성의 총액은 ${won(q.total)}입니다 (${scope(q)}). 이 표는 참고자료이며 다른 업체가 발행한 비교견적서를 대신하지 않습니다. 가격 적절성 증빙으로 인정되는지는 산단과 구매관재팀에 확인해 주세요.</p><p class="memo">${UNIV_BASIS}</p>`,
     inspect: () => table(['품명', '주문', '받은 수량', '확인'], q.lines.map((l) => `<tr><td>${l.p.name}<small>${l.src}</small></td><td>주문 ${l.r.qty}개</td><td>받음 ____개</td><td class="w">□ 규격 일치 &nbsp; □ 외관 이상 없음</td></tr>`))
       + '<p class="memo">검수일: ______년 ____월 ____일. 검수자: ______________. 물품을 받은 뒤 실제로 확인하고 손으로 적습니다.</p>'
       + `<p class="memo">${central ? '중앙구매 물품은 구매관재팀이 검수합니다.' : '소모품은 연구원이 검수합니다. 비품은 구매관재팀이 검수합니다.'} 동국대 규정 예시이며, 검수가 끝나기 전에는 물품을 쓸 수 없습니다.</p><div class="photo">검수 사진 붙이는 곳 (권장)</div>`,
@@ -894,7 +952,7 @@ function otherPaper(kind, q) {
     ${about(`<span>${goods}</span>`)}<div class="body">${body}</div>
     <footer>시연용 예시 문서입니다. 실제로 제출할 때는 학교나 전문기관의 공식 서식을 확인해 주세요.</footer>`;
 }
-const summary = (q) => [`[구매의뢰] ${topic()}`, '', `총액: ${won(q.total)} (배송비, 부가세 포함)`, `도착: ${mdw(q.last)}까지 모두 도착`,
+const summary = (q) => [`[구매의뢰] ${topic()}`, '', `총액: ${won(q.total)} (${scope(q)})`, `도착: ${mdw(q.last)}까지 모두 도착`,
   ...fits(q).map((f) => `${f.label === '예산' ? '예산' : '희망 납기'}: ${f.name} (${f.note})`), '',
   ...q.lines.map((l, i) => `${i + 1}. ${l.p.name} ${l.r.qty}개, ${won(l.sum)}, ${l.src}${l.src === OWN ? ' (출시 예정)' : ` (${VENDOR_URL[l.src]})`}`), '', '검토 후 승인 부탁드립니다.', '(시연용 예시 데이터)'].join('\n');
 const fitDoc = () => $('#stage').style.setProperty('--z', Math.min(1, $('#stage').clientWidth / 794).toFixed(4));
@@ -907,7 +965,7 @@ function update() {
   if (ready) { renderQuote(q); renderDoc(q); $('#dock-n').textContent = view === 'document' ? '로그인 없이 바로 기록' : view === 'quote' ? fits(q).filter((f) => !f.ok).map((f) => f.short).join(', ') || `${md(q.last)}까지 모두 도착` : `부품 ${q.lines.length}종, 부가세 포함`; $('#dock-sum').textContent = view === 'document' ? '써 보니 어땠나요?' : won(q.total); }
   $('[data-topic]').textContent = topic();
   $$('[data-budget]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.budget === S.budget));
-  $$('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', S.mode === b.dataset.mode && q.lines.every((l) => l.src === preset(l.p, S.mode)[0])));
+  $$('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', S.mode === b.dataset.mode && q.lines.every((l) => l.src === combos()[S.mode][l.p.id])));
   $$('#steps button').forEach((b) => { b.disabled = b.dataset.go !== 'input' && !ready; });
   const onQuote = view === 'quote', onDoc = view === 'document';
   $('#dock').hidden = !(onQuote || view === 'input' || (onDoc && !voted() && !fbSeen)) || !ready || scan > 0;
